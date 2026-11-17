@@ -1,0 +1,36 @@
+{
+  "version": 5,
+  "frozenBeforeResultsET": "2026-11-03T23:28:00-05:00",
+  "source": "research-overnight-50k-v5.pine",
+  "status": "Native compilation succeeded; all three MNQ development screens failed. No candidate promoted or retuned.",
+  "execution": "Reuse v4's next-open market entries, $200 planned risk ceiling, $300 daily halt, eight daily entries, five-bar non-scalp cooldown, $2000 native trailing drawdown, 30 MNQ/3 NQ ceilings, $1/side commission and one-tick slippage. Preserve original script. No target is optimized after seeing results.",
+  "candidates": [
+    {
+      "id": "opening-range-retest",
+      "name": "Opening Range Retest",
+      "entry": "Complete 09:30–09:44 ET range. Between 09:45 and 11:29, detect a confirmed close crossing above/below the completed range. On a subsequent bar within 20 bars, require a retest within 0.15 ATR of the broken boundary, close back outside the range and beyond the preceding bar's high/low, body in entry direction, and v4 cash VWAP/EMA alignment. Invalidate a pending break on a close more than 0.5 ATR inside the boundary. At most one submitted order per direction per day.",
+      "stop": "Three-bar structural extreme plus one adverse tick.",
+      "target": "2R from signal close."
+    },
+    {
+      "id": "failed-opening-range-break",
+      "name": "Failed Opening Range",
+      "entry": "Between 09:45 and 11:29 after a complete opening range, detect a confirmed close crossing outside the range. Within the following three bars, require close back inside the range by at least one tick, candle body directed toward the midpoint, absolute three-bar rolling EMA20 change no greater than 0.15 ATR, and at least 1.5R signal-close distance to the midpoint. At most one submitted order per direction per day.",
+      "stop": "Beyond both the tracked failed-break extreme and the most recent three bars, plus one adverse tick.",
+      "target": "Opening-range midpoint, rounded conservatively to tick."
+    },
+    {
+      "id": "trend-vwap-pullback",
+      "name": "Trend VWAP Pullback",
+      "entry": "Between 09:45 and 14:29, require directional impulse close[4]-open[11] of at least 2 current ATR, v4 cash VWAP/EMA alignment, and one of the preceding three cash bars touching its own contemporaneous VWAP within 0.15 ATR without penetrating more than 0.5 ATR. Current close must break the previous high/low in trend direction, body aligned, and signal-close distance from VWAP no more than 1.5 ATR. All compared prior bars are from the same cash day.",
+      "stop": "Three-bar structural extreme plus one adverse tick.",
+      "target": "2R from signal close."
+    }
+  ],
+  "selection": "Screen all three on MNQ Development (Oct 3–18). Reject negative or drawdown-breaching screens. Predeclare selection among positive candidates before later-half and full-month checks; require adequate samples and higher-cost robustness. This entire month was previously inspected, so no new result is untouched out-of-sample validation. Use NQ as a separately labeled portability check only for viable MNQ candidates. Never increase risk or force position size to reach $200/day.",
+  "results": [
+    "or-retest-mnq-200-development",
+    "failed-or-mnq-200-development",
+    "trend-vwap-mnq-200-development"
+  ]
+}

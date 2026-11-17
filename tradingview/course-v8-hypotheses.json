@@ -1,0 +1,101 @@
+{
+  "version": 8,
+  "frozenAt": "2026-11-04T05:11:12.996100+00:00",
+  "status": "Frozen before native results",
+  "name": "Donchian Channel",
+  "coursePrinciple": "AlgoTrading101 Chapter17 links the author repository. Desiree uses a 20-bar entry channel, a 10-bar opposite exit channel, ATR20 and a 2-ATR protective stop, without a fixed take-profit. The channel indicator excludes its current candle. The source also adds positions; this adaptation does not.",
+  "rules": "On completed one-minute candles, long when close crosses above the preceding20-bar high; short when close crosses below the preceding20-bar low. Crossover compares each close with its own prior-bar band. Require20 consecutive preceding one-minute intervals. Place a next-tick market entry with fixed initial stop2x Wilder ATR20 from the signal close, rounded outward to the tick. No fixed profit limit. While open, a completed close below the preceding10-bar low exits a long; above the preceding10-bar high exits a short, by next-tick market order. Initial protective stop stays active. Single position, no add-ons, no VWAP/EMA direction or opening-range filter. Reuse v7 risk, sizing, session, cooldown, entry count, daily halt and drawdown controls unchanged.",
+  "adaptation": "One-minute MNQ with fixed study dates and intraday flattening is a Nasdaq lab adaptation, not the original multi-day Turtle system. Signal-close stop anchoring, rounded stops, interval continuity, bar-close crossover, one position, omission of pyramiding and unchanged fixed cash risk differ from the course EA. No after-result parameter variants.",
+  "constraints": {
+    "symbol": "MNQ1!",
+    "intervalMinutes": 1,
+    "dateFrom": "2026-10-03",
+    "dateThrough": "2026-11-03",
+    "capital": 50000,
+    "riskDollars": 200,
+    "drawdownCeiling": 2000,
+    "maxMNQ": 30,
+    "maxNQ": 3,
+    "dailyHalt": 300,
+    "maxEntries": 8,
+    "baseCommissionPerSide": 1,
+    "baseSlippageTicks": 1
+  },
+  "selection": "First reproduce unchanged v6 Flag Outside OR in v8 full-month control:2728.50 net,1068.50 drawdown,33trades,PF2.126. Do not add parity to the independent case ledger. Then screen Donchian Channel on MNQ Development. Reject nonpositive P/L or drawdown above2000 without tuning. Fewer than10 trades is sparse. Only a positive, drawdown-compliant screen with at least10 trades triggers separately frozen later-half, full-month, cost2/cost4 and high-fill-detail checks. Every result remains exploratory in an already inspected month.",
+  "sourceReviewPath": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\strategy-agents\\runs\\tradingview-backtests\\course-review-20261104-0507\\source-review.json",
+  "sourceReviewSha256": "731e16eb846e4c5e125431ec88c05deef968dc8edf2c83f44730f7a146cac4ea",
+  "localSourceEvidence": [
+    {
+      "id": 659,
+      "sourcePath": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\AT101 Algorithmic Trading Immersive Course\\Chapter 7  Robot 2 Belinda - Utilising Volatility!\\1. Quantifying Volatility_How Big are Average Price Movements!.pdf",
+      "sha256": "6b33df255a03aef1b5054e53a4588e5f6ba1d4653dcf69818193010d7f26cb44",
+      "pages": [
+        {
+          "page": 1,
+          "text": "Black Algo Technologies \n \n \n  blackalgotechnologies.com \nAverage True Range: A measure of Volatility! \nDeveloped by J. Welles Wilder, the Average True Range (ATR) is an indicator that measures  volatility. \n \nTrue Range \nWilder started with a concept called True Range (TR), which is defined as the greatest of the \nfollowing: \n Method 1: Current High less the current Low \n Method 2: Current High less the previous Close (absolute value) \n Method 3: Current Low less the previous Close (absolute value) \n \n \n \nCalculation – Average True Range \nTypically, the Average True Range (ATR) is based on 14 periods and can be calculated on an \nintraday, daily, weekly or monthly basis. For this example, the ATR will be based on daily data. \nBecause there must be a beginning, the first TR value is simply the High minus the Low, and the first \n14-day ATR is the average of the daily TR values for the last 14 days. After that, Wilder sought to \nsmooth the data by incorporating the previous period's ATR value. \n  \n"
+        },
+        {
+          "page": 2,
+          "text": "Black Algo Technologies \n \n \n  blackalgotechnologies.com \n \nCurrent ATR = [(Prior ATR x 13) + Current TR] / 14 \n \n  - Multiply the previous 14-day ATR by 13. \n  - Add the most recent day's TR value. \n  - Divide the total by 14 \n \nConclusion \nATR is not a directional indicator, such as MACD or RSI. Instead, ATR is a unique volatility indicator \nthat reflects the degree of interest or disinterest in a move. Strong moves, in either direction, are \noften accompanied by large ranges, or large True Ranges. This is especially true at the beginning of a  \nmove. Uninspiring moves can be accompanied by relatively narrow ranges. As such, ATR can be used \nto validate the enthusiasm behind a move or breakout. A bullish reversal with an increase in ATR \nwould show strong buying pressure and reinforce the reversal. A bearish support break with an \nincrease in ATR would show strong selling pressure and reinforce the support break. \n "
+        }
+      ]
+    },
+    {
+      "id": 666,
+      "sourcePath": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\AT101 Algorithmic Trading Immersive Course\\Chapter 9  Robot 2A Belinda 2.0 (No Gambler's Ruin for Me!)\\5. A Note on Simple Price Action - Adeline and Belinda.pdf",
+      "sha256": "1f6d92dc4c33790b62678a55751c1fe1bb58277af1648fb77857e8f3ae213714",
+      "pages": [
+        {
+          "page": 1,
+          "text": "So far, we have coded Adeline and Belinda. Do remember that these robots are \nfor educational purposes only. \nAdeline and Belinda are based on simple price action[1]. We deliberately kept \nthem simple to warm up your coding skills. \nHowever, the markets have evolved - it is difficult for simple price action \nstrategies to work in today's market. \nDon't fret, continue the course and we will cover more advanced and juicy \nstrategies and ideas (especially in PT101). \n \n[1] Price action refers to behaviours based solely on price movements. \n "
+        }
+      ]
+    },
+    {
+      "id": 555,
+      "sourcePath": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\AT101 Algorithmic Trading Immersive Course\\Chapter 17  Robot 4 Desiree - Turtles\\1. History Of The Turtle Traders.pdf",
+      "sha256": "faa95dda050b4af513506cb63296844b587afde38fa9e9bfb76d6e6d710a5257",
+      "pages": [
+        {
+          "page": 1,
+          "text": "  Black Algo Technologies \n  blackalgotechnologies.com \nHistory of the Turtle Traders \nIn the 1980s, Richard Dennis and William Eckhardt developed a systematic trading system that \nturned $5,000 into $100 million (a lot of money in the 1980s). Dennis believed successful traders can \nbe trained while Eckhardt believed they are born with a gift for trading. To settle this debate, they \nstarted an experiment that will go on to be world famous. \nTurtle Experiment \nDennis picked people off the streets, interviewed them and selected a handful for the experiment. He \nand Eckhardt taught these traders (they were called the Turtles) how to trade for two w eeks. They \ngave the Turtles money to manage after the training. \nWhy the name “Turtles”? Dennis, visited a turtle farm in Singapore and believed he could “grow” \ntraders and efficiently as they grow turtles there. \nTurtle Experiment Results \nThe Turtles made $175 million in 5 years1. \nWhat’s Next? \nWe are going to replicate the Turtle trading strategy. \nBefore that, do check out the exact trading strategy the Turtles used here:  \nhttps://algotrading101.com/learn/wp-content/uploads/2020/01/turtlerules.pdf \nTo read more about the Turtles:  \nhttp://www.investopedia.com/articles/trading/08/turtle-trading.asp  \n   \n \n1 http://www.investopedia.com/articles/trading/08/turtle-trading.asp "
+        }
+      ]
+    },
+    {
+      "id": 556,
+      "sourcePath": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\AT101 Algorithmic Trading Immersive Course\\Chapter 17  Robot 4 Desiree - Turtles\\3. Download Code for Donchian and Desiree.pdf",
+      "sha256": "367b3636845f38afa113bee59ff818ddd8e1b72a56c12de0238b6a3090af3fa7",
+      "pages": [
+        {
+          "page": 1,
+          "text": "Download codes Chapter \"Donchian and Desiree\" \nhere: https://github.com/Lucas170/Chapter-17-All-Files "
+        }
+      ]
+    }
+  ],
+  "externalSourceEvidence": [
+    {
+      "url": "https://github.com/Lucas170/Chapter-17-All-Files/blob/master/Desiree_Complete.mq4",
+      "locatedBy": "Local PDF556,page1",
+      "observedSymbols": {
+        "DonchianPeriodsEntry": 20,
+        "DonchianPeriodsExit": 10,
+        "ATRperiod": 20,
+        "VolBasedSLMultipler": 2,
+        "IsVolatilityTakeProfitOn": false,
+        "MaxPositionsAllowed": 4
+      },
+      "locator": "Setup trading-rule/stop variables and start() entry/exit blocks",
+      "hashStatus": "Public rendered source inspected through web; no raw-file SHA256 claimed."
+    },
+    {
+      "url": "https://github.com/Lucas170/Chapter-17-All-Files/blob/master/Turtle%20Donchian%20Channels_Complete.mq4",
+      "locator": "start(),iHighest/iLowest with shift+1",
+      "interpretation": "Channel extremes exclude the candle at the evaluated shift.",
+      "hashStatus": "Public rendered source inspected through web; no raw-file SHA256 claimed."
+    }
+  ],
+  "accessNote": "The linked turtlerules PDF and raw GitHub download were unavailable to the web tool. Used accessible course-author rendered source only; no access-control bypass. No course EA was executed.",
+  "reviewBoundary": "Four local PDFs, five rendered pages, and relevant blocks in the two linked public source files. Not the entire667-document corpus."
+}

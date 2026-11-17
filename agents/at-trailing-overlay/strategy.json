@@ -1,0 +1,75 @@
+{
+  "id": "at-trailing-overlay",
+  "name": "Volatility and adaptive trailing exits",
+  "course": "AlgoTrading101 archive — AT101 Algorithmic Trading Immersive Course",
+  "kind": "context",
+  "status": "blocked",
+  "blockedReason": "Exit overlay only; needs a selected entry system and ATR/channel periods/multipliers.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Volatility and adaptive trailing exits",
+    "setup": "An existing strategy uses a volatility-based noise allowance.",
+    "entry": "These are exit overlays, not independent entry systems.",
+    "exit": "For non-adaptive volatility trailing, set the volatility distance at entry and ratchet the stop. For adaptive trailing, use a changing Keltner boundary and close when it is breached.",
+    "risk": "The adaptive version keeps a wider non-hidden stop as a fail-safe. The lesson warns that overly adaptive or wide boundaries can allow large losses.",
+    "gaps": "ATR/channel periods and multipliers are strategy parameters; no universal values are established for all robots.",
+    "refs": [
+      {
+        "id": 561,
+        "term": "Volatility Trailing Stop",
+        "pages": null
+      },
+      {
+        "id": 562,
+        "term": "Keltner",
+        "pages": null
+      },
+      {
+        "id": 563,
+        "term": "no real benefits",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "The design principle is to choose entries, exits and sizing together around the intended inefficiency. Enter when the intended opportunity exists with positive expected value; exit when the opportunity is gone and continued exposure has negative expected value.",
+    "Hard stops serve as a fail-safe and an input to sizing. Hidden stops depend on the robot executing; the adaptive trailing-stop lesson retains a wider non-hidden protective stop.",
+    "Traditional trailing stops ratchet in the favorable direction. A Keltner-based adaptive boundary may widen as volatility changes, which is why the source warns it can run away from price.",
+    "The advanced-sizing summary favors optimization-based sizing plus an adaptive component in many cases. Kelly requires stable hit-rate/reward estimates; the Adaptive Kelly lesson documents denominator problems, unstable estimates and the need for caps.",
+    "The course disputes automatic breakeven stops as a generally valid market-based exit. It asks whether they improve the whole strategy, rather than assuming that reaching entry price is special."
+  ],
+  "courseGaps": "Adeline and Belinda are explicitly labeled educational simple-price-action robots. The PDF set does not provide enough exact conditions to reconstruct every named robot. No source code was executed, and no performance claims were tested.",
+  "evidence": [
+    {
+      "id": 561,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\AT101 Algorithmic Trading Immersive Course\\Chapter 19  Add A Twist To Your Orders - Advanced Order Management\\11. 5 Types of Trailing Stops.pdf",
+      "pages": null,
+      "term": "Volatility Trailing Stop"
+    },
+    {
+      "id": 562,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\AT101 Algorithmic Trading Immersive Course\\Chapter 19  Add A Twist To Your Orders - Advanced Order Management\\19. Adaptive Volatility Trailing Stop.pdf",
+      "pages": null,
+      "term": "Keltner"
+    },
+    {
+      "id": 563,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\AT101 Algorithmic Trading Immersive Course\\Chapter 19  Add A Twist To Your Orders - Advanced Order Management\\4. Pseudo Logic - Breakeven Stops.pdf",
+      "pages": null,
+      "term": "no real benefits"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

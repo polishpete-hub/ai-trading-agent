@@ -1,0 +1,99 @@
+{
+  "createdDateET": "2026-11-03",
+  "deadlineET": "2026-11-04T08:00:00-05:00",
+  "objective": "Find a futures strategy that improves on MNQ Flag Breakout's average net profit per weekday and approaches $200/day without an observed drawdown above $2000.",
+  "benchmark": {
+    "strategy": "MNQ Flag Breakout v4",
+    "capital": 50000,
+    "plannedRisk": 200,
+    "fullMonthNet": 1966.5,
+    "weekdays": 22,
+    "netPerWeekday": 89.38636363636364,
+    "maximumDrawdown": 1431.5,
+    "trades": 49,
+    "profitFactor": 1.447,
+    "laterHalfNet": 546.5,
+    "stressNet": 1366,
+    "stressMaximumDrawdown": 1519,
+    "stressCommissionPerSide": 2,
+    "stressSlippageTicks": 4
+  },
+  "constraints": {
+    "symbols": [
+      "NQ",
+      "MNQ"
+    ],
+    "periodFrom": "2026-10-03",
+    "periodThrough": "2026-11-03",
+    "standardCandleMinutes": 1,
+    "capital": 50000,
+    "maximumDrawdown": 2000,
+    "maximumPlannedRisk": 200,
+    "maxMNQContracts": 30,
+    "maxNQContracts": 3,
+    "dailyLossHalt": 300,
+    "maximumDailyEntries": 8,
+    "entrySessionET": "09:30-15:30",
+    "baselineCommissionPerSide": 1,
+    "baselineSlippageTicks": 1
+  },
+  "ranking": [
+    "First enforce observed maximum drawdown <= $2000 on base and required cost-stress checks, plus no margin calls or other execution anomalies. Stop mechanisms can overshoot; record the actual observed drawdown.",
+    "Compare net profit divided by all 22 weekdays, including zero-trade days. $200/day means $4400 net in this fixed month, not $200 on selected active days.",
+    "Require positive net profit in both month halves and positive net under $2/contract/side with 2 and 4 ticks of slippage before calling a candidate stronger than Flag. Compare later-half per-weekday returns against Flag too.",
+    "Report trade count, actual contract distribution, daily loss distribution, days reaching $200, and concentration in the best day and best trade. Sparse or concentrated gains remain inconclusive.",
+    "Use native high fill detail for promising candidates. Check that entire date coverage is available. Reconcile exported trade net P/L to the report.",
+    "This month is already inspected. All new searches, split checks and winners are exploratory, not untouched out-of-sample validation or evidence of guaranteed live profitability."
+  ],
+  "workOrder": [
+    "Finish the 10 predeclared batch-2 coverage checks in continuation-research-plan.json, avoiding completed IDs.",
+    "If existing hypotheses do not beat Flag, implement a separate privately saved v5 Pine research script, leaving v4 and original definitions unchanged. Reuse audited execution and risk controls; predeclare signal formulas, fixed parameters and candidate IDs before any results are viewed.",
+    "Screen the three new hypotheses below on Development first at $200 planned risk. Select only positive, drawdown-compliant candidates with usable trade counts for later-half, full-month and stress checks. Record all failures. Do not sweep parameter grids, chase the best day, force entries, raise risk, or combine independent account returns as one portfolio.",
+    "Update the dashboard and durable handoff after each bounded session. Preserve all historical evidence and unrelated project work. At the deadline stop new work, finish safe verification, report the strongest candidate or state that none beat Flag, and pause the overnight heartbeat."
+  ],
+  "newHypothesisConcepts": [
+    {
+      "id": "opening-range-retest",
+      "concept": "Break and confirmed retest of the completed 15-minute cash opening range, with cash VWAP and EMA20 trend alignment; use a structural stop and fixed 2R target. One entry per direction per day, no unconfirmed pivots or future bars."
+    },
+    {
+      "id": "failed-opening-range-break",
+      "concept": "A completed-bar break outside the 15-minute cash opening range followed by a confirmed close back inside; trade toward the range midpoint only when at least 1.5R room exists, with stop beyond the failed break. Require a near-flat EMA20 slope defined numerically before testing."
+    },
+    {
+      "id": "trend-vwap-pullback",
+      "concept": "Trend continuation after a confirmed pullback to cash VWAP with EMA20 slope alignment, followed by a close beyond the prior bar in trend direction. Require a completed earlier trend impulse and fixed volatility bounds, defined numerically before testing; structural stop and 2R target."
+    }
+  ],
+  "authorization": "Research only: native Strategy Tester and private experimental Pine scripts are authorized. No real or TradingView paper orders, broker connections, alerts/webhooks, paid services, credential acquisition, public publication, or changes to local forward portfolios. Keep existing NQ/MNQ and historical date scope.",
+  "progress": {
+    "updatedAt": "2026-11-04T13:02:53.054Z",
+    "recordedCases": 90,
+    "completedContinuationCases": 60,
+    "pendingDeclaredCases": 0,
+    "completed": "Reject at source screening: defining doubling-after-loss sizing is outside the frozen research risk rules. No native test, no new Pine version, no removing the defining sizing mechanism to manufacture another SMA variant.",
+    "next": "No further automatic tests. Frozen evidence and selected v6 preserved; user may review morning-report.json and the dashboard. The $200/day objective was not achieved.",
+    "latestCourseReview": {
+      "at": "2026-11-04T11:34:31.300Z",
+      "file": "course-review-20261104-1130/source-review.json",
+      "sourceIds": [
+        584,
+        585
+      ],
+      "originalPdfPagesRead": 2,
+      "renderedPagesReviewed": 2,
+      "newVersion": null,
+      "newNativeCases": 0,
+      "conclusion": "Reject at source screening: defining doubling-after-loss sizing is outside the frozen research risk rules. No native test, no new Pine version, no removing the defining sizing mechanism to manufacture another SMA variant."
+    },
+    "latestV12Outcome": "rejected-full-month-return-gate",
+    "latestStagedContributionAudit": "monthly-staged-contribution-audit.json",
+    "latestSignalRiskSourceReview": "monthly-signal-risk-source-review.json",
+    "latestLimitFillAudit": "monthly-limit-fill-audit.json",
+    "morningEvidenceIndex": "morning-evidence-index.json",
+    "morningReport": "morning-report.json",
+    "status": "finished-at-deadline",
+    "finishedAt": "2026-11-04T13:02:53.054Z",
+    "automationStatus": "PAUSED"
+  }
+}

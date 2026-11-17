@@ -1,0 +1,32 @@
+{
+  "frozenAt": "2026-11-04T09:32:59.283Z",
+  "name": "V12 staged-entry contribution audit",
+  "classification": "Descriptive arithmetic on already-inspected dependent saved base exports, not a new backtest.",
+  "inputs": [
+    "course-v12-full-trade-audit.json",
+    "course-v6-trade-audit.json"
+  ],
+  "questions": [
+    "How much of v12 recorded net comes from initial versus additional legs in each half?",
+    "How many v12 initial positions match a v6 entry time and direction, and do exit times/prices match?",
+    "Describe matching recorded net differences, actual quantity ratios and explicit fees; preserve unmatched records rather than invent pairing."
+  ],
+  "method": "Use actual exported fills and quantities. Recheck price/fee/net arithmetic. Match by entry minute and side, compare observed exit labels and prices. Report v12 initial/add net and v6 base net by development/later/full. These are overlapping records; do not simulate deleting adds or rescale returns.",
+  "prohibitions": [
+    "No strategy resimulation, trade deletion, risk scaling, statistical independence claims, optimization or source modification.",
+    "Keep native drawdown authoritative; no synthesized intrabar or trailing-equity metric."
+  ],
+  "output": "monthly-staged-contribution-audit.json",
+  "resolvedCsvInputs": [
+    {
+      "file": "continuation-flag-outside-or-MNQ-trades.csv",
+      "sha256": "cc10b9585ed9111e9d1d5481c408bcac57d342940012f6958d19e847f122393f"
+    },
+    {
+      "file": "course-v12-full-trades.csv",
+      "sha256": "ce914e6887737992cfee6e08f4528ae396c9fcf42816291e793f0d8062b24570"
+    }
+  ],
+  "resolvedAt": "2026-11-04T09:33:56.838Z",
+  "inputResolutionNote": "The v6 summary audit identifies the original saved base CSV; it does not contain every trade row. Use the two original CSVs for recomputation."
+}

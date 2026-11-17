@@ -1,0 +1,495 @@
+//@version=6
+// Quantified course hypothesis, not an exact reproduction of discretionary teaching.
+// Native Strategy Tester only. No alerts, webhooks, or broker connection.
+// Current research: $200 planned risk, up to 30 MNQ or 3 NQ. Caps are not forced sizes.
+// Last-month research only; scalps and extended hours are lab hypotheses.
+// Execution differs from the local lab: risk is estimated at signal close, fills
+// follow TradingView's broker emulator, and limit exits do not incur tick slippage.
+strategy("Nasdaq Lab - Course Staged Flag 50K v12", overlay=true, initial_capital=50000, currency=currency.USD, default_qty_type=strategy.fixed, default_qty_value=1, pyramiding=2, commission_type=strategy.commission.cash_per_contract, commission_value=1, slippage=1, margin_long=5, margin_short=5, calc_on_every_tick=false, calc_on_order_fills=false, process_orders_on_close=false, use_bar_magnifier=false, max_bars_back=1600)
+
+string setup = input.string("Flag Outside OR", "Strategy", options=["Opening Range","Flag Breakout","VWAP Reclaim","Gap Fill","Yellow Line","Trend Pullback","VWAP + Trend","Range Scalp","VWAP Snapback","Opening Range Retest","Failed Opening Range","Trend VWAP Pullback","Prior Day Retest","Double Turn Break","Flag Outside OR","Flag Staged Confirmation"])
+int MODEL = setup == "Opening Range" ? 0 : setup == "Flag Breakout" ? 1 : setup == "VWAP Reclaim" ? 2 : setup == "Gap Fill" ? 3 : setup == "Yellow Line" ? 4 : setup == "Trend Pullback" ? 5 : setup == "VWAP + Trend" ? 6 : setup == "Range Scalp" ? 7 : setup == "VWAP Snapback" ? 8 : setup == "Opening Range Retest" ? 9 : setup == "Failed Opening Range" ? 10 : setup == "Trend VWAP Pullback" ? 11 : setup == "Prior Day Retest" ? 12 : setup == "Double Turn Break" ? 13 : setup == "Flag Outside OR" ? 14 : 15
+strategy.risk.max_drawdown(2000, strategy.cash)
+int maxMicros = input.int(30, "Maximum MNQ contracts", minval=1, maxval=30)
+int maxMinis = input.int(3, "Maximum NQ contracts", minval=1, maxval=3)
+int maxDailyEntries = input.int(8, "Maximum trades per day", minval=1, maxval=12)
+int cooldown = input.int(5, "Minimum bars between signals", minval=1, maxval=30)
+float dailyLoss = input.float(300, "Daily loss halt ($)", minval=100, maxval=500)
+float dailyGoal = input.float(200, "Daily profit target ($), measurement only", minval=100, maxval=500)
+var int lastEntryBar = na
+const string TZ = "America/New_York"
+float riskCash = input.float(200, "Maximum planned risk per trade ($)", minval=25, maxval=200, step=25)
+string phase = input.string("Full month", "Research phase", options=["Development","Validation","Full month"])
+int startDate = phase == "Validation" ? timestamp("19 Oct 2026 00:00 -0400") : timestamp("03 Oct 2026 00:00 -0400")
+int endDate = phase == "Development" ? timestamp("19 Oct 2026 00:00 -0400") : timestamp("04 Nov 2026 00:00 -0500")
+bool showAudit = input.bool(false, "Show research audit table")
+
+if barstate.isfirst
+    if (syminfo.root != "NQ" and syminfo.root != "MNQ") or syminfo.type != "futures"
+        runtime.error("Use NQ or MNQ futures only.")
+    if timeframe.in_seconds() != 60 or not chart.is_standard
+        runtime.error("Use standard one-minute candles.")
+
+int minuteET = hour(time, TZ) * 60 + minute(time, TZ)
+int dayKey = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+bool newDay = barstate.isfirst or dayKey != dayKey[1]
+bool cash = minuteET >= 570 and minuteET < 960
+bool entryWindow = minuteET >= 570 and minuteET < 929
+bool inDates = time >= startDate and time < endDate
+float tick = syminfo.mintick
+
+// Reproduce the local rolling 81-bar EMA calculation and 14-bar mean true range.
+f_ema(int offset) =>
+    int oldest = math.min(80, bar_index)
+    float value = close[oldest]
+    if oldest > offset
+        for k = 1 to oldest - offset
+            value := close[oldest-k] * (2.0/21.0) + value * (19.0/21.0)
+    value
+float trendEMA = f_ema(0)
+float priorEMA = f_ema(3)
+float atr = ta.sma(ta.tr(true), 14)
+float fastEMA = ta.ema(close,9)
+bool contiguous = true
+for i = 0 to 13
+    if na(time[i+1]) or time[i] - time[i+1] != 60000
+        contiguous := false
+
+var float cumulativePV = 0
+var float cumulativeVolume = 0
+var float cashOpen = na
+var float previousCashClose = na
+var int previousCloseTime = na
+var float rangeHigh = na
+var float rangeLow = na
+var int rangeBars = 0
+var bool completeRangeSequence = true
+var float dayStartEquity = 50000
+var int entriesToday = 0
+var bool dailyHalt = false
+if newDay
+    cumulativePV := 0
+    cumulativeVolume := 0
+    cashOpen := na
+    rangeHigh := na
+    rangeLow := na
+    rangeBars := 0
+    completeRangeSequence := true
+    dayStartEquity := strategy.equity
+    entriesToday := 0
+    dailyHalt := false
+if minuteET == 570
+    cashOpen := open
+if minuteET == 959
+    previousCashClose := close
+    previousCloseTime := time
+if cash
+    cumulativePV += hlc3 * volume
+    cumulativeVolume += volume
+if minuteET >= 570 and minuteET < 585
+    completeRangeSequence := completeRangeSequence and minuteET == 570 + rangeBars
+    rangeHigh := na(rangeHigh) ? high : math.max(rangeHigh, high)
+    rangeLow := na(rangeLow) ? low : math.min(rangeLow, low)
+    rangeBars += 1
+float cashVWAP = cumulativeVolume > 0 ? cumulativePV / cumulativeVolume : na
+int alignment = close > cashVWAP and trendEMA > priorEMA ? 1 : close < cashVWAP and trendEMA < priorEMA ? -1 : 0
+bool ready = bar_index >= 24 and contiguous and atr > 0 and not na(cashVWAP)
+float pullbackHigh = ta.highest(high[1], 3)
+float pullbackLow = ta.lowest(low[1], 3)
+float structuralLow = ta.lowest(low, 3)
+float structuralHigh = ta.highest(high, 3)
+bool isScalp = MODEL >= 7 and MODEL <= 8
+float longStop = (isScalp ? low : structuralLow) - tick
+float shortStop = (isScalp ? high : structuralHigh) + tick
+int barsSinceCashClose = ta.barssince(minuteET == 959)
+
+int direction = 0
+float target = na
+float trigger = na
+if ready
+    if MODEL == 0
+        bool complete = rangeBars == 15 and completeRangeSequence and minuteET >= 585
+        direction := complete and close[1] <= rangeHigh and close > rangeHigh ? 1 : complete and close[1] >= rangeLow and close < rangeLow ? -1 : 0
+        if direction != alignment
+            direction := 0
+    else if MODEL == 1 or MODEL == 14 or MODEL == 15
+        float impulse = close[4] - open[11]
+        int d = impulse >= 1.5 * atr ? 1 : impulse <= -1.5 * atr ? -1 : 0
+        bool countertrend = d == 1 ? close[1] < open[3] : d == -1 and close[1] > open[3]
+        trigger := d == 1 ? pullbackHigh : pullbackLow
+        bool cross = d != 0 and (close-trigger)*d > 0 and (close[1]-trigger)*d <= 0
+        if d == alignment and countertrend and pullbackHigh-pullbackLow <= 1.5*atr and cross
+            direction := d
+    else if MODEL == 2
+        bool wasBelow = false
+        for i = 1 to 8
+            if dayKey[i] == dayKey and minuteET[i] >= 570 and close[i] < cashVWAP
+                wasBelow := true
+        bool holds = close[1] > cashVWAP and close[2] > cashVWAP and close[3] > cashVWAP
+        if wasBelow and holds and pullbackHigh-pullbackLow <= 1.5*atr and close[1] <= pullbackHigh and close > pullbackHigh and alignment == 1
+            direction := 1
+    else if MODEL == 3
+        // Match the local history cap: the previous close must exist in 1,600 bars.
+        bool priorKnown = not na(previousCloseTime) and barsSinceCashClose < 1600
+        int d = previousCashClose > cashOpen ? 1 : previousCashClose < cashOpen ? -1 : 0
+        trigger := d == 1 ? pullbackHigh : pullbackLow
+        float candidateStop = d == 1 ? longStop : shortStop
+        if priorKnown and not na(cashOpen) and math.abs(cashOpen-previousCashClose) >= atr and d != 0 and d == alignment and (previousCashClose-close)*d >= math.abs(close-candidateStop)*2 and (close-trigger)*d > 0 and (close[1]-trigger)*d <= 0
+            direction := d
+            target := previousCashClose
+    else if MODEL == 4
+        // Previous 60 cash bars only. Two bars to the right must already be closed.
+        float highNew = na
+        float highOld = na
+        float lowNew = na
+        float lowOld = na
+        int highNewTime = na
+        int highOldTime = na
+        int lowNewTime = na
+        int lowOldTime = na
+        for i = 3 to 58
+            if dayKey[i+2] == dayKey and minuteET[i+2] >= 570 and minuteET[i-2] < 960
+                bool swingHigh = high[i] > high[i-1] and high[i] > high[i-2] and high[i] > high[i+1] and high[i] > high[i+2]
+                bool swingLow = low[i] < low[i-1] and low[i] < low[i-2] and low[i] < low[i+1] and low[i] < low[i+2]
+                if swingHigh
+                    if na(highNew)
+                        highNew := high[i]
+                        highNewTime := time[i]
+                    else if na(highOld)
+                        highOld := high[i]
+                        highOldTime := time[i]
+                if swingLow
+                    if na(lowNew)
+                        lowNew := low[i]
+                        lowNewTime := time[i]
+                    else if na(lowOld)
+                        lowOld := low[i]
+                        lowOldTime := time[i]
+        if not na(highOld) and highNew < highOld and alignment == 1
+            float slope = (highNew-highOld)/(highNewTime-highOldTime)
+            float lineNow = highNew+slope*(time-highNewTime)
+            float linePrev = highNew+slope*(time[1]-highNewTime)
+            if close[1] <= linePrev and close > lineNow and close[1] <= lineNow
+                direction := 1
+        if direction == 0 and not na(lowOld) and lowNew > lowOld and alignment == -1
+            float slope = (lowNew-lowOld)/(lowNewTime-lowOldTime)
+            float lineNow = lowNew+slope*(time-lowNewTime)
+            float linePrev = lowNew+slope*(time[1]-lowNewTime)
+            if close[1] >= linePrev and close < lineNow and close[1] >= lineNow
+                direction := -1
+
+// Higher-frequency research adaptations: EMA9 pullback plus VWAP/EMA20 trend.
+// These are declared lab hypotheses, not additional instructor rules.
+if ready and (MODEL == 5 or MODEL == 6)
+    bool longTouch = low[1] <= fastEMA[1] or low[2] <= fastEMA[2] or low[3] <= fastEMA[3]
+    bool shortTouch = high[1] >= fastEMA[1] or high[2] >= fastEMA[2] or high[3] >= fastEMA[3]
+    bool longTrigger = longTouch and close > high[1] and close > fastEMA and close > open and alignment == 1
+    bool shortTrigger = shortTouch and close < low[1] and close < fastEMA and close < open and alignment == -1
+    direction := longTrigger ? 1 : shortTrigger ? -1 : 0
+    if MODEL == 6 and direction == 0
+        bool below = false
+        for i = 1 to 8
+            below := below or (dayKey[i] == dayKey and minuteET[i] >= 570 and close[i] < cashVWAP)
+        bool holds = close[1] > cashVWAP and close[2] > cashVWAP and close[3] > cashVWAP
+        if below and holds and pullbackHigh-pullbackLow <= 1.5*atr and close > pullbackHigh and alignment == 1
+            direction := 1
+
+// New lab scalp hypotheses, predeclared before their results are viewed.
+// Entry only on confirmed bars; one-bar structural stop; 1.25R bracket.
+// Range scalp: break the previous three-bar range in the VWAP/EMA trend.
+// Snapback: reverse a prior 0.8 ATR VWAP deviation with 1.25R room to VWAP.
+if ready and isScalp and minuteET >= 575
+    if MODEL == 7
+        bool compressed = pullbackHigh-pullbackLow <= 1.5*atr
+        bool longBreak = compressed and alignment == 1 and close > pullbackHigh and close > open
+        bool shortBreak = compressed and alignment == -1 and close < pullbackLow and close < open
+        direction := longBreak ? 1 : shortBreak ? -1 : 0
+    else
+        bool priorCash = dayKey[1] == dayKey and minuteET[1] >= 570
+        bool longReversal = priorCash and close[1] < cashVWAP[1]-0.8*atr[1] and close > high[1] and close > open and cashVWAP-close >= 1.25*(close-longStop)
+        bool shortReversal = priorCash and close[1] > cashVWAP[1]+0.8*atr[1] and close < low[1] and close < open and close-cashVWAP >= 1.25*(shortStop-close)
+        direction := longReversal ? 1 : shortReversal ? -1 : 0
+// A five-bar holding limit uses an actual filled entry, not the signal bar.
+if isScalp and strategy.position_size != 0 and bar_index-strategy.opentrades.entry_bar_index(0) >= 4
+    strategy.cancel_all()
+    strategy.close_all(comment="Scalp five-bar exit", immediately=true)
+
+// V5 hypotheses frozen in overnight-v5-hypotheses.json before testing.
+var int upperBreakBar = na
+var int lowerBreakBar = na
+var float failedHigh = na
+var float failedLow = na
+var bool submittedLongToday = false
+var bool submittedShortToday = false
+if newDay
+    upperBreakBar := na
+    lowerBreakBar := na
+    failedHigh := na
+    failedLow := na
+    submittedLongToday := false
+    submittedShortToday := false
+bool completeOR = rangeBars == 15 and completeRangeSequence and minuteET >= 585
+if completeOR and (MODEL == 9 or MODEL == 10)
+    if close > rangeHigh and close[1] <= rangeHigh
+        upperBreakBar := bar_index
+        failedHigh := high
+    if close < rangeLow and close[1] >= rangeLow
+        lowerBreakBar := bar_index
+        failedLow := low
+    if not na(upperBreakBar)
+        failedHigh := math.max(failedHigh,high)
+    if not na(lowerBreakBar)
+        failedLow := math.min(failedLow,low)
+    if MODEL == 9
+        if not na(upperBreakBar) and (bar_index-upperBreakBar > 20 or close < rangeHigh-0.5*atr)
+            upperBreakBar := na
+        if not na(lowerBreakBar) and (bar_index-lowerBreakBar > 20 or close > rangeLow+0.5*atr)
+            lowerBreakBar := na
+if ready and completeOR and minuteET < 690 and MODEL == 9
+    bool longRetest = not na(upperBreakBar) and bar_index > upperBreakBar and bar_index-upperBreakBar <= 20 and low <= rangeHigh+0.15*atr and close > rangeHigh and close > high[1] and close > open and alignment == 1
+    bool shortRetest = not na(lowerBreakBar) and bar_index > lowerBreakBar and bar_index-lowerBreakBar <= 20 and high >= rangeLow-0.15*atr and close < rangeLow and close < low[1] and close < open and alignment == -1
+    direction := longRetest ? 1 : shortRetest ? -1 : 0
+if ready and completeOR and minuteET < 690 and MODEL == 10
+    float midpoint = (rangeHigh+rangeLow)/2
+    bool flatTrend = math.abs(trendEMA-priorEMA) <= 0.15*atr
+    float failureLongStop = not na(failedLow) ? math.min(structuralLow,failedLow)-tick : longStop
+    float failureShortStop = not na(failedHigh) ? math.max(structuralHigh,failedHigh)+tick : shortStop
+    bool longFailure = not na(lowerBreakBar) and bar_index > lowerBreakBar and bar_index-lowerBreakBar <= 3 and close >= rangeLow+tick and close < midpoint and close > open and flatTrend and midpoint-close >= 1.5*(close-failureLongStop)
+    bool shortFailure = not na(upperBreakBar) and bar_index > upperBreakBar and bar_index-upperBreakBar <= 3 and close <= rangeHigh-tick and close > midpoint and close < open and flatTrend and close-midpoint >= 1.5*(failureShortStop-close)
+    direction := longFailure ? 1 : shortFailure ? -1 : 0
+    if direction != 0
+        longStop := failureLongStop
+        shortStop := failureShortStop
+        target := midpoint
+if ready and minuteET >= 585 and minuteET < 870 and MODEL == 11
+    float impulse = close[4]-open[11]
+    bool longTouch = false
+    bool shortTouch = false
+    for i = 1 to 3
+        bool priorCash = dayKey[i] == dayKey and minuteET[i] >= 570
+        longTouch := longTouch or (priorCash and low[i] <= cashVWAP[i]+0.15*atr[i] and low[i] >= cashVWAP[i]-0.5*atr[i])
+        shortTouch := shortTouch or (priorCash and high[i] >= cashVWAP[i]-0.15*atr[i] and high[i] <= cashVWAP[i]+0.5*atr[i])
+    bool longPullback = impulse >= 2*atr and alignment == 1 and longTouch and close > high[1] and close > open and close-cashVWAP <= 1.5*atr
+    bool shortPullback = impulse <= -2*atr and alignment == -1 and shortTouch and close < low[1] and close < open and cashVWAP-close <= 1.5*atr
+    direction := longPullback ? 1 : shortPullback ? -1 : 0
+if (MODEL == 9 or MODEL == 10) and ((direction == 1 and submittedLongToday) or (direction == -1 and submittedShortToday))
+    direction := 0
+
+// V6 course-derived hypotheses. All added numbers are lab assumptions.
+// A prior cash range is usable only after all 390 consecutive cash bars exist.
+var float dayHighV6 = na
+var float dayLowV6 = na
+var int dayBarsV6 = 0
+var bool dayCompleteV6 = true
+var float priorHighV6 = na
+var float priorLowV6 = na
+var int priorRangeTimeV6 = na
+var int priorUpBreakV6 = na
+var int priorDownBreakV6 = na
+var float priorRetestLowV6 = na
+var float priorRetestHighV6 = na
+float pivotLowV6 = ta.pivotlow(low,2,2)
+float pivotHighV6 = ta.pivothigh(high,2,2)
+var float lastLowV6 = na
+var float lastHighV6 = na
+var int lastLowBarV6 = na
+var int lastHighBarV6 = na
+var float longNeckV6 = na
+var float shortNeckV6 = na
+var float longBaseV6 = na
+var float shortBaseV6 = na
+var int longConfirmV6 = na
+var int shortConfirmV6 = na
+if newDay
+    dayHighV6 := na
+    dayLowV6 := na
+    dayBarsV6 := 0
+    dayCompleteV6 := true
+    priorUpBreakV6 := na
+    priorDownBreakV6 := na
+    priorRetestLowV6 := na
+    priorRetestHighV6 := na
+    lastLowV6 := na
+    lastHighV6 := na
+    lastLowBarV6 := na
+    lastHighBarV6 := na
+    longNeckV6 := na
+    shortNeckV6 := na
+    longConfirmV6 := na
+    shortConfirmV6 := na
+if cash
+    dayCompleteV6 := dayCompleteV6 and minuteET == 570+dayBarsV6
+    dayBarsV6 += 1
+    dayHighV6 := na(dayHighV6) ? high : math.max(dayHighV6,high)
+    dayLowV6 := na(dayLowV6) ? low : math.min(dayLowV6,low)
+if minuteET == 959 and dayCompleteV6 and dayBarsV6 == 390
+    priorHighV6 := dayHighV6
+    priorLowV6 := dayLowV6
+    priorRangeTimeV6 := time
+bool priorRangeKnownV6 = not na(priorRangeTimeV6) and time-priorRangeTimeV6 < 4*86400000 and minuteET < 959
+if MODEL == 12 and cash and priorRangeKnownV6
+    if close > priorHighV6 and close[1] <= priorHighV6
+        priorUpBreakV6 := bar_index
+        priorRetestLowV6 := low
+    if close < priorLowV6 and close[1] >= priorLowV6
+        priorDownBreakV6 := bar_index
+        priorRetestHighV6 := high
+    if not na(priorUpBreakV6)
+        priorRetestLowV6 := math.min(priorRetestLowV6,low)
+        if bar_index-priorUpBreakV6 > 5 or close < priorHighV6-0.25*atr
+            priorUpBreakV6 := na
+    if not na(priorDownBreakV6)
+        priorRetestHighV6 := math.max(priorRetestHighV6,high)
+        if bar_index-priorDownBreakV6 > 5 or close > priorLowV6+0.25*atr
+            priorDownBreakV6 := na
+    if ready and minuteET >= 575 and minuteET < 870
+        bool buyV6 = not na(priorUpBreakV6) and bar_index > priorUpBreakV6 and low <= priorHighV6+0.15*atr and close > priorHighV6 and close > high[1] and close > open and alignment == 1 and not submittedLongToday
+        bool sellV6 = not na(priorDownBreakV6) and bar_index > priorDownBreakV6 and high >= priorLowV6-0.15*atr and close < priorLowV6 and close < low[1] and close < open and alignment == -1 and not submittedShortToday
+        direction := buyV6 ? 1 : sellV6 ? -1 : 0
+        longStop := priorRetestLowV6-tick
+        shortStop := priorRetestHighV6+tick
+if MODEL == 13 and cash and dayKey[4] == dayKey and minuteET[4] >= 570
+    if not na(pivotLowV6)
+        int separation = bar_index-2-lastLowBarV6
+        if not na(lastLowBarV6) and separation >= 6 and separation <= 40 and math.abs(pivotLowV6-lastLowV6) <= 0.35*atr
+            float neckline = high[3]
+            for i = 3 to separation+1
+                neckline := math.max(neckline,high[i])
+            if neckline-math.max(pivotLowV6,lastLowV6) >= atr
+                longNeckV6 := neckline
+                longBaseV6 := math.min(pivotLowV6,lastLowV6)
+                longConfirmV6 := bar_index
+        lastLowV6 := pivotLowV6
+        lastLowBarV6 := bar_index-2
+    if not na(pivotHighV6)
+        int separation = bar_index-2-lastHighBarV6
+        if not na(lastHighBarV6) and separation >= 6 and separation <= 40 and math.abs(pivotHighV6-lastHighV6) <= 0.35*atr
+            float neckline = low[3]
+            for i = 3 to separation+1
+                neckline := math.min(neckline,low[i])
+            if math.min(pivotHighV6,lastHighV6)-neckline >= atr
+                shortNeckV6 := neckline
+                shortBaseV6 := math.max(pivotHighV6,lastHighV6)
+                shortConfirmV6 := bar_index
+        lastHighV6 := pivotHighV6
+        lastHighBarV6 := bar_index-2
+    if not na(longNeckV6) and (bar_index-longConfirmV6 > 20 or low < longBaseV6-tick)
+        longNeckV6 := na
+    if not na(shortNeckV6) and (bar_index-shortConfirmV6 > 20 or high > shortBaseV6+tick)
+        shortNeckV6 := na
+    if ready and minuteET >= 585 and minuteET < 870
+        bool buyV6 = not na(longNeckV6) and bar_index > longConfirmV6 and close > longNeckV6 and close[1] <= longNeckV6 and close > open and close > cashVWAP
+        bool sellV6 = not na(shortNeckV6) and bar_index > shortConfirmV6 and close < shortNeckV6 and close[1] >= shortNeckV6 and close < open and close < cashVWAP
+        direction := buyV6 ? 1 : sellV6 ? -1 : 0
+        if direction == 1
+            longStop := longBaseV6-tick
+            longNeckV6 := na
+        if direction == -1
+            shortStop := shortBaseV6+tick
+            shortNeckV6 := na
+if (MODEL == 14 or MODEL == 15) and (not completeOR or (direction == 1 and close <= rangeHigh) or (direction == -1 and close >= rangeLow))
+    direction := 0
+
+int filled = strategy.closedtrades + strategy.opentrades
+entriesToday += math.max(0, filled - nz(filled[1]))
+bool exitedThisBar = strategy.closedtrades > nz(strategy.closedtrades[1])
+if strategy.equity <= dayStartEquity - dailyLoss
+    dailyHalt := true
+if dailyHalt or minuteET >= 929 or time >= endDate or (newDay and strategy.position_size != 0)
+    strategy.cancel_all()
+    strategy.close_all(comment=dailyHalt ? "Daily loss halt" : "Session/date cutoff", immediately=true)
+
+var int candidates = 0
+var int riskRejected = 0
+var int marginRejected = 0
+var int submitted = 0
+var float minimumRisk = na
+var float activeStop = na
+var float activeTarget = na
+// V12: source half-size/add-to-winner principle; exact confirmation is a lab proxy.
+var int intendedQuantityV12 = 0
+var float confirmationPriceV12 = na
+var bool addedV12 = false
+if strategy.position_size == 0
+    intendedQuantityV12 := 0
+    confirmationPriceV12 := na
+    addedV12 := false
+bool signal = barstate.isconfirmed and inDates and entryWindow and direction != 0 and strategy.position_size == 0 and not exitedThisBar and not dailyHalt and entriesToday < maxDailyEntries and (na(lastEntryBar) or bar_index-lastEntryBar > (isScalp ? 2 : cooldown))
+if signal
+    candidates += 1
+    float stop = direction == 1 ? longStop : shortStop
+    target := na(target) ? close + direction * math.abs(close-stop) * (isScalp ? 1.25 : 2) : target
+    // Close estimate + entry tick + stop tick + one cushion tick + $2 round trip.
+    float expectedEntry = close + direction*tick
+    float unitRisk = (math.abs(expectedEntry-stop)+2*tick)*syminfo.pointvalue+2
+    float budget = riskCash
+    float margin = expectedEntry*syminfo.pointvalue/20
+    minimumRisk := na(minimumRisk) ? unitRisk : math.min(minimumRisk,unitRisk)
+    int quantity = int(math.min(syminfo.root == "MNQ" ? maxMicros : maxMinis, math.floor(budget/unitRisk), math.floor(strategy.equity/margin)))
+    bool riskFits = unitRisk <= budget and quantity >= 1
+    bool marginFits = margin <= strategy.equity
+    if not riskFits
+        riskRejected += 1
+    if not marginFits
+        marginRejected += 1
+    if riskFits and marginFits and (target-expectedEntry)*direction > 0
+        activeStop := stop
+        activeTarget := direction == 1 ? math.floor(target/tick)*tick : math.ceil(target/tick)*tick
+        int initialQuantity = MODEL == 15 ? math.max(1,int(math.floor(quantity/2.0))) : quantity
+        if MODEL == 15
+            intendedQuantityV12 := quantity
+            confirmationPriceV12 := direction == 1 ? high : low
+        strategy.entry("Entry", direction == 1 ? strategy.long : strategy.short, qty=initialQuantity)
+        lastEntryBar := bar_index
+        strategy.exit("Bracket", "Entry", stop=activeStop, limit=activeTarget)
+        submitted += 1
+        if MODEL == 9 or MODEL == 10 or MODEL == 12
+            submittedLongToday := submittedLongToday or direction == 1
+            submittedShortToday := submittedShortToday or direction == -1
+
+// One additional leg at most. No unrealized-profit funding or stop widening.
+// Every leg has a bracket placed on its submission bar and counts toward eight entries.
+if MODEL == 15 and barstate.isconfirmed and inDates and entryWindow and ready and completeOR and strategy.position_size != 0 and strategy.opentrades == 1 and not addedV12 and not dailyHalt and not exitedThisBar and entriesToday < maxDailyEntries and not newDay and bar_index-lastEntryBar > cooldown
+    int d = strategy.position_size > 0 ? 1 : -1
+    bool confirms = alignment == d and (close-confirmationPriceV12)*d > 0 and (close-strategy.position_avg_price)*d > 0 and (d == 1 ? close > rangeHigh : close < rangeLow)
+    float expectedAdd = close+d*tick
+    float currentQuantity = math.abs(strategy.position_size)
+    float existingRisk = currentQuantity*((math.abs(strategy.position_avg_price-activeStop)+2*tick)*syminfo.pointvalue+2)
+    float addUnitRisk = (math.abs(expectedAdd-activeStop)+2*tick)*syminfo.pointvalue+2
+    float addMargin = expectedAdd*syminfo.pointvalue/20
+    int cap = syminfo.root == "MNQ" ? maxMicros : maxMinis
+    int addQuantity = int(math.max(0,math.min(intendedQuantityV12-currentQuantity,cap-currentQuantity,math.floor((riskCash-existingRisk)/addUnitRisk),math.floor(strategy.equity/addMargin)-currentQuantity)))
+    float combinedRisk = existingRisk+addQuantity*addUnitRisk
+    if confirms and addQuantity >= 1 and combinedRisk <= riskCash and (activeTarget-expectedAdd)*d > 0 and (expectedAdd-activeStop)*d > 0
+        strategy.entry("Add",d == 1 ? strategy.long : strategy.short,qty=addQuantity,comment="Add planned $"+str.tostring(combinedRisk,"#.00"))
+        strategy.exit("Add bracket","Add",stop=activeStop,limit=activeTarget)
+        addedV12 := true
+        lastEntryBar := bar_index
+        submitted += 1
+
+plot(cash ? cashVWAP : na, "Cash-session VWAP", color=color.aqua, linewidth=2)
+plot(cash ? trendEMA : na, "Rolling EMA20", color=color.orange)
+plot((MODEL == 0 or MODEL == 9 or MODEL == 10) and rangeBars == 15 and cash ? rangeHigh : na, "Opening range high", color=color.new(color.lime,40), style=plot.style_linebr)
+plot((MODEL == 0 or MODEL == 9 or MODEL == 10) and rangeBars == 15 and cash ? rangeLow : na, "Opening range low", color=color.new(color.red,40), style=plot.style_linebr)
+plot(strategy.position_size != 0 ? activeStop : na, "Active stop", color=color.red, style=plot.style_linebr)
+plot(strategy.position_size != 0 ? activeTarget : na, "Active target", color=color.lime, style=plot.style_linebr)
+plotshape(signal, title="Candidate before risk filter", style=shape.circle, location=location.belowbar, color=color.orange, size=size.tiny)
+var int firstTime = time
+var table audit = table.new(position.top_right, 2, 8, bgcolor=color.new(color.black,15), border_width=1)
+if barstate.islast and showAudit
+    table.cell(audit,0,0,setup+" | "+phase,text_color=color.aqua)
+    table.cell(audit,1,0,"50K / 2K TRAILING",text_color=color.aqua)
+    table.cell(audit,0,1,"Loaded history",text_color=color.white)
+    table.cell(audit,1,1,str.format_time(firstTime,"yyyy-MM-dd",TZ)+" to "+str.format_time(time,"yyyy-MM-dd",TZ),text_color=color.white)
+    table.cell(audit,0,2,"Candidates / orders",text_color=color.white)
+    table.cell(audit,1,2,str.tostring(candidates)+" / "+str.tostring(submitted),text_color=color.white)
+    table.cell(audit,0,3,"Risk / margin failures",text_color=color.white)
+    table.cell(audit,1,3,str.tostring(riskRejected)+" / "+str.tostring(marginRejected),text_color=color.orange)
+    table.cell(audit,0,4,"Minimum candidate risk",text_color=color.white)
+    table.cell(audit,1,4,na(minimumRisk)?"No candidates":"$"+str.tostring(minimumRisk,"#.00"),text_color=color.white)
+    table.cell(audit,0,5,"Risk / max contracts",text_color=color.white)
+    table.cell(audit,1,5,"$"+str.tostring(riskCash)+" / "+str.tostring(syminfo.root == "MNQ" ? maxMicros : maxMinis),text_color=color.white)
+    table.cell(audit,0,6,"Entry window / costs",text_color=color.white)
+    table.cell(audit,1,6,"09:30-15:30 ET | $1/side + 1 tick",text_color=color.white)
+    table.cell(audit,0,7,"Quantified hypothesis",text_color=color.gray)
+    table.cell(audit,1,7,"$"+str.tostring(dailyGoal)+"/day is a target, not a promise",text_color=color.gray)

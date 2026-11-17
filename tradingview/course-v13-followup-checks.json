@@ -1,0 +1,29 @@
+{
+  "version": 13,
+  "createdAt": "2026-11-17T01:48:50.029Z",
+  "clientDate": "2026-11-16",
+  "reason": "Development passed predeclared gate:2162.50 net,407 native drawdown,17 trades. Freeze only later/full checks before results.",
+  "sourceSha256": "3110ed0e6e50b5781c3783edc347f61b5aa8e68ea941369edfe11f50d3bbb73b",
+  "fixed": "Same source, MNQ1!, standard1minute, custom Deep Oct3-Nov3,50K,risk200,cap30/3,halt300,eight entries,base1/side and1tick; only Research phase changes.",
+  "cases": [
+    {
+      "id": "flag-keltner-mnq-200-validation",
+      "strategy": "Flag Keltner Exit",
+      "symbol": "MNQ1!",
+      "phase": "Validation",
+      "risk": 200,
+      "version": 13,
+      "batch": 19
+    },
+    {
+      "id": "flag-keltner-mnq-200-full",
+      "strategy": "Flag Keltner Exit",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "version": 13,
+      "batch": 19
+    }
+  ],
+  "gate": "Full net must exceed2728.50 with positive halves and nativeDD<=2000; otherwise no additional cost/fill/NQ tests or tuning."
+}

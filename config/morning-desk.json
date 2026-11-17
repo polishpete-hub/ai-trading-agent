@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "timeZone": "America/New_York",
+  "runDirectory": "runs/morning-desk",
+  "pollSeconds": 60,
+  "briefTimes": [
+    "08:00",
+    "09:15"
+  ],
+  "catchUpMinutes": 90,
+  "newsPollMinutes": 5,
+  "calendarPollMinutes": 60,
+  "alerts": {
+    "enabled": true,
+    "minimumSeverity": "medium",
+    "categories": [
+      "rates",
+      "economy",
+      "trade",
+      "technology",
+      "geopolitics"
+    ],
+    "reminderMinutes": [
+      15,
+      5
+    ],
+    "quietStart": "18:00",
+    "quietEnd": "07:00",
+    "levelCrossings": true
+  },
+  "integrationGaps": [
+    {
+      "id": "truth-social",
+      "name": "Truth Social posts",
+      "status": "not-connected",
+      "reason": "No supported authenticated or licensed feed configured. Official White House statements are shown separately; they are not a substitute for the complete social feed.",
+      "url": "https://truthsocial.com/"
+    },
+    {
+      "id": "x",
+      "name": "X posts",
+      "status": "not-connected",
+      "reason": "No X API credential/provider configured. No account identity or post coverage is claimed.",
+      "url": "https://docs.x.com/"
+    },
+    {
+      "id": "earnings",
+      "name": "Nasdaq company earnings calendar",
+      "status": "not-connected",
+      "reason": "No verified comprehensive earnings provider configured. Missing coverage must not be read as no earnings scheduled.",
+      "url": "https://www.nasdaq.com/market-activity/earnings"
+    },
+    {
+      "id": "company-news",
+      "name": "Nasdaq company news",
+      "status": "partial",
+      "reason": "Apple Newsroom only. Other companies are not connected. Publisher update time is separate from publication time; this feed is not an earnings calendar.",
+      "url": "https://www.apple.com/ca/rss/"
+    },
+    {
+      "id": "speeches-calendar",
+      "name": "Comprehensive scheduled speeches",
+      "status": "partial",
+      "reason": "Published Fed speeches are collected. A comprehensive future speech schedule is not connected.",
+      "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
+    },
+    {
+      "id": "context-markets",
+      "name": "Yields, dollar and volatility",
+      "status": "partial",
+      "reason": "Official daily Treasury par yields are connected with dated observations. Intraday yields, dollar and volatility feeds are not connected.",
+      "url": "https://home.treasury.gov/treasury-daily-interest-rate-xml-feed"
+    }
+  ]
+}

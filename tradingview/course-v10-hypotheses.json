@@ -1,0 +1,15 @@
+{
+  "version": 10,
+  "frozenAt": "2026-11-04T07:05:58.031Z",
+  "name": "SMA Volatility Cross",
+  "sourceEvidence": "C:/Users/peter/Documents/ChatGPT/AI Trading Agent/strategy-agents/runs/tradingview-backtests/course-review-20261104-0700/source-review.json",
+  "sourceEvidenceSha256": "1006144bb3355128e1c5a9bb4c784abb2f34c3312369b481b1b6b284fccf359a",
+  "classification": "Exploratory Nasdaq laboratory adaptation of a course coding example; entire month already inspected.",
+  "courseRules": "Completed-bar SMA10 crosses SMA40 (strict previous ordering, current equality allowed), only when ATR20 exceeds its value ten chart periods earlier. Opposite SMA cross exits without requiring volatility expansion. No profit limit. Source hard/trailing stops are30pips.",
+  "adaptations": "Use standard1minute MNQ and explicitly follow current-chart-period source implementation rather than its10hour narrative. Fixed30Nasdaq-point signal-close protective stop and30point trailing distance are laboratory units, not an asserted pip conversion. Existing <=200cash-risk sizing replaces fixed1lot. Trail only on completed closes beyond actual entry by30points, prospectively; opposite cross exits next tick. No intrabar recalculation or same-bar reentry.",
+  "entry": "SMA10[1]<SMA40[1] and SMA10>=SMA40 long; reverse for short. ATR20>ATR20[10]. Require40consecutive prior one-minute intervals plus existing ready guard. No VWAP/EMA direction, opening-range or clock filter beyond existing cash entry window.",
+  "management": "Initial stop close-30 long/close+30 short, rounded outward to tick, noTP. While open and close-entry>30 long, tighten to max(oldstop,floor((close-30)/tick)*tick); mirrored short. Never loosen. Opposite SMA cross closes at next tick regardless of ATR. Common immediate daily/session/date halts retain priority.",
+  "constraints": "MNQ/NQ standard1minute; Oct3-Nov3;50000capital;200maxplannedrisk;2000observedDD;30MNQ/3NQ caps;300dailyhalt;eight entries;five-bar cooldown;base1/side+1tick. Preserve v4-v9.",
+  "gate": "Reproduce v6 full-month control2728.50/DD1068.50/33/PF2.126 without adding control to case ledger. Then only sma-volatility-mnq-200-development. Reject nonpositive or DD>2000; fewer than10trades sparse. Only positive DD-compliant >=10trades queues separately frozen later-half/full-month checks. Full must exceed v6net2728.50 and positive halves to proceed with2/4tick doubled-fee/highdetail audits. No tuning, risk changes or NQ expansion after failure.",
+  "sourceSha256": "ae388c544a4520f5abfeccc30ac8e637c01cf39278a816be1e72007308980704"
+}

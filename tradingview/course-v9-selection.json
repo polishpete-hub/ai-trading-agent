@@ -1,0 +1,19 @@
+{
+  "selectedAt": "2026-11-04T05:49:17.439227+00:00",
+  "development": {
+    "rsi-adx": {
+      "net": 58.5,
+      "drawdown": 160.5,
+      "trades": 2,
+      "status": "Sparse; fails predeclared minimum10 trades. No further tests or tuning."
+    },
+    "flag-macd": {
+      "net": 1993,
+      "drawdown": 407,
+      "trades": 15,
+      "status": "Passes predeclared development gate; later half next. Not yet stronger than v6."
+    }
+  },
+  "next": "flag-macd-mnq-200-validation",
+  "remainingGate": "Run full only if later net>0 and DD<=2000; stress/detail/audit only if full exceeds2728.50 with DD<=2000."
+}

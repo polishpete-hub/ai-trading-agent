@@ -1,0 +1,82 @@
+{
+  "id": "opf-opening-range",
+  "name": "15-minute opening-range breakout",
+  "course": "OnlyPropFirms — The 2-Hour Trading Day",
+  "kind": "orb",
+  "status": "conditional",
+  "blockedReason": null,
+  "requiredFeatures": [
+    "marketAligned"
+  ],
+  "parameters": {
+    "start": 585,
+    "end": 660,
+    "rangeMinutes": 15,
+    "symbolClass": "stock"
+  },
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "15-minute opening-range breakout",
+    "setup": "Mark the high and low of the first 15-minute cash-session candle, 9:30–9:45. Stay cautious in the middle of that range.",
+    "entry": "Trade a break above the high or below the low with directional momentum. The lesson allows the first break or a break-and-retest; a flag aligned with the break strengthens the setup.",
+    "exit": "Use prior highs/lows, pivot points, VWAP and gap-fill levels as targets. Stop beyond the relevant recent candle structure; the plan’s short example puts the stop above the recent candle highs.",
+    "risk": "Require sufficient distance to the next target for the planned reward/risk; the course illustrates aiming for 2R and taking partial profits.",
+    "gaps": "A retest is optional, not compulsory. Exact stop offset and close-versus-touch entry are not fixed across examples.",
+    "refs": [
+      {
+        "id": 304,
+        "term": "middle",
+        "pages": null
+      },
+      {
+        "id": 323,
+        "term": "9.45",
+        "pages": null
+      },
+      {
+        "id": 313,
+        "term": "target",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Choose the structural stop first, then size the contracts to the dollar loss you can accept. If the distance is too large, reduce size, wait for a better entry, or pass. Avoid imposing a tiny stop solely to trade a larger position.",
+    "Planning Exits asks for at least as much potential reward as risk; Create a Trading Plan aims for 2:1. The plan’s two-contract example takes one off at the first target and trails the remaining contract.",
+    "The daily-limit example says a trader whose good day is $500 should not lose more than $500 on a bad day, preferably something smaller such as $250. These are examples, not mandatory limits for all accounts.",
+    "The instructor describes finishing around 11:00, avoiding overtrading and repeating a small set of setups. The 9:30 open and 9:45 range refer to the US cash-session context.",
+    "The lesson titled How to Manage Risk mostly discusses claimed benefits of futures and contains repeated transcription filler. The concrete sizing/risk rules come from Contract Sizing, Planning Exits and Create a Trading Plan."
+  ],
+  "courseGaps": "No consistent account-percentage risk cap, fixed number of daily losses, or completely mechanical definition of every flag is supplied. Chart-specific point distances are worked examples. Prop-firm rules mentioned in the material are not verified as current.",
+  "evidence": [
+    {
+      "id": 304,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\8. The 15 Minute Opening Range (transcribed on 26-Feb-2026 08-28-52).txt",
+      "pages": null,
+      "term": "middle"
+    },
+    {
+      "id": 323,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\9. Chapter 9 - Building and Testing Your Trading Plan\\2. Create a Trading Plan (transcribed on 26-Feb-2026 09-50-35).txt",
+      "pages": null,
+      "term": "9.45"
+    },
+    {
+      "id": 313,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+      "pages": null,
+      "term": "target"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

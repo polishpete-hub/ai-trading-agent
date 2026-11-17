@@ -1,0 +1,230 @@
+//@version=6
+// Quantified course hypothesis, not an exact reproduction of discretionary teaching.
+// Native Strategy Tester only. No alerts, webhooks, or broker connection.
+// Execution differs from the local lab: risk is estimated at signal close, fills
+// follow TradingView's broker emulator, and limit exits do not incur tick slippage.
+strategy("Nasdaq Lab - VWAP Reclaim v1", overlay=true, initial_capital=10000, currency=currency.USD, default_qty_type=strategy.fixed, default_qty_value=1, pyramiding=0, commission_type=strategy.commission.cash_per_contract, commission_value=1, slippage=1, margin_long=5, margin_short=5, calc_on_every_tick=false, calc_on_order_fills=false, process_orders_on_close=false, use_bar_magnifier=false, max_bars_back=1600)
+
+const int MODEL = 2
+const string TZ = "America/New_York"
+float riskPercent = input.float(0.25, "Planned risk (% equity)", minval=0.01, maxval=1, step=0.05)
+int startDate = input.time(timestamp("01 Jan 2020 00:00 +0000"), "Start date (available chart history)")
+int endDate = input.time(timestamp("01 Jan 2030 00:00 +0000"), "End date")
+bool showAudit = input.bool(true, "Show research audit table")
+
+if barstate.isfirst
+    if (syminfo.root != "NQ" and syminfo.root != "MNQ") or syminfo.type != "futures"
+        runtime.error("Use NQ or MNQ futures only.")
+    if timeframe.in_seconds() != 60 or not chart.is_standard
+        runtime.error("Use standard one-minute candles.")
+
+int minuteET = hour(time, TZ) * 60 + minute(time, TZ)
+int dayKey = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+bool newDay = barstate.isfirst or dayKey != dayKey[1]
+bool cash = minuteET >= 570 and minuteET < 960
+bool entryWindow = minuteET >= 570 and minuteET < 659
+bool inDates = time >= startDate and time < endDate
+float tick = syminfo.mintick
+
+// Reproduce the local rolling 81-bar EMA calculation and 14-bar mean true range.
+f_ema(int offset) =>
+    int oldest = math.min(80, bar_index)
+    float value = close[oldest]
+    if oldest > offset
+        for k = 1 to oldest - offset
+            value := close[oldest-k] * (2.0/21.0) + value * (19.0/21.0)
+    value
+float trendEMA = f_ema(0)
+float priorEMA = f_ema(3)
+float atr = ta.sma(ta.tr(true), 14)
+bool contiguous = true
+for i = 0 to 13
+    if na(time[i+1]) or time[i] - time[i+1] != 60000
+        contiguous := false
+
+var float cumulativePV = 0
+var float cumulativeVolume = 0
+var float cashOpen = na
+var float previousCashClose = na
+var int previousCloseTime = na
+var float rangeHigh = na
+var float rangeLow = na
+var int rangeBars = 0
+var bool completeRangeSequence = true
+var float dayStartEquity = 10000
+var int entriesToday = 0
+var bool dailyHalt = false
+if newDay
+    cumulativePV := 0
+    cumulativeVolume := 0
+    cashOpen := na
+    rangeHigh := na
+    rangeLow := na
+    rangeBars := 0
+    completeRangeSequence := true
+    dayStartEquity := strategy.equity
+    entriesToday := 0
+    dailyHalt := false
+if minuteET == 570
+    cashOpen := open
+if minuteET == 959
+    previousCashClose := close
+    previousCloseTime := time
+if cash
+    cumulativePV += hlc3 * volume
+    cumulativeVolume += volume
+if minuteET >= 570 and minuteET < 585
+    completeRangeSequence := completeRangeSequence and minuteET == 570 + rangeBars
+    rangeHigh := na(rangeHigh) ? high : math.max(rangeHigh, high)
+    rangeLow := na(rangeLow) ? low : math.min(rangeLow, low)
+    rangeBars += 1
+float cashVWAP = cumulativeVolume > 0 ? cumulativePV / cumulativeVolume : na
+int alignment = close > cashVWAP and trendEMA > priorEMA ? 1 : close < cashVWAP and trendEMA < priorEMA ? -1 : 0
+bool ready = bar_index >= 24 and contiguous and atr > 0 and not na(cashVWAP)
+float pullbackHigh = ta.highest(high[1], 3)
+float pullbackLow = ta.lowest(low[1], 3)
+float longStop = ta.lowest(low, 3) - tick
+float shortStop = ta.highest(high, 3) + tick
+int barsSinceCashClose = ta.barssince(minuteET == 959)
+
+int direction = 0
+float target = na
+float trigger = na
+if ready
+    if MODEL == 0
+        bool complete = rangeBars == 15 and completeRangeSequence and minuteET >= 585
+        direction := complete and close[1] <= rangeHigh and close > rangeHigh ? 1 : complete and close[1] >= rangeLow and close < rangeLow ? -1 : 0
+        if direction != alignment
+            direction := 0
+    else if MODEL == 1
+        float impulse = close[4] - open[11]
+        int d = impulse >= 1.5 * atr ? 1 : impulse <= -1.5 * atr ? -1 : 0
+        bool countertrend = d == 1 ? close[1] < open[3] : d == -1 and close[1] > open[3]
+        trigger := d == 1 ? pullbackHigh : pullbackLow
+        bool cross = d != 0 and (close-trigger)*d > 0 and (close[1]-trigger)*d <= 0
+        if d == alignment and countertrend and pullbackHigh-pullbackLow <= 1.5*atr and cross
+            direction := d
+    else if MODEL == 2
+        bool wasBelow = false
+        for i = 1 to 8
+            if dayKey[i] == dayKey and minuteET[i] >= 570 and close[i] < cashVWAP
+                wasBelow := true
+        bool holds = close[1] > cashVWAP and close[2] > cashVWAP and close[3] > cashVWAP
+        if wasBelow and holds and pullbackHigh-pullbackLow <= 1.5*atr and close[1] <= pullbackHigh and close > pullbackHigh and alignment == 1
+            direction := 1
+    else if MODEL == 3
+        // Match the local history cap: the previous close must exist in 1,600 bars.
+        bool priorKnown = not na(previousCloseTime) and barsSinceCashClose < 1600
+        int d = previousCashClose > cashOpen ? 1 : previousCashClose < cashOpen ? -1 : 0
+        trigger := d == 1 ? pullbackHigh : pullbackLow
+        float candidateStop = d == 1 ? longStop : shortStop
+        if priorKnown and not na(cashOpen) and math.abs(cashOpen-previousCashClose) >= atr and d != 0 and d == alignment and (previousCashClose-close)*d >= math.abs(close-candidateStop)*2 and (close-trigger)*d > 0 and (close[1]-trigger)*d <= 0
+            direction := d
+            target := previousCashClose
+    else if MODEL == 4
+        // Previous 60 cash bars only. Two bars to the right must already be closed.
+        float highNew = na
+        float highOld = na
+        float lowNew = na
+        float lowOld = na
+        int highNewTime = na
+        int highOldTime = na
+        int lowNewTime = na
+        int lowOldTime = na
+        for i = 3 to 58
+            if dayKey[i+2] == dayKey and minuteET[i+2] >= 570 and minuteET[i-2] < 960
+                bool swingHigh = high[i] > high[i-1] and high[i] > high[i-2] and high[i] > high[i+1] and high[i] > high[i+2]
+                bool swingLow = low[i] < low[i-1] and low[i] < low[i-2] and low[i] < low[i+1] and low[i] < low[i+2]
+                if swingHigh
+                    if na(highNew)
+                        highNew := high[i]
+                        highNewTime := time[i]
+                    else if na(highOld)
+                        highOld := high[i]
+                        highOldTime := time[i]
+                if swingLow
+                    if na(lowNew)
+                        lowNew := low[i]
+                        lowNewTime := time[i]
+                    else if na(lowOld)
+                        lowOld := low[i]
+                        lowOldTime := time[i]
+        if not na(highOld) and highNew < highOld and alignment == 1
+            float slope = (highNew-highOld)/(highNewTime-highOldTime)
+            float lineNow = highNew+slope*(time-highNewTime)
+            float linePrev = highNew+slope*(time[1]-highNewTime)
+            if close[1] <= linePrev and close > lineNow and close[1] <= lineNow
+                direction := 1
+        if direction == 0 and not na(lowOld) and lowNew > lowOld and alignment == -1
+            float slope = (lowNew-lowOld)/(lowNewTime-lowOldTime)
+            float lineNow = lowNew+slope*(time-lowNewTime)
+            float linePrev = lowNew+slope*(time[1]-lowNewTime)
+            if close[1] >= linePrev and close < lineNow and close[1] >= lineNow
+                direction := -1
+
+int filled = strategy.closedtrades + strategy.opentrades
+entriesToday += math.max(0, filled - nz(filled[1]))
+bool exitedThisBar = strategy.closedtrades > nz(strategy.closedtrades[1])
+if strategy.equity <= dayStartEquity * 0.99
+    dailyHalt := true
+if dailyHalt or minuteET >= 659 or time >= endDate or (newDay and strategy.position_size != 0)
+    strategy.cancel_all()
+    strategy.close_all(comment=dailyHalt ? "Daily loss halt" : "Session/date cutoff", immediately=true)
+
+var int candidates = 0
+var int riskRejected = 0
+var int marginRejected = 0
+var int submitted = 0
+var float minimumRisk = na
+var float activeStop = na
+var float activeTarget = na
+bool signal = barstate.isconfirmed and inDates and entryWindow and direction != 0 and strategy.position_size == 0 and not exitedThisBar and not dailyHalt and entriesToday < 4
+if signal
+    candidates += 1
+    float stop = direction == 1 ? longStop : shortStop
+    target := na(target) ? close + direction * math.abs(close-stop) * 2 : target
+    // Close estimate + entry tick + stop tick + one cushion tick + $2 round trip.
+    float expectedEntry = close + direction*tick
+    float unitRisk = (math.abs(expectedEntry-stop)+2*tick)*syminfo.pointvalue+2
+    float budget = strategy.equity*riskPercent/100
+    float margin = expectedEntry*syminfo.pointvalue/20
+    minimumRisk := na(minimumRisk) ? unitRisk : math.min(minimumRisk,unitRisk)
+    bool riskFits = unitRisk <= budget
+    bool marginFits = margin <= strategy.equity
+    if not riskFits
+        riskRejected += 1
+    if not marginFits
+        marginRejected += 1
+    if riskFits and marginFits and (target-expectedEntry)*direction > 0
+        activeStop := stop
+        activeTarget := direction == 1 ? math.floor(target/tick)*tick : math.ceil(target/tick)*tick
+        strategy.entry("Entry", direction == 1 ? strategy.long : strategy.short, qty=1)
+        strategy.exit("Bracket", "Entry", stop=activeStop, limit=activeTarget)
+        submitted += 1
+
+plot(cash ? cashVWAP : na, "Cash-session VWAP", color=color.aqua, linewidth=2)
+plot(cash ? trendEMA : na, "Rolling EMA20", color=color.orange)
+plot(MODEL == 0 and rangeBars == 15 and cash ? rangeHigh : na, "Opening range high", color=color.new(color.lime,40), style=plot.style_linebr)
+plot(MODEL == 0 and rangeBars == 15 and cash ? rangeLow : na, "Opening range low", color=color.new(color.red,40), style=plot.style_linebr)
+plot(strategy.position_size != 0 ? activeStop : na, "Active stop", color=color.red, style=plot.style_linebr)
+plot(strategy.position_size != 0 ? activeTarget : na, "Active target", color=color.lime, style=plot.style_linebr)
+plotshape(signal, title="Candidate before risk filter", style=shape.circle, location=location.belowbar, color=color.orange, size=size.tiny)
+var int firstTime = time
+var table audit = table.new(position.top_right, 2, 8, bgcolor=color.new(color.black,15), border_width=1)
+if barstate.islast and showAudit
+    table.cell(audit,0,0,"VWAP Reclaim | LAB V1",text_color=color.aqua)
+    table.cell(audit,1,0,"NATIVE BACKTEST",text_color=color.aqua)
+    table.cell(audit,0,1,"Loaded history",text_color=color.white)
+    table.cell(audit,1,1,str.format_time(firstTime,"yyyy-MM-dd",TZ)+" to "+str.format_time(time,"yyyy-MM-dd",TZ),text_color=color.white)
+    table.cell(audit,0,2,"Candidates / orders",text_color=color.white)
+    table.cell(audit,1,2,str.tostring(candidates)+" / "+str.tostring(submitted),text_color=color.white)
+    table.cell(audit,0,3,"Risk / margin failures",text_color=color.white)
+    table.cell(audit,1,3,str.tostring(riskRejected)+" / "+str.tostring(marginRejected),text_color=color.orange)
+    table.cell(audit,0,4,"Minimum candidate risk",text_color=color.white)
+    table.cell(audit,1,4,na(minimumRisk)?"No candidates":"$"+str.tostring(minimumRisk,"#.00"),text_color=color.white)
+    table.cell(audit,0,5,"Risk / max contracts",text_color=color.white)
+    table.cell(audit,1,5,str.tostring(riskPercent)+"% / 1",text_color=color.white)
+    table.cell(audit,0,6,"Entry window / costs",text_color=color.white)
+    table.cell(audit,1,6,"09:30-11:00 ET | $1/side + 1 tick",text_color=color.white)
+    table.cell(audit,0,7,"Quantified hypothesis",text_color=color.gray)
+    table.cell(audit,1,7,"Native fills differ from local lab",text_color=color.gray)

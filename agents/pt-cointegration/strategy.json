@@ -1,0 +1,63 @@
+{
+  "id": "pt-cointegration",
+  "name": "Other cointegration structures",
+  "course": "AlgoTrading101 archive — PT101 Practical Python for Finance & Trading",
+  "kind": "context",
+  "status": "blocked",
+  "blockedReason": "Research structures lack a chosen universe, fitted model, entry/exit thresholds and risk specification.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Other cointegration structures",
+    "setup": "The overview describes bond-futures structures, execution-based spread legging, and long/short stock baskets with matched factor sensitivities.",
+    "entry": "For proxy-guided legging of A−B: a down-moving proxy can lead to queuing the short B first, then buying A; an up-moving proxy can lead to buying A first, then shorting B.",
+    "exit": "Abandon an unfilled first-leg opportunity; manage the completed structure according to its convergence thesis. The stock-basket description uses ongoing additions/removals while keeping factor exposures aligned.",
+    "risk": "An overview is not a complete hedge calibration. Execution risk remains when one leg fills first.",
+    "gaps": "No complete basket-selection model, turnover rule or stop policy is provided in the overview.",
+    "refs": [
+      {
+        "id": 376,
+        "term": "Case 1",
+        "pages": null
+      },
+      {
+        "id": 376,
+        "term": "Long-Term",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Align timestamps and distinguish settlement prices from actually tradable prices. The teaser backtest explicitly uses assets with different closing times and does not establish a live-executable result.",
+    "Size legs for their relevant exposure, including volatility, contract point value and currency. Equal dollar notionals do not automatically produce a hedge.",
+    "Diversify across pairs and include transaction costs. The example of 20 pairs at 5% capital each is an illustration, not a universal risk rule.",
+    "The teaser explicitly omits stop losses and unusual-market filters and warns that crisis divergence can create significant losses."
+  ],
+  "courseGaps": "The PDFs do not supply a universal z-score trigger, lookback, stop threshold or holding period for the volatility pair. These must remain unspecified rather than being filled with common pairs-trading defaults.",
+  "evidence": [
+    {
+      "id": 376,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\PT101 Practical Python for Finance & Trading Masterclass\\Chapter 10  Practical Cointegration Trading Ideas\\Cointegration Trading Ideas.pdf",
+      "pages": null,
+      "term": "Case 1"
+    },
+    {
+      "id": 376,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\PT101 Practical Python for Finance & Trading Masterclass\\Chapter 10  Practical Cointegration Trading Ideas\\Cointegration Trading Ideas.pdf",
+      "pages": null,
+      "term": "Long-Term"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

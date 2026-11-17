@@ -1,0 +1,23 @@
+{
+  "declaredAt": "2026-11-04T05:56:29.361Z",
+  "classification": "Post-screen exploratory supplemental robustness of a lower-drawdown tradeoff; not a pass of the original full-return gate.",
+  "reason": "Full2688 is40.50 below v6. Native drawdown722 is346.50 lower, both halves positive, all27 native table trades reconcile. User requests continued indicator research under2000DD. Evaluate fixed cost/fill sensitivity without changing strategy, risk, selected leader or original plan.",
+  "frozenSourceSha256": "d1ac0c43b2cff59d84b776308cd7df6efc62b44cdf4568a43b9b148bba49bd10",
+  "tests": [
+    {
+      "id": "flag-macd-mnq-200-cost2",
+      "commissionPerSide": 2,
+      "slippageTicks": 2
+    },
+    {
+      "id": "flag-macd-mnq-200-cost4",
+      "commissionPerSide": 2,
+      "slippageTicks": 4
+    },
+    {
+      "id": "flag-macd-mnq-200-magnifier",
+      "barMagnifier": true
+    }
+  ],
+  "stop": "Exactly these three checks; no further threshold searches or risk increase. Do not select v9 as the highest-return candidate. Positive stress and DD<=2000 support only an observed tradeoff."
+}

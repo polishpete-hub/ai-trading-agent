@@ -1,0 +1,19 @@
+{
+  "selectedAt": "2026-11-04T04:59:18.3156558Z",
+  "candidate": "Flag Structural Runner",
+  "development": {
+    "profitFactor": 2.647,
+    "drawdown": 407,
+    "pnl": 1615.5,
+    "trades": 17
+  },
+  "comparison": "Positive but weaker than v6 development2162.50. Not promoted as leader.",
+  "checks": [
+    "Validation",
+    "Full month",
+    "Cost2",
+    "Cost4",
+    "High fill detail"
+  ],
+  "rule": "No parameter changes. Complete the declared comparison; do not promote unless risk and robustness support it."
+}

@@ -1,0 +1,27 @@
+{
+  "createdAt": "2026-11-04T10:06:54.291Z",
+  "classification": "Descriptive static source review, not a new backtest or untouched validation. Protocol recorded after initial v6 source inspection and before detailed comparison.",
+  "scope": [
+    "Frozen selected v6 Flag Outside OR path",
+    "Frozen v9 Flag MACD Confirmation path",
+    "Signal availability, entry order timing, sizing formula, stop/target binding and guard limitations"
+  ],
+  "files": [
+    "tradingview/research-course-50k-v6.pine",
+    "tradingview/research-course-indicators-50k-v9.pine"
+  ],
+  "checks": [
+    "Trace active signal inputs and confirm no future-data request in selected paths.",
+    "Compare v9 additions and inherited order/risk code.",
+    "Record exact source line spans and hashes.",
+    "Distinguish base-cost planned risk from actual next-bar fills and altered stress properties.",
+    "Check what guard inputs enforce by code versus frozen selected UI values."
+  ],
+  "prohibited": [
+    "No Pine edits",
+    "No native rerun",
+    "No parameter tuning",
+    "No claim of independent signal-OHLC reconstruction or intrabar execution proof"
+  ],
+  "ranking": "Use existing native results; do not change ranking based on code review."
+}

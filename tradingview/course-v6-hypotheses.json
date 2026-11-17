@@ -1,0 +1,137 @@
+{
+  "frozenAt": "2026-11-04T04:44:00.801999+00:00",
+  "version": 6,
+  "status": "Screens and declared MNQ follow-ups complete. Flag Outside OR leads; Double Turn rejected after negative later half; Prior Day Retest sparse.",
+  "reviewScope": "Revisited actual source files: OnlyPropFirms Pattern Recognition, Timing Entries, Planning Exits and Identifying Consolidation; SML breakout/breakdown, traps and setup examples; Tori drawing and action/safety lines; Warrior Class 6 pages 57-59 including rendered pages 57 and 59. The broader 667-document inventory is discovery metadata, not a claim of rereading every document.",
+  "constraints": "Unchanged NQ/MNQ standard 1m; Oct 3-Nov 3; $50,000; planned risk <=$200; observed drawdown <=$2,000; $300 daily loss halt; 30 MNQ/3 NQ caps; eight daily entries; next-open entries; base $1/contract/side plus 1 tick. No portfolio or broker changes.",
+  "candidates": [
+    {
+      "id": "prior-day-retest",
+      "name": "Prior Day Retest",
+      "course": "StockMarketLab breakout confirmation and retest concept",
+      "coursePrinciple": "Distinguish the initial break, the pullback and subsequent continuation; wait for confirmation.",
+      "labRules": "Track completed 09:30-16:00 ET cash-session high/low only when all 390 consecutive bars exist. Use the most recent complete session less than four days old; skip if missing. Between 09:35 and 14:29, after a confirmed close crossing a prior-session boundary, allow up to five subsequent bars for a retest within 0.15 current ATR and require close outside the boundary, beyond the preceding bar high/low, aligned body and v4 VWAP/EMA alignment. Invalidate a close more than 0.25 ATR back inside. Stop beyond the extreme from break through retest by one tick; target 2R from signal close. At most one submitted order per direction per day.",
+      "adaptation": "The prior-session level, session completeness rule, all numerical thresholds, VWAP/EMA filter, futures execution and fixed 2R are lab assumptions. This does not reproduce discretionary tape reading.",
+      "evidence": [
+        {
+          "sourceId": 105,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 5 - Mastering Price Action\\5 - Mastering Breakout and Breakdowns_m4a.txt",
+          "sha256": "2c5417ba0f38edec49d3b025feb8ec2cdcbed05e3a8943b5e358adf7296e96cc",
+          "locator": "Characters 2450-3700",
+          "excerpt": "ave a break and a continuation sometimes you might have a break and you might get the first pullback that's the second part once you get the first pullback a few things may happen on on a breakout star breaks out pullback continues which is a continuation break or the start breaks out pullback and dumps or sometimes the star goes out and just dumps right we want to be and to understand what happening or what will most likely happen based on the breakout and there's a lot a few factors that we we need to consider outfitters number one how is this start breaking out number two what happens on the breakout is as strong breakout as a week breakout sometimes even if it's a strong breakout stop might retest the support level if it retest the support level we can read if this is a strong retest or if it's a week retest if it's a strong retest and received buying pressure stepping in here we now have high probability that the start may continuously go up now if it's a week pullback right and it doesn't have a lot of buying pressure on the upside this could just selloff right so understanding these is very important as a ministry lesson examples right now this right here is strong breakout what makes this a strong breakout you can see stoc"
+        },
+        {
+          "sourceId": 106,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 5 - Mastering Price Action\\6 - Mechanisms of Traps_m4a.txt",
+          "sha256": "847c90c6f081124862f4bc613a5568dd56a0c2313dcb2ae19b568cc84692a3bd",
+          "locator": "Characters 27700-28800",
+          "excerpt": "cular Point This Candle Looked Full Strong and Green Something like Right Look Very Stronger Point so What Happens Is during This Point People Chase This Fear of Missing out People Only Miss on the Move so They Start Buying Wood Surgeons and Creates More Buying Pressure for That Moment Once That Buying Pressure Dies out Candle Ends up Looking like This so Waiting for the Candle to Close and Waiting to See What It Shows You Is Extremely Important so What I Use When I Am Smaller Time Frames I Always Use the Five Minute Chart with the One Minute Chart I Used Both in Common Combination Right I Want to See What the Five Minute Showing a Look of What Is Showing II Want to See These Clothes I Want to See Your Strong Close by When I like to Get into Trade. Breaks Out Of Resistance Point I Want to See You Close above There I Want the Candle to Close above That Level I Wanted to See the Candle Being above That Level for 10 Seconds 20 Seconds No I Want to See the Candle Close That Itself Is Going to Give Me a High Confirmation on the Trait Now Let's Jump over to Our Chart and Let Me Show You So"
+        }
+      ]
+    },
+    {
+      "id": "double-turn",
+      "name": "Double Turn Break",
+      "course": "OnlyPropFirms Pattern Recognition",
+      "coursePrinciple": "Repeated tests of a high/low followed by a break of the intervening swing level. Tops and bottoms need not be perfectly equal.",
+      "labRules": "Use confirmed 2-left/2-right pivots, known only two completed bars after their extrema. Two successive same-type cash pivots must be 6-40 bars apart, within 0.35 current ATR, and have an intervening opposite excursion at least 1 ATR. Freeze neckline and extremes at second-pivot confirmation. On a later bar within 20 bars, 09:45-14:29, require close crossing the neckline, aligned candle body and appropriate side of cash VWAP. Cancel if a candle breaches the outer extreme by more than one tick. One attempt per detected pattern. Stop one tick beyond the outer extreme; 2R target.",
+      "adaptation": "Pivot widths, tolerance, separation, expiration, VWAP filter and fixed 2R are lab choices. No signal is backdated to the pivot bar.",
+      "evidence": [
+        {
+          "sourceId": 308,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\6. Chapter 6 - Intermediate Trading Strategies\\4. Pattern Recognition (transcribed on 26-Feb-2026 08-42-45).txt",
+          "sha256": "8ee24bc73ade3949d5426a62f5daa28134a8230329f8f0569de9be207bdd04c5",
+          "locator": "Characters 1000-2800",
+          "excerpt": "s a good example of a double bottom. Obviously, we had support bounced around there. Nineteen thousand seven seventy five. We kind of pushed back up and we tested that level again and then broke out to the upside. A little bit of a W W pattern there. But I would, you know, basically call that a double bottom, meaning that the market sold off, bounced. Pushed back up, tested it again and then rebounded and broke through that high up there. You got something trying to just like see. It's not always so easy to just like look back and kind of figure out all the different patterns. Sometimes there is no pattern. And that's also an example of kind of a time to not trade. And yeah, just kind of going back through here. I'm also on the 15 minute chart. Sometimes go in like a smaller time frame. You'll see those patterns more often on a small time. Frame rate. So there we go. Even like looking at like here today, the same way that we get kind of a double top or double bottom, I should say, we can also get these kind of double tops. Now, the thing about this is not every top or double bottom top area is going to be perfectly in line. Sometimes you're going to get these little fake outs back up and then that move back down there. I'm trying to see if I can find like a head and shoulders. Pattern or something like that. I mean, a head and shoulders pattern. You're basically looking like the market kind of pushes up and then makes another hole, but then it pulls back and doesn't make a new high and starts to break down. So your short is kind of like right there. That would be like your head and shoulders pattern. Basically the left shoulder, the head, the right shoulder, and then the break to the downside, which we can also play out in. In terms of being an inverse head and shoulder"
+        },
+        {
+          "sourceId": 308,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\6. Chapter 6 - Intermediate Trading Strategies\\4. Pattern Recognition (transcribed on 26-Feb-2026 08-42-45).txt",
+          "sha256": "8ee24bc73ade3949d5426a62f5daa28134a8230329f8f0569de9be207bdd04c5",
+          "locator": "Characters 5800-7300",
+          "excerpt": "and then that pullback. So it's almost like giving you an edge to be like, I can wait, right? Like I don't expect the market to just go straight here and not retest that level. I think there'll be a good chance that we retest that level and then I can look for my entry. So that's, you know, playing into same thing with like a short, if the market's pushing up to level, gets stuck at that level twice, you know, well, there's your, short opportunity when we break that previous little bit of a low, kind of being that handle of that cup or whatever you want to call it, that little flag, little bull flag breakout. This is kind of where you want to be shorting when we break back below that low there. So you can see now it's like, now that's kind of the pattern from there. We push back up, get denied and see that. So it's more so like being able to see the pattern forming and being like, okay, all right. Now I expect that if the bulls are going to, you know, if the bulls are going to, you know, if the bulls are going to, or the bears are going to be strong here, what's going to happen. We're going to double top. And then I can look for my short. And again, it's not always perfect, right? Like not always does the market push right back up. Sometimes it doesn't make it all the way back up in there, but you're just basically looking for, is this, you know, on that setup, is that if this is the high, are we pushing all the way back up to that high or are we getting stuck right there? An"
+        }
+      ]
+    },
+    {
+      "id": "flag-outside-or",
+      "name": "Flag Outside OR",
+      "course": "OnlyPropFirms Identifying Consolidation",
+      "coursePrinciple": "Avoid trading in the middle of the completed 15-minute opening range; wait for a break out of the consolidation.",
+      "labRules": "Keep v4 Flag Breakout entry, stop, target, sizing and time limits exactly unchanged. Add only: completed consecutive 09:30-09:44 opening range required; long signal close must exceed its high, short signal close must be below its low. No parameter grid.",
+      "adaptation": "This is a source-motivated filter of an already inspected benchmark, not an independent strategy or untouched experiment.",
+      "evidence": [
+        {
+          "sourceId": 314,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\6. Identifying Consolidation (transcribed on 26-Feb-2026 09-04-59).txt",
+          "sha256": "b5ce13ee23935ab23a0ff47f9eef67794ac5d28add2caf68cd9c49f53f53c9c1",
+          "locator": "Characters 900-2400",
+          "excerpt": "And how do I kind of look for this type of setup to play out? Really, what I want to see is a confirmation of a breakout being like this breakout right here. And then I want to see what the trend obviously is up or trending up. Got this little bit of resistance right there. So I want to see what I want to see. I want to see a bull flag, right? We just pushed off the view. Up something to think about here is that a lot of the really solid kind of good moves in the market normally start somewhere near the view. Up somewhere near that volume weighted average price because the market makers, the bigger guys, they're adding to their positions. They're buying there at the view. Up they're looking for that next move up. And as you can see here, we break out that bull flag right here. We have this resistance. There at the 92. So there's our bull flag. The breakout through that high 93 85 level. And look at this thing. Just get you 100 points. Just kind of waiting for that consolidation zone to break out. And a lot of times the market is going to be just in these channels, right? There's going to be a lot of times where the market is going to get stuck in a channel. It's going to chop around. And that's kind of like where these flags are so great because you can identify this flag and be like, hey, if we break below the low here, I'm looking for a move down. This actually played out perfectly with the 15 minute opening range. 15 minute opening range is also kind of a great rule of thu"
+        },
+        {
+          "sourceId": 313,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+          "sha256": "5a5a33380bfc276097b29da0db1ef0df7a44f7b8c2b9237d10ee94c65e6385c0",
+          "locator": "Characters 0-1500",
+          "excerpt": "We've talked about your entries. Let's talk about your exits. Let's talk about where should you be looking to take profit at once you enter a trade. This is a great example. We got the 15-minute range here from this morning. And as you can see, we broke to the downside, the 15-minute range there. We had a little bear flag. We had this set up for the short. We kind of pushed back up. We tested it. So if I'm getting, let's say I'm getting short right here. I'm short when we break below the low of that candle. So I'm short at the 83s. My stop is up into this level. At this point, I'm like, I don't want it back above 500. I kind of want to keep it in mind. So I'm also managing my position sizing as well, knowing that I'm going to risk 30 points here. So if I know I'm risking 30 points, I need to make at least 30 points. 40 to 50, 60 points would be better. So where is a target from there that would make sense? So 480, you can see the market moved all the way down there to the 400s. Why did it move down there to the 400s? First off, we've got the VWAP up here. So we know the trend is pointing down. We broke the 15-minute opening. So I'm looking for basically right off the bat. I know that I pretty much want to try to take some profit down here in the 420s from the 480s to the 420s. That's 60 points. So that gives me my $2. One risk to reward on this trade so I can take some profit into this sell-off. So my first target, I need to get my 60 points here, right? I need to get that 60"
+        }
+      ]
+    }
+  ],
+  "notPromoted": [
+    {
+      "course": "Warrior one-minute ORB",
+      "reason": "The original lesson requires stock-specific gap/float/relative-volume/catalyst context and presents cent-sized exits. A Nasdaq translation would remove substantial defining conditions. Not represented as a faithful futures strategy.",
+      "evidence": [
+        {
+          "sourceId": 182,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Warrior Pro Trading Course\\02. Warrior Trading - Day Trading Course\\06. Momentum Strategies\\Day_Trading_Course_-_Class_6.pdf",
+          "sha256": "22d81ca5ada1e45ce950331ed3888553dad9dc27c41a378484a481ecb3c34b63",
+          "locator": "PDF page 57",
+          "excerpt": "1min Opening Range \nBreakout Setup\nThe 1min ORB is a Gap and Go Strategy chart pattern.  It’s only for the 1min chart.\nTime Frame: Best from 9:30am – 9:35am.  \nStock Type: Best is Low Float Stock (under 50mil share), but all floats work as long as there is \nhigh relative volume.\nEntry: The first 1min candle should be a small candle, or a doji.   When the 2nd candle breaks \nthe high, I enter at that price.  This is like a 1min Micro Pullback (discussed in Part 2)\nStop Loss: Stop is the low of the opening 1min candle, or arbitrary stops at  5-10-20 cents.  \nProfit Target: 10-20-40 cents.\nRange Today: Should already be up at least 10%\nRequirements: Stock should have a Catalyst or be a former runner, but technical breakouts are \nokay.\nPrice Range: Price preferred between $1.50-10.00, but applicable for all prices.  Higher prices \nshould be 5min patterns only.\nHow do you find stocks? Gap Scanners will show us these stocks, but high of day scanner will \nalso show us they are spiking up.  Then we wait for the first 1min candle to close.\n"
+        },
+        {
+          "sourceId": 182,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Warrior Pro Trading Course\\02. Warrior Trading - Day Trading Course\\06. Momentum Strategies\\Day_Trading_Course_-_Class_6.pdf",
+          "sha256": "22d81ca5ada1e45ce950331ed3888553dad9dc27c41a378484a481ecb3c34b63",
+          "locator": "PDF page 59",
+          "excerpt": "1min Opening Range Breakout \n(1min chart)\nSometimes the best gappers are \ntoo far off the pre-market highs to \nbuy at high of day.  In these cases, \nI wait for the first 1min candle to \nclose and I buy the high of that \ncandle with a stop at the low of that \ncandle.\nThis type of strategy is applied only \nfrom 9:30-10am.  \nI also call this my Opening Range \nBreakout Strategy.\n"
+        }
+      ]
+    },
+    {
+      "course": "Tori action/safety lines",
+      "reason": "Source examples start from higher timeframes and require discretionary valid anchors without earlier intersections. A one-minute causal-anchor algorithm remains unspecified; no hindsight trendline fitting.",
+      "evidence": [
+        {
+          "sourceId": 163,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\4. The Drawing Tool V2 (transcribed on 26-Feb-2026 00-04-50).txt",
+          "sha256": "fed92fadae1a542e9a309dd0ebd22e251ccb7b130612ff90edb58908ea62f2d5",
+          "locator": "Characters 1500-2700",
+          "excerpt": "o draw it. Where do we place it? What time frame do we need to be in? So for each new instrument that you're trading, this is how we are essentially kind of developing our relationship. We are getting to know each individual instrument. So we want to see what is it done overall from day one? So we're going to start with gold. We're here in gold. Let's go ahead and go to the highest time frame we can see. We'll start with a weekly and see if it will bring us to the entirety of the move here. So I'm going to zoom out as much as I can. Okay, and that's as much as I can zoom out. So let's move to a higher time frame. Let's try a monthly time frame. Okay, there we go. So you'll know that you've reached the very beginning of whatever instrument you're trading when you see this dinosaur icon. In trading view, you'll see this little dinosaur icon. That means you have made it today one, literal day one. So viewing gold here, what direction are we going in overall? From day one to today? We're going up and this is gold, just keep in mind. So back when gold started, there was a lot of nothing going on for many years. From 1893, I take that back 1833. All the way to 72, then we finally got som"
+        },
+        {
+          "sourceId": 165,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\6. Action Lines & Safety Lines V2 (transcribed on 26-Feb-2026 00-06-13).txt",
+          "sha256": "0304f8534c1020965b3549c6acd7a3de4c05da04bcadf0d1c292350840246c4a",
+          "locator": "Characters 1700-3400",
+          "excerpt": "sected, this is how we know when to get in. When price does cross or does intersect. That's when we get into this trade. Now, the first thing is we'll just say, let's say that the price of Netflix comes up, comes down and then boom. Crosses through our downward line that we have on the screen. This right here would be our indication to place a buy order because price has crossed through this downward line that it was trending along and is no longer trending along. So we're going to give these two names. When price crosses a line, that becomes our action line. So we're going to go and write these two names down. These are going to be the most important parts of the strategy. Action line and safety line. These are when we were talking about psychology. What things do we have in place to keep us safe because when we get into the market, there's a very high probability we're going to lose money. What do we do to keep us safe? We've got an action line and a safety line. So the line that gets crossed is our action line. And the reason I call it that is because that's our signal to take action to get into a trade to place an order. So we're going to say that the price of Netflix did this. Came up came down in the boom. Crossed through our downward line. It's time to take action. We are placing a buy order right here. How long do we stay into this trade for? Okay, so we're going to say that the price of Netflix came up came down and then crossed through that downward line. That is our action line. We're taking action. The opposing line is going to be our safety line. That keeps us safe. As long as price travels along this line, which I'll show you here with this little path tool,"
+        }
+      ]
+    },
+    {
+      "course": "SML opening bounce/drive",
+      "reason": "Original triggers require tape and demand-zone judgments; chart OHLC alone does not establish these.",
+      "evidence": [
+        {
+          "sourceId": 52,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module B - Stepping Into the Real World of Trading\\B.2 - Building Your Trading Plan\\4 - Trade Setups Example_m4a.txt",
+          "sha256": "483db4a6861cbf674eff76b68f7d516de1fb43d821313efe6faa5a96dcf92827",
+          "locator": "Characters 1100-2500",
+          "excerpt": "r the cases I would essentially need one of my entry triggers to go off I would need to see this happening repeatedly now once I do see this this makes my life a lot easier because now I have a well defined process so for example strategy are set up I have years opening bounce set up a strategy right what is meant to trigger week move from market stock into demands on so if I see a week move from the market right and stock goes into demands on it will give me my first entry trigger if I see strong tape in demand zone it will also give me a strong entry trigger right like us and I'm just giving us the basics as we go into module C go into you know trading setups and things like that you see more examples right but I just want to give you a framework and exit triggers what will my exit trigger be well if he keeps making a new law or continues after low I will exit so for example a opening bounce play for me a lot of times let's say a stock opens right off the open we start seeing a week move in the market a week move from the stock goes into one of my heavy demand zones if it starts going into my heavy demand zone and I see strong tape in demand I will then enter the position now it it started breaking the low that I've identified demand) to fight heavy buying I will then exit further loss and then also in terms of profit if the position is up 2.5 or 10% I will typically take pro"
+        }
+      ]
+    }
+  ],
+  "selection": "Screen the three frozen candidates on MNQ Development first. Reject nonpositive or drawdown-breaching screens. Only positive candidates with usable samples get predeclared later-half, full-month and cost/fill checks. This entire month was inspected already; all work is exploratory. No tuning failures to desired income."
+}

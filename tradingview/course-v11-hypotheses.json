@@ -1,0 +1,15 @@
+{
+  "version": 11,
+  "frozenAt": "2026-11-04T07:34:51.598Z",
+  "name": "Stochastic Divergence",
+  "sourceEvidence": "C:/Users/peter/Documents/ChatGPT/AI Trading Agent/strategy-agents/runs/tradingview-backtests/course-review-20261104-0730/source-review.json",
+  "sourceEvidenceSha256": "7c95aeb1957b21945059c3017b9d76d2e477ba35e2c1a71f4ebd438703fcaf40",
+  "classification": "Exploratory Nasdaq laboratory adaptation of a course-linked technical reference; whole month already inspected.",
+  "courseRules": "Compare lower price low with higher oscillator low (bullish), or higher price high with lower oscillator high (bearish); require subsequent stochastic midpoint cross. Use default14 raw K smoothed by3, equivalent to Fast D / Slow K. Course PDF itself only supplies indicator reference links.",
+  "adaptations": "One-minute Nasdaq; oscillator sampled at two consecutive confirmed price pivots rather than separately fitted oscillator extrema. Existing2left/2right pivot confirmation,6-40bar spacing and20bar setup lifetime are reused lab conventions, not course numbers. Both pivots must be in the same cash session. At setup confirmation oscillator must still be below50 bullish/above50 bearish; midpoint crossing must happen on a later closed bar. Reset at new day or missing-bar guard. Invalidate beyond second pivot plus one tick. Consume setup at first eligible oscillator cross even if common risk/position gate rejects entry.",
+  "entry": "Confirmed lower low and higher smoothed stochastic at price pivot, then later cross above50; mirrored short. No VWAP/EMA direction or opening-range filter. Same common ready, cash entry, phase, daily halt, caps and cooldown.",
+  "management": "Stop one tick beyond second price pivot; inherited fixed2R signal-close target, base slippage and risk sizing; no added trailing or cross exit.",
+  "constraints": "Standard1minute MNQ/NQ,Oct3-Nov3,50000capital,200maximumplannedrisk,2000observedDD,30MNQ/3NQcaps,300dailyhalt,eightentries,base1/sideand1tick. Preservev4-v10.",
+  "gate": "First full-month Flag control must reproduce2728.50/DD1068.50/33/PF2.126; do not add it as new independent case. Then one Development screen. Reject nonpositive or DD>2000; fewerthan10trades is sparse. Only positive DD-compliant >=10trades queues separately frozen later/full. Full must exceedv6net2728.50 with positive halves before cost2/cost4/highdetail checks. No tuning or NQ follow-up after failure.",
+  "sourceSha256": "fe79f8e7e16f1881076dc07685433c5e94ca8a8fa591e34aca16603f54faafc4"
+}

@@ -1,0 +1,61 @@
+{
+  "frozenAt": "2026-11-04T10:31:10.438Z",
+  "classification": "Two dependent post-selection execution sensitivity checks. Same inspected month; no new strategy or independent validation.",
+  "reason": "Course execution discussion and native documentation expose target-touch fill assumption not varied by prior cost/high-detail cases. Ledger search found no previous limit-fill verification test.",
+  "sourceEvidence": "course-review-20261104-1030/source-review.json",
+  "changeOnly": "Limit order execution from Requested price to one tick beyond; retain base1/side,1tick market/stop slippage, default4tick bar detail, on-bar-close script, one-tick order delay, unchanged source/inputs.",
+  "scope": {
+    "symbols": [
+      "NQ",
+      "MNQ"
+    ],
+    "periodFrom": "2026-10-03",
+    "periodThrough": "2026-11-03",
+    "standardCandleMinutes": 1,
+    "capital": 50000,
+    "maximumDrawdown": 2000,
+    "maximumPlannedRisk": 200,
+    "maxMNQContracts": 30,
+    "maxNQContracts": 3,
+    "dailyLossHalt": 300,
+    "maximumDailyEntries": 8,
+    "entrySessionET": "09:30-15:30",
+    "baselineCommissionPerSide": 1,
+    "baselineSlippageTicks": 1
+  },
+  "tests": [
+    {
+      "id": "flag-outside-or-mnq-200-limit1",
+      "strategy": "Flag Outside OR",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "version": 6,
+      "batch": 17,
+      "limitFillTicks": 1
+    },
+    {
+      "id": "flag-macd-mnq-200-limit1",
+      "strategy": "Flag MACD Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "version": 9,
+      "batch": 17,
+      "limitFillTicks": 1
+    }
+  ],
+  "frozenSources": [
+    {
+      "version": 6,
+      "sha256": "d691225af16a159049599b0314b5e684f4a5d9ef2b7fc11b7851fd94856942d3"
+    },
+    {
+      "version": 9,
+      "sha256": "d1ac0c43b2cff59d84b776308cd7df6efc62b44cdf4568a43b9b148bba49bd10"
+    }
+  ],
+  "record": "Capture settings/input/full Deep period, ready metrics, native margin table and trades/CSV. Reconcile changes against existing BASE exports. Always restore both settings and selectedv6 afterwards.",
+  "gate": "Record every outcome. DD>2000 is unacceptable; net<=0 or material execution anomaly weakens candidate. No parameter tuning, extra values, new costs or strategy promotion from a favorable fill-path accident.",
+  "stop": "Exactly two tests, at most one setting each. If UI unavailable record blocker without source workaround. No new source version."
+}

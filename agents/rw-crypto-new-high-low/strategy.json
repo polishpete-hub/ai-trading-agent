@@ -1,0 +1,61 @@
+{
+  "id": "rw-crypto-new-high-low",
+  "name": "Crypto new 20-day high/low — long and short",
+  "course": "Robot Wealth — Trade Like A Quant Bootcamp",
+  "kind": "new_extreme",
+  "status": "mechanical",
+  "blockedReason": null,
+  "requiredFeatures": [],
+  "parameters": {
+    "longOnly": false,
+    "lookback": 20,
+    "expiry": 5,
+    "weight": 0.25
+  },
+  "market": "daily",
+  "timeframeMinutes": 1440,
+  "source": {
+    "name": "Crypto trend — new-high / new-low variants",
+    "setup": "The bonus lesson uses a selected universe of liquid spot contracts and equal position weights.",
+    "entry": "Long-only: buy a new 20-day high. Long/short extension: also short a new 20-day low.",
+    "exit": "Sell the long once five days have passed since its recent 20-day high; cover a short once five days have passed since its recent 20-day low.",
+    "risk": "The lesson specifies equal weighting but no complete portfolio gross-exposure cap or daily-loss policy. A shortable instrument and costs would need definition.",
+    "gaps": "“Within five days” versus “five days have passed” requires a consistent boundary convention. The extracted text alone does not define bar-close execution versus next-bar execution.",
+    "refs": [
+      {
+        "id": 243,
+        "term": "Simple New Highs Strategy",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Control total portfolio exposure and annualized volatility, rather than imposing an identical per-trade stop on every strategy. Diversify across distinct return sources and account for their correlations.",
+    "Module 6 gives 8–12% annualized portfolio volatility as an illustrative range for many individual traders and about 15% as an experienced-trader ceiling in that discussion. These are course opinions, not targets selected for you.",
+    "Scale a strategy according to desired versus observed/simulated volatility, then evaluate combined portfolio volatility and constraints. This does not eliminate tail risk.",
+    "Rebalance only when needed; include spreads, commissions, borrowing and margin. The course explicitly demonstrates how frequent small rebalances can consume returns.",
+    "Volatility-risk-premium strategies are to be sized very conservatively. Historical curve quality is not treated as proof of safe future performance."
+  ],
+  "courseGaps": "Different modules give different crypto strategy variants. They must remain separate. Some implementation details exist only in linked notebooks or videos. Historical venue examples, including FTX, describe the source period rather than a current execution route.",
+  "evidence": [
+    {
+      "id": 243,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Robot Wealth - Trade Like A Quant Bootcamp\\PDFs\\Bonus - Simple Cryptocurrency Research in R.pdf",
+      "pages": null,
+      "term": "Simple New Highs Strategy"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Daily strategies use capped target exposure without a price stop; the daily circuit breaker is an added lab control.",
+    "Signals use raw supplied bars; splits, distributions, financing and survivorship bias are not modeled.",
+    "Use daily HIGH/LOW extrema; latest tied extreme wins. 20 bars includes today for age variant; breakout compares with prior 20 bars.",
+    "Age variant long includes day 5. Breakout variant exits after 5 bars without a fresh extreme. Each supplied symbol targets 25% gross equity, maximum four concurrent symbols. This is a lab universe/sizing convention."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 9,
+  "frozenAt": "2026-11-04T05:43:01.487854+00:00",
+  "authorization": "User explicitly requested more strategies from course folders and indicator tests on 2026-11-04.",
+  "classification": "Exploratory one-minute Nasdaq lab adaptations. The course does not endorse these complete systems and cautions against fast intraday indicators. The month is already inspected.",
+  "sourceEvidence": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\strategy-agents\\runs\\tradingview-backtests\\course-review-20261104-0540\\source-review.json",
+  "preserveVersions": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "base": "Separate copy of frozen v6; no old source or selected candidate changed.",
+  "common": "Standard 1-minute MNQ/NQ, custom DEEP Oct3-Nov3, 50000 capital, 200 maximum planned risk, 30MNQ/3NQ caps, 300 daily halt, eight entries, five-bar cooldown, same signal-close sizing and margin. Next-tick market entries; three-bar extreme plus one tick stop, 2R signal-close target, base1/side+1tick. Existing common daily/session/date guards unchanged.",
+  "hypotheses": [
+    {
+      "id": "rsi-adx",
+      "name": "RSI ADX Recovery",
+      "mechanism": "Test exhaustion recovery after RSI leaves an extreme while ADX describes weak trend; require a price-bar reversal.",
+      "courseConcepts": "RSI14 and30/70; ADX14 and25; price action confirmation.",
+      "labAdaptations": "One-minute Nasdaq use and ADX smoothing14, simultaneous combination, crossing versus static extreme, previous-bar price confirmation, 09:45 earliest signal, exact stop/target, sizing and session. No claimed earnings/tape or discretionary level evidence.",
+      "long": "RSI(close,14) crosses above30, ADX from ta.dmi(14,14)<25, close>prior high and close>open. At or after09:45 ET, all common guards.",
+      "short": "RSI crosses below70, ADX<25, close<prior low and close<open.",
+      "directionFilters": "No VWAP/EMA direction requirement. Common ready condition requires initialized cash VWAP and positive mean true range only.",
+      "dependency": "Different signal mechanism from flag, OR, and VWAP snapback. Still same market/month."
+    },
+    {
+      "id": "flag-macd",
+      "name": "Flag MACD Confirmation",
+      "mechanism": "One predeclared confirmation filter on v6 Flag Outside OR.",
+      "courseConcepts": "MACD12/26/9 trend/momentum confirmation with price action.",
+      "labAdaptations": "Apply on one-minute Nasdaq to frozen v6; require both zero-line and signal-line direction. No crossover-only entries.",
+      "long": "Every v6 long rule plus MACD line>0 and MACD line>signal.",
+      "short": "Every v6 short rule plus MACD line<0 and MACD line<signal.",
+      "dependency": "Explicitly dependent filtered variant of v6, never independent evidence."
+    }
+  ],
+  "screening": {
+    "initialCases": [
+      "rsi-adx-mnq-200-development",
+      "flag-macd-mnq-200-development"
+    ],
+    "gate": "Positive development net, observed drawdown<=2000 and at least10 development trades to queue later half. Otherwise reject/sparse, no parameter tuning. If later half positive and drawdown<=2000, run full month. Only if full month beats v6 net2728.50 with DD<=2000 run2tick/4tick doubled-fee and high-detail checks plus CSV audit. No risk increase or extra market expansion.",
+    "stop": "No tuning after results; no repeated rejected screens."
+  }
+}

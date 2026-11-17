@@ -1,0 +1,197 @@
+[
+  {
+    "id": "opf-opening-range",
+    "course": "OnlyPropFirms — The 2-Hour Trading Day",
+    "original": {
+      "name": "15-minute opening-range breakout",
+      "setup": "Mark the high and low of the first 15-minute cash-session candle, 9:30–9:45. Stay cautious in the middle of that range.",
+      "entry": "Trade a break above the high or below the low with directional momentum. The lesson allows the first break or a break-and-retest; a flag aligned with the break strengthens the setup.",
+      "exit": "Use prior highs/lows, pivot points, VWAP and gap-fill levels as targets. Stop beyond the relevant recent candle structure; the plan’s short example puts the stop above the recent candle highs.",
+      "risk": "Require sufficient distance to the next target for the planned reward/risk; the course illustrates aiming for 2R and taking partial profits.",
+      "gaps": "A retest is optional, not compulsory. Exact stop offset and close-versus-touch entry are not fixed across examples.",
+      "refs": [
+        {
+          "id": 304,
+          "term": "middle",
+          "pages": null
+        },
+        {
+          "id": 323,
+          "term": "9.45",
+          "pages": null
+        },
+        {
+          "id": 313,
+          "term": "target",
+          "pages": null
+        }
+      ]
+    },
+    "ambiguities": "A retest is optional, not compulsory. Exact stop offset and close-versus-touch entry are not fixed across examples.",
+    "excerpts": [
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\8. The 15 Minute Opening Range (transcribed on 26-Feb-2026 08-28-52).txt",
+        "term": "middle",
+        "excerpt": "ee how the price is interacting with these levels, right? We'll talk more about kind of the trades, the ideas of how to take these trades. But the big focus is just understanding that if we're in the middle of the range, the middle of that 15 minute range, we expect choppy action, right? We want to stay out of the middle because if you're trading in the middle of the range here, if you're just in the middle of this range, you're going to be able to see the price. Well, you can see the market went up, it went down, it went up, it went down. You don't know. You don't have a clear indicator of why it's going to, you know, where it's going to go and those types of things. So we really want to stay out of those middle areas. And the 15 minute opening range is perfect for that because it allows us to obviously have a very good range to look at for that move at open and then to focus on this level. Pretty much like I said, all day long, it's valid. This is a very, very strong kind of support resistance. You know, that first 15 minute candle, the opening of the market, the move later on 12 o'clock, we finally break out there. If you look at the previous day here, this is a really good this is a setup here. Same thing, right? We got our 930 candle right there to do to do 15 minute. The market opens here. It starts to dump. It bounces. We get our next candle right there. Opening. And I want to show you here the secret to the sauce here. Right there is a today. We go over here. This is "
+      },
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\9. Chapter 9 - Building and Testing Your Trading Plan\\2. Create a Trading Plan (transcribed on 26-Feb-2026 09-50-35).txt",
+        "term": "9.45",
+        "excerpt": " opens up here at 9.30, obviously. All right. The market just opened. We're starting to get our first candles to form. We've got our 15-minute range coming. Coming up here. Right there. We've got the 9.45 print. So that's our opening range. We have the low of our opening range. The high of our opening range. All right. So we've got all that going on. We've got some support here from the overnight 19,116. We've got that high up there. So let's say I have a 2-1 risk-reward strategy. I'm trading two contracts. What is my trading plan? Now that we've got our opening range. So I obviously want to look for a 2-1 risk-reward, meaning I want to only risk. Let's see. I want to risk $200 to make $400 on this trade. So now that I've got my plan, got my highs, my lows. I got the VWAP right there. I got the pivot point to the downside. I am now looking to see if we get a nice break to the downside here. So let's say. Looks like we're going to break to the downside. So let's just go for it. I'm going to put on a long short position here, right? So I'm going to put on a short. I'm going to short right here. At the break of this 15 minute range with a stop. All right. So I'm risking right there off that high 147 for a possible move down here. My risk-reward right there is two. So I'm going to risk that. I'm going to risk that. Okay. So I need to move down there to the 40. Got my plan all set up. Let's see if this works out. I don't even know if this actually works out, even though it's repla"
+      }
+    ]
+  },
+  {
+    "id": "opf-flag",
+    "course": "OnlyPropFirms — The 2-Hour Trading Day",
+    "original": {
+      "name": "Bull/bear flag and momentum breakout",
+      "setup": "Trade with the prevailing direction after a pullback: bull flags slope down; bear flags slope up. Use larger charts to confirm direction and important levels.",
+      "entry": "Long when the relevant pullback/previous-candle high breaks; short when the corresponding low breaks. Timing Entries illustrates waiting for a close below a level and then taking a retest.",
+      "exit": "Place the stop beyond the pullback’s relevant high/low; take profits into prior opposing structure and trail behind new candles if the move continues.",
+      "risk": "The distance to the structural stop determines permissible size. Do not enter simply because the flag is expected to break.",
+      "gaps": "Some examples use a breakout trigger and others a close/retest. Keep these as variants when testing.",
+      "refs": [
+        {
+          "id": 306,
+          "term": "previous candle",
+          "pages": null
+        },
+        {
+          "id": 310,
+          "term": "closed below",
+          "pages": null
+        },
+        {
+          "id": 317,
+          "term": "better entry",
+          "pages": null
+        }
+      ]
+    },
+    "ambiguities": "Some examples use a breakout trigger and others a close/retest. Keep these as variants when testing.",
+    "excerpts": [
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\6. Chapter 6 - Intermediate Trading Strategies\\2. Breakouts (transcribed on 26-Feb-2026 08-35-48).txt",
+        "term": "previous candle",
+        "excerpt": "emember, the bull flags, they point down, bear flags point up. I am looking to enter this trade. We'll go to the one-minute chart. I'm looking to enter this trade when we break above the high of that previous candle. This candle, the high was 892 right there. We break up there. We start to push. We get this big breakout here and then from the 92s, starting to move up. Sometimes, you get a little cleaner. This one's a little cleaner right here, getting the break out of the 900s. If you're entering right here, let's say you're entering right there at 900, if that's your entry at the 900, well, your stop is basically the low of these candles. You don't want it back below there because if it gets below there, it's a good time it rolls off. These flags, you really want to see breaking to the upside, breaking out there. Following that trend, higher there, but again, just looking like one, two, three, four, four candles on that pullback. The high of that last candle, 901. The high on that candle, 975. We push up there through the 900s. That's about a 40-point move to the upside. Again, there's your setup. You're risking 87s. I think that's a pretty good risk-reward. I'm going to go ahead and do that. When you think about it here, pull up the thing to show you here. This will be your long setup. You're risking a little like 11 to 12 points. Your target here on this trade is up into this resistance. You've got this resistance here at 45. You're, yeah, 40 points or so. Risk-reward. Tak"
+      },
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\2. Timing Entries (transcribed on 26-Feb-2026 08-46-26).txt",
+        "term": "closed below",
+        "excerpt": "hort right below the low of these candles, like 200 level there. So let's see what happens. I'm going to try to get short now. Maybe a little pop back up. Test that 200 one more time. Now that candle closed below 200. At this point, the trade is valid, right? You got to take this trade. It's looking beautiful. I'm going to grab some short. I'm going to grab some short. I'm going to grab some short. We push back up here. \r\n\r\nAll right. So now we are short. We shorted that little push back up. We want to see a move down below here, obviously. And then see if we can't keep on moving. So our entry was right below that breakout there on the 2-minute chart. Right? We broke below the 200, 19,200 there. And we're looking for a continuation. We've got the 80. We've got the 80s right here to get through. And then down there to the 50s. I'm getting filled one contract already. Can we get through the 70s here nicely? Okay. I like it. Looking to take off a little bit more into this sell-off here. We are around this double bottom area. So I want to be careful just in case they try to do something silly and pop it back up. But you guys saw the entry. Perfect little entry setup. We had the double top resistance coming in there. We're going to go ahead and do that. Resistance. We knew that resistance was there. You can see on multiple time frames that double top there. Beautiful little setup on that flag push back up. We know these flags push back up. The bear flags push back up. And then the"
+      }
+    ]
+  },
+  {
+    "id": "opf-vwap-reclaim",
+    "course": "OnlyPropFirms — The 2-Hour Trading Day",
+    "original": {
+      "name": "VWAP reclaim and continuation",
+      "setup": "Price crosses back above VWAP/resistance, turns it into support, and compresses before a further push; the inverse applies to a bearish move.",
+      "entry": "Enter the renewed breakout from the consolidation after the reclaim, in the momentum direction.",
+      "exit": "Target previous resistance/highs for a long, or prior support/lows for a short; exit if the supporting structure fails.",
+      "risk": "Use the shared structure-based sizing and risk plan.",
+      "gaps": "The transcript does not define a standalone “touch VWAP and buy” rule, a fixed retest count, or a numerical VWAP offset.",
+      "refs": [
+        {
+          "id": 298,
+          "term": "turn it into support",
+          "pages": null
+        },
+        {
+          "id": 313,
+          "term": "previous areas",
+          "pages": null
+        }
+      ]
+    },
+    "ambiguities": "The transcript does not define a standalone “touch VWAP and buy” rule, a fixed retest count, or a numerical VWAP offset.",
+    "excerpts": [
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\2. Momentum Trading Strategy (transcribed on 26-Feb-2026 08-18-24).txt",
+        "term": "turn it into support",
+        "excerpt": " or try to do the opposite of what the market. It's doing here. If the markets pushing back up, it's getting back above the view up. I love this type of setup where we break back above resistance. We turn it into support we get tight and then we get that expansion and guess where we go to we're always going to go to like a previous area of resistance being that area there that recent high we see there's resistance. We blow right through it another 40 points to the upside. This is momentum trading. This is what it's all about. The best part is you don't need to trade all day long either. A lot of these trades happen between nine o'clock and 11 o'clock and then after that I'm normally done for the day. So focusing on momentum when the market is showing strength. We want to get along when the market is pulling back. Well, we want to get short same thing here. You can see got a little bit of a double top here. Whenever I say there's a double top double bottom. That means obviously the price has been up there before multiple times now twice getting stuck again. We can't get above that. So the momentum here is right now. It's pushing up but look what happens. We put in this lower high here and then we start to dump. So the momentum breaks through this upward now and now momentum is pushing us down right? The market is moving down. So we want to be taking trades with the trend trades with the momentum. We're trading momentum. We're not trading levels based on what we think it's goin"
+      },
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+        "term": "previous areas",
+        "excerpt": " the bigger timeframes on that day are pointing up or holding the view up support resistance, looking at those levels, my levels for target. Okay. So I'm looking at my targets are always just kind of previous areas of resistance. Can we break through them? Is there momentum? You know, I can manage the trade as I'm in it, but that's basically in my exits. I'm looking for, I'm looking for previous areas where the market got stuck at either trying to sell, you know, into that push up to that level for a possible re retest or being a little bit more patient, maybe holding for a breakthrough and then kind of playing the idea of another leg forming and moving higher from there. So. Yeah, just looking to the left, it's pretty much always kind of the same situation. You know, if you're, if you're trading, like let's say, you know, you're bought the dip off the pivot point down here. Well, then you're thinking, okay, there's a good chance that we probably push back up into this level from earlier right there. And you can see, we push back up obviously in hindsight right now, looking at it. But if I'm looking for a target, you know, if I'm like, Hey, I'm going to buy this dip and there's a pivot point right there. There's a resistance right there. I'm thinking that there's a good chance we could push up into there again. So same thing for the shorts. If I'm getting short right here, I'm looking for that low of day again to get tested. So it just basically always just looking to the lef"
+      }
+    ]
+  },
+  {
+    "id": "opf-gap-fill",
+    "course": "OnlyPropFirms — The 2-Hour Trading Day",
+    "original": {
+      "name": "Gap-fill confluence",
+      "setup": "Mark the previous close/gap boundary on the futures or related ETF chart; look for price moving toward it with an actual momentum setup.",
+      "entry": "Use a flag/level or opening-range break pointing toward the gap, often with VWAP and pivot confluence.",
+      "exit": "The gap-fill/previous-close area is a profit-taking or reassessment level; the lesson warns against continuing to hold a short blindly after the gap fills.",
+      "risk": "A gap is a contextual destination, not proof that it must fill. The normal structural stop still applies.",
+      "gaps": "No gap size threshold or unconditional gap-fade entry is specified.",
+      "refs": [
+        {
+          "id": 302,
+          "term": "take profit",
+          "pages": null
+        },
+        {
+          "id": 302,
+          "term": "15-minute",
+          "pages": null
+        }
+      ]
+    },
+    "ambiguities": "No gap size threshold or unconditional gap-fade entry is specified.",
+    "excerpts": [
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+        "term": "take profit",
+        "excerpt": " that if we do pop from here to back up to there, that there's a reason for that. And that's giving you an understanding that, hey, maybe don't keep shorting. Maybe don't keep holding onto the short. Take profit down here at this level. You got the Friday low there. You got the gap fill. Everything worked out. Take your profit. And there's a possible reversal coming off of this level. And as you can see, look, doo-doo-doo, right back up. And what's funny is the market ended up now retesting that level once again. So we pulled back and retested that. So this gap is now turning into like kind of a range here. You got the overnight high now. You've got the gap all kind of playing out there. We had a gap the other day here as well. The market sold off. You can see the overnight. The close was down here. We had a 458 level. And look what happened the next day. We did pull back, but we couldn't get all the way down there. So we just got like right to there. And that 459 thing kind of like right there. If you're not trying to use the ETFs, the SPY or the QQQ, you can also do this very easily on just looking at the NASDAQ. Like if I pull up the NASDAQ right here, this is Monday. If I look at the close from Friday, where did we close that on Friday? Well, obviously we closed right here. And as you can see, we filled the gap there from the close on Friday on the NASDAQ. Same thing for the ES. Just looking to see where the market closed at the previous day. Do we fill that? Is there a g"
+      },
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+        "term": "15-minute",
+        "excerpt": ". We get short for that move down to fill the gap down there to the 170, 160 area to hit down there to that pivot point. And as you can see as well, when you kind of get rid of all that, the low, the 15-minute opening range, remember, all this stuff plays in together, right? The 15-minute opening range, the gap fill potential, everything is working together. And that's the great part. Think about this is we can put all this stuff together. And when everything lines up beautifully, when the gap fills there, when the 15-minute range is there, when all this stuff plays out beautifully, you're going to get a lot more consistent. And you're going to really have those good like A++ setups, right? A++ setups lead to A+. Plus profits and well, you got the gap fill, you got the VWAP, you got the pivot points, you got all that stuff happening. I'm looking at this as like, oh, that's primed and that is ready. And as you can see, we broke the 15-minute range there, 220s and right down there all the way to the 120. So 100-point move to the downside. Even if you didn't get that whole move, you got that pivot point right there. That's still what, 70 points to the downside from the 220s. So beautiful setup. When those gap fills are there, be aware of them, identify them, have them on the chart. I'm always kind of just identifying these levels so that I'm thinking about it. I'm like, okay, all right. Earlier, I know that there's a gap fill. So if we do start to sell, sell, sell, I can be aggr"
+      }
+    ]
+  },
+  {
+    "id": "opf-yellow-line",
+    "course": "OnlyPropFirms — The 2-Hour Trading Day",
+    "original": {
+      "name": "Little Yellow Line confirmation",
+      "setup": "Draw a trendline around the developing pullback/flag to reduce premature entries.",
+      "entry": "Wait for a clean break; a worked short example uses a close below the line.",
+      "exit": "Use the same preceding support/resistance targets and structure-based exits as the underlying flag strategy.",
+      "risk": "The line is a timing and discipline aid, not a separate moving-average indicator.",
+      "gaps": "Anchor choice and the meaning of a clean break remain discretionary.",
+      "refs": [
+        {
+          "id": 312,
+          "term": "close below",
+          "pages": null
+        },
+        {
+          "id": 312,
+          "term": "patient",
+          "pages": null
+        }
+      ]
+    },
+    "ambiguities": "Anchor choice and the meaning of a clean break remain discretionary.",
+    "excerpts": [
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\4. Little Yellow Line (transcribed on 26-Feb-2026 08-56-48).txt",
+        "term": "close below",
+        "excerpt": "t's like, oh, you're just putting a yellow line on the chart. You think you're doing something, but I think it really does help your overall psyche to identify it and see it. So look, wow. We got the close below our yellow line. We take a short here there from the seventies. And we're looking for a move down. Look at how this plays out. Our yellow line playing out there. Speaker 1 Speaker 2 And look at that. Again, it just kind of really enforces the fact that you need to be patient. You need those multiple touches of that yellow line. The more touches, the better, cause it's just going to give a better break when we finally do break that line. Like this first little bear flag. If you see those little fake outs, see how it kind of like, it was too steep. All right. Like it was just too steep here. Too steep. Speaker 1 You need it a little bit more consolidation before that leg down. It's kind of like it moves down. And I also like to think about like on these pushes down. If you go to a bigger timeframe, look at the five minute chart. Look, you get that big push down. Well, there's a good chance that we kind of, we draw the look kind of at the middle of that. So it's kind of like for a two 50 to 150, about a hundred points. So we kind of push back into the middle of that to retest. Speaker 1 And then we get that sell down. Again, Speaker 1 it's kinda a little bit off where we got our back end of the chart. We look at it again, It's just, I think, really enforcing yourself to "
+      },
+      {
+        "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\4. Little Yellow Line (transcribed on 26-Feb-2026 08-56-48).txt",
+        "term": "patient",
+        "excerpt": "part about it is you draw your yellow line on there. It helps you avoid entering a trade, entering a trade until you get that clean break to the downside. So mentally it kind of forces you to be more patient, right? If you're looking, let's say you're looking for a reversal back up here, you draw your little yellow line. Again, it gives you that confidence to be patient because you can see that as you draw your yellow line from the top of that candle down here, that none of these candles close above that yellow line until this one does. Once you get that candle to close above that yellow line, you can see that the trend is broken and there's a good possibility of a reversal back up there to, you know, whatever level you're looking at. It just, I think it really helps you slow things down because the more that you're kind of identifying resistance, you're like, okay, I draw my yellow line across there. You know, let's go back. Let's just do a little bit of like a replay here. So if we draw our yellow line there, we know there's resistance. It's like, okay, I'm being patient. I see this dropping down, but I also know that if I look here, you know, there's previous, previous resistance there. So the more it's like, the more I can slow it down before entering the trade, the more that I can just like take a breath. And like draw my lines on here. Even if you're like, I'm an expert trader, I don't need lines. That's totally fine. But there's something about doing it that I think re"
+      }
+    ]
+  }
+]

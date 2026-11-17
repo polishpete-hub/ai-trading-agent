@@ -1,0 +1,58 @@
+// V11: linked course-reference divergence followed by stochastic midpoint cross.
+// Price-pivot alignment, 2/2 confirmation, 6-40 separation, 20-bar expiry,
+// cash-session scope, structural stop and 2R exit are explicit lab adaptations.
+float stochRawV11 = ta.stoch(close,high,low,14)
+float stochV11 = ta.sma(stochRawV11,3)
+bool crossUpV11 = ta.crossover(stochV11,50)
+bool crossDownV11 = ta.crossunder(stochV11,50)
+var float oldLowV11 = na
+var float oldHighV11 = na
+var float oldLowOscV11 = na
+var float oldHighOscV11 = na
+var int oldLowBarV11 = na
+var int oldHighBarV11 = na
+var float bullBaseV11 = na
+var float bearBaseV11 = na
+var int bullConfirmV11 = na
+var int bearConfirmV11 = na
+if newDay or not contiguous
+    oldLowV11 := na
+    oldHighV11 := na
+    oldLowOscV11 := na
+    oldHighOscV11 := na
+    oldLowBarV11 := na
+    oldHighBarV11 := na
+    bullConfirmV11 := na
+    bearConfirmV11 := na
+if MODEL == 15 and cash and dayKey[4] == dayKey and minuteET[4] >= 570 and contiguous
+    if not na(pivotLowV6) and not na(stochV11[2])
+        int separation = bar_index-2-oldLowBarV11
+        if not na(oldLowBarV11) and separation >= 6 and separation <= 40 and pivotLowV6 < oldLowV11 and stochV11[2] > oldLowOscV11 and stochV11 < 50
+            bullBaseV11 := pivotLowV6
+            bullConfirmV11 := bar_index
+        oldLowV11 := pivotLowV6
+        oldLowOscV11 := stochV11[2]
+        oldLowBarV11 := bar_index-2
+    if not na(pivotHighV6) and not na(stochV11[2])
+        int separation = bar_index-2-oldHighBarV11
+        if not na(oldHighBarV11) and separation >= 6 and separation <= 40 and pivotHighV6 > oldHighV11 and stochV11[2] < oldHighOscV11 and stochV11 > 50
+            bearBaseV11 := pivotHighV6
+            bearConfirmV11 := bar_index
+        oldHighV11 := pivotHighV6
+        oldHighOscV11 := stochV11[2]
+        oldHighBarV11 := bar_index-2
+    if not na(bullConfirmV11) and (bar_index-bullConfirmV11 > 20 or low < bullBaseV11-tick)
+        bullConfirmV11 := na
+    if not na(bearConfirmV11) and (bar_index-bearConfirmV11 > 20 or high > bearBaseV11+tick)
+        bearConfirmV11 := na
+    if ready
+        bool buyV11 = not na(bullConfirmV11) and bar_index > bullConfirmV11 and crossUpV11
+        bool sellV11 = not na(bearConfirmV11) and bar_index > bearConfirmV11 and crossDownV11
+        direction := buyV11 ? 1 : sellV11 ? -1 : 0
+        if buyV11
+            longStop := bullBaseV11-tick
+            bullConfirmV11 := na
+        if sellV11
+            shortStop := bearBaseV11+tick
+            bearConfirmV11 := na
+

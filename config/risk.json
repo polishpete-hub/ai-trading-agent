@@ -1,0 +1,15 @@
+{
+  "initialEquity": 10000,
+  "riskPerTrade": 0.0025,
+  "dailyLossFraction": 0.01,
+  "maxGrossExposure": 1,
+  "maxOpenRisk": 0.01,
+  "maxPositions": 4,
+  "maxEntriesPerDay": 4,
+  "maxFuturesContracts": 1,
+  "maxMarginFraction": 0.2,
+  "slippageBps": 1,
+  "commissionBps": 1,
+  "maxPendingBarGaps": 2,
+  "sessionCloseMinuteET": 960
+}

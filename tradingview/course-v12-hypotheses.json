@@ -1,0 +1,38 @@
+{
+  "version": 12,
+  "frozenAt": "2026-11-04T09:01:49.675Z",
+  "name": "Flag Staged Confirmation",
+  "classification": "Dependent position-management adaptation of v6 in an already-inspected month. Not independent evidence or course endorsement.",
+  "sourceEvidence": "runs/tradingview-backtests/course-review-20261104-0900/source-review.json",
+  "sourceEvidenceSha256": "b654c5ace87150246d6abf06e523eb624dd984cde9d49a603e68e152d1dc9484",
+  "courseRules": "Initial half-size position, add only after favorable confirmation, keep protective risk management. Source281 describes the half-size and add-to-winner mechanism explicitly;282 illustrates related staged bearish entry.",
+  "adaptations": [
+    "Retain exactly v6 Flag Outside OR initial signals, original structural stop and signal-close2R target. Both legs use the same unchanged stop/target; no trailing, partial exits or discretionary re-entry.",
+    "Compute full intended quantity with existing v6 risk/margin/cap method. Initial quantity=max(1,floor(fullQuantity/2)); if intended quantity is1 it cannot be split.",
+    "At a later confirmed close, require same alignment and outsideOR, profitable versus actual initial filled average, and close beyond original signal-bar high(long) or low(short). More than5 bars must separate initial and add signals, matching cooldown. No future pivots or fabricated drawn levels.",
+    "One add maximum per position, only before session cutoff, while in dates, no daily halt, no exit this bar, and daily filled-entry count below8. Each filled leg counts as an entry.",
+    "Reserve quantity at most original intended minus current. Compute existing risk from actual average entry to original stop plus two cushion ticks and$2 per contract roundtrip. New unit risk uses close plus one directional entry tick to original stop plus two cushion ticks and$2. New quantity floor((200-existingRisk)/newUnitRisk), capped by reserve, total30MNQ/3NQ and margin remaining at20x. Unrealized gains never expand the risk budget. Require target beyond expected added entry.",
+    "Both initial and add market orders execute next eligible emulator tick with their own protective bracket. No intrabar recalculation. Fill gaps/costs can exceed planned risk. Pyramiding property2 solely enables the second leg; control remains flat-entry-only."
+  ],
+  "constraints": {
+    "symbols": [
+      "NQ",
+      "MNQ"
+    ],
+    "periodFrom": "2026-10-03",
+    "periodThrough": "2026-11-03",
+    "standardCandleMinutes": 1,
+    "capital": 50000,
+    "maximumDrawdown": 2000,
+    "maximumPlannedRisk": 200,
+    "maxMNQContracts": 30,
+    "maxNQContracts": 3,
+    "dailyLossHalt": 300,
+    "maximumDailyEntries": 8,
+    "entrySessionET": "09:30-15:30",
+    "baselineCommissionPerSide": 1,
+    "baselineSlippageTicks": 1
+  },
+  "gate": "Require v12 unchanged Flag Outside OR full-month control to match v6 net2728.50/DD1068.50/33/PF2.126. Do not count control as new case. Then one MNQ Development screen. Reject nonpositive net or nativeDD>2000; fewer than10 initial positions is sparse. Only positive compliant >=10 initial positions may queue separately frozen later/full tests. Only full net>2728.50 and positive halves supports cost2/cost4/highdetail. No tuning, risk increase or NQ follow-up after failed gate.",
+  "audit": "Native trade count can include separate entry legs. Reconcile CSV with rendered table and group linked legs into positions; inspect actual caps, planned-add risk comments, protective exits and zero margin calls. Do not count legs as independent strategy opportunities."
+}

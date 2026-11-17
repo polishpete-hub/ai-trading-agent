@@ -1,0 +1,33 @@
+{
+  "version": 12,
+  "frozenAt": "2026-11-04T09:11:17.543Z",
+  "sourceSha256": "e9b73a82d223488db2c3294768c20b04c93c9c589e867b955aeb242abc7d83d6",
+  "development": {
+    "net": 1578.5,
+    "drawdown": 302,
+    "initialPositions": 17,
+    "addedLegs": 6
+  },
+  "justification": "Frozen positive-development/compliant-DD/minimum10-initial-position gate passed; not promoted.",
+  "tests": [
+    {
+      "id": "flag-staged-mnq-200-validation",
+      "strategy": "Flag Staged Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Validation",
+      "risk": 200,
+      "version": 12,
+      "batch": 16
+    },
+    {
+      "id": "flag-staged-mnq-200-full",
+      "strategy": "Flag Staged Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "version": 12,
+      "batch": 16
+    }
+  ],
+  "gate": "Later half must be positive. Full net must exceed2728.50 and DD<=2000 to permit separately frozen cost2/cost4/highdetail. Otherwise stop; no tuning or NQ. Native counts are legs."
+}

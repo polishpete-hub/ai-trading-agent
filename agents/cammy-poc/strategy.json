@@ -1,0 +1,49 @@
+{
+  "id": "cammy-poc",
+  "name": "POC setups",
+  "course": "Cammy Capital — Volume Profile Trading",
+  "kind": "context",
+  "status": "blocked",
+  "blockedReason": "No readable strategy transcripts/PDF rules were available for this course; video content was not transcribed.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "VAH/VAL fades, breakaways and POC setups — rules unavailable",
+    "setup": "Named in video filenames only.",
+    "entry": "Not recoverable from transcripts/PDFs in this collection.",
+    "exit": "Not recoverable from transcripts/PDFs in this collection.",
+    "risk": "Not specified in the resource document.",
+    "gaps": "The relevant videos need transcription and chart review.",
+    "refs": [
+      {
+        "id": 154,
+        "term": "",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "The resource document does not establish a risk model, stop rule, size formula or daily loss policy."
+  ],
+  "courseGaps": "No evidence-based entry/exit extraction is possible from the existing text. The topic labels below are catalog information, not recovered trading rules.",
+  "evidence": [
+    {
+      "id": 154,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Cammy Capital - Volume Profile Trading\\Resources.docx",
+      "pages": null,
+      "term": ""
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

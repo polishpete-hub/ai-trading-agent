@@ -1,0 +1,91 @@
+{
+  "id": "tori-action-safety",
+  "name": "Action-line break and safety-line exit",
+  "course": "Tori Trades V2 — Learn To Trade",
+  "kind": "tori",
+  "status": "conditional",
+  "blockedReason": null,
+  "requiredFeatures": [
+    "linesValid"
+  ],
+  "parameters": {
+    "horizontal": false
+  },
+  "market": "swing",
+  "timeframeMinutes": 240,
+  "source": {
+    "name": "Action-line break and safety-line exit",
+    "setup": "Draw upward lines under price and downward lines over price. The line should not cut through the intervening price. For steeper lines, the prior line’s point B becomes the next point A.",
+    "entry": "A break above the descending action line signals a long; a break below the ascending action line signals a short. The selected timeframe governs observation.",
+    "exit": "Hold until the opposing safety line is crossed, whether that realizes a gain or a loss. Examples close and reverse direction when the opposite line triggers.",
+    "risk": "An entry must have a safety line and acceptable distance to it. The course presents reversals, but does not quantify a slippage buffer or reversal execution sequencing.",
+    "gaps": "No fixed profit multiple. The precise trigger—intrabar crossing versus completed-bar crossing—needs resolution before automation.",
+    "refs": [
+      {
+        "id": 163,
+        "term": "intersected",
+        "pages": null
+      },
+      {
+        "id": 164,
+        "term": "point B",
+        "pages": null
+      },
+      {
+        "id": 165,
+        "term": "safety line",
+        "pages": null
+      },
+      {
+        "id": 167,
+        "term": "once per bar",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Always have an opposing safety line while in a position. Enter because an action line is crossed, and close because the safety line is crossed.",
+    "Assess the distance to the safety line before entering. If it creates excessive risk, skip the trade, reduce the position, or use a valid steeper line only when genuine anchor points support it.",
+    "Do not close merely because the position is temporarily in drawdown while the safety line remains intact. Conversely, accept the loss when the line is crossed.",
+    "Horizontal support/resistance can provide earlier take-profit levels when a full trend ride does not fit the account or prop-trading constraints.",
+    "No numerical account-risk percentage, daily loss cap or contract-sizing formula is established in these transcripts."
+  ],
+  "courseGaps": "Trendline placement remains a chart judgement. “Once per bar” alerts in Application are not the same setting as “once per bar close”; a mandatory close-confirmation rule cannot be inferred. The e-book’s printed pages 21–23 also distinguish immediate reversal from a discretionary wait of a few bars (“Hyper” versus “Chill”), with the latter admitting potentially larger losses. That is an unresolved timing choice, not one identical rule across every source. No complete broker-held stop-order procedure is specified.",
+  "evidence": [
+    {
+      "id": 163,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\4. The Drawing Tool V2 (transcribed on 26-Feb-2026 00-04-50).txt",
+      "pages": null,
+      "term": "intersected"
+    },
+    {
+      "id": 164,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\5. Building Relationship With Instrument V2 (transcribed on 26-Feb-2026 00-05-23).txt",
+      "pages": null,
+      "term": "point B"
+    },
+    {
+      "id": 165,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\6. Action Lines & Safety Lines V2 (transcribed on 26-Feb-2026 00-06-13).txt",
+      "pages": null,
+      "term": "safety line"
+    },
+    {
+      "id": 167,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\8. Application (transcribed on 26-Feb-2026 00-07-08).txt",
+      "pages": null,
+      "term": "once per bar"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented.",
+    "Lab variant: completed four-hour bar crossings; safety line also supplies a protective stop. No automatic same-bar reversal. These resolve source timing ambiguities for simulation only."
+  ]
+}

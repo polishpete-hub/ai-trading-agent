@@ -1,0 +1,62 @@
+{
+  "id": "brad-golden-fibonacci",
+  "name": "Golden Fibonacci Strategy",
+  "course": "Trading Accelerator — Brad Goh",
+  "kind": "context",
+  "status": "blocked",
+  "blockedReason": "Available text does not contain the exact Fibonacci levels, trigger and exit rules.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Golden Fibonacci Strategy",
+    "setup": "Week 3 explicitly names this as its second market-mechanics strategy.",
+    "entry": "No exact Fibonacci ratios, swing-anchor rule or entry trigger appears in the reviewed PDF overview.",
+    "exit": "No strategy-specific exit, stop or target is stated in the available PDF.",
+    "risk": "General risk-plan guidance only.",
+    "gaps": "Do not assume common retracement ratios belong to this instructor without the lesson itself.",
+    "refs": [
+      {
+        "id": 212,
+        "term": "Golden Fibonacci Strategy",
+        "pages": null
+      },
+      {
+        "id": 213,
+        "term": "risk per trade",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Week 4 says to set risk per trade, position size and capital allocation. Its action steps explicitly require sticking to the chosen risk and using a position-size calculator before entering.",
+    "The PDFs call for paper trading and including risk parameters in a written plan.",
+    "No reliable numerical per-trade risk percentage, daily limit, stop-placement rule or fixed target for the main strategies was found in these PDFs."
+  ],
+  "courseGaps": "It would be misleading to fill the gaps using generic smart-money-concept rules: a course name and a topic list do not establish the instructor’s actual method.",
+  "evidence": [
+    {
+      "id": 212,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Trading Accelerator\\4. Week 3_ Market Mechanics\\1. Week 3- Developing Your Institutional Edge.pdf",
+      "pages": null,
+      "term": "Golden Fibonacci Strategy"
+    },
+    {
+      "id": 213,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Trading Accelerator\\5. Week 4_ Risk Management\\1. Week 4- Managing Your Capital.pdf",
+      "pages": null,
+      "term": "risk per trade"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 13,
+  "frozenAt": "2026-11-04T17:03:45.029Z",
+  "name": "Flag Keltner Exit",
+  "sourceEvidence": "C:/Users/peter/Documents/ChatGPT/AI Trading Agent/strategy-agents/runs/tradingview-backtests/course-review-20261104-1700/source-review.json",
+  "sourceEvidenceSha256": "25158ac4900bb2871e6459f44c15d30c75a672a834453ea3995e9f058b6159f4",
+  "sourceSha256": "3110ed0e6e50b5781c3783edc347f61b5aa8e68ea941369edfe11f50d3bbb73b",
+  "classification": "Exploratory, dependent v6 management adaptation; the month has already been inspected.",
+  "courseRules": "Adaptive volatility channel crossing closes longs at lower band and shorts at upper; separate hard stop required. Linked Falcon uses SMA close15 plus/minus3 times iATR15, shift1, with tick Bid/Ask crossing state and enabled6ATR hard stop/target.",
+  "adaptations": "Retain v6 Flag Outside OR entry conditions and exact structural stop,2R target,sizing,risk,dailyhalt,caps,cooldown,dates. Additional channel exit uses SMA15(close) +/-3*SMA15(true range), shifted1, as an explicit finite-lookback lab implementation. Observe cross-side changes only at one-minute close; equality retains last side; next-tick market close, resting bracket remains until fill. No tick Bid/Ask equivalence asserted. No adjustable new inputs.",
+  "constraints": {
+    "capital": 50000,
+    "plannedRisk": 200,
+    "drawdownCeiling": 2000,
+    "maxMNQ": 30,
+    "maxNQ": 3,
+    "dailyHalt": 300,
+    "maxEntries": 8,
+    "commissionPerSide": 1,
+    "slippageTicks": 1,
+    "market": "MNQ1!",
+    "candles": "standard1minute",
+    "from": "2026-10-03",
+    "through": "2026-11-03",
+    "deep": "Full custom coverage mandatory"
+  },
+  "gate": "Verify unchanged Flag control2728.50/DD1068.50/33 first; no new case for control. Development must be positive, observedDD<=2000, >=10trades; otherwise reject without tuning. Then freeze later/full followups. Full must beat2728.50 with positive halves and DD<=2000 before cost2/cost4/highdetail. No cost/fill/NQ after failed return gate. No grids or retry settings."
+}

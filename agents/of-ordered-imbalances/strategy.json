@@ -1,0 +1,82 @@
+{
+  "id": "of-ordered-imbalances",
+  "name": "Footprint DNA — ordered imbalances",
+  "course": "OrderFlows — Mike Valtos Summer Program 2025",
+  "kind": "imbalance",
+  "status": "conditional",
+  "blockedReason": null,
+  "requiredFeatures": [
+    "priceConfirmed"
+  ],
+  "parameters": {
+    "start": 570,
+    "end": 960
+  },
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Footprint DNA — ordered imbalances",
+    "setup": "A green candle has selling imbalance lower in the bar and buying imbalance higher; a red candle has buying imbalance above selling imbalance.",
+    "entry": "Interpret the green ordering as bullish and the red ordering as bearish. The instructor discusses confirmation settings that he is still testing.",
+    "exit": "No universal profit target or completed exit protocol is attached to the ordering alone.",
+    "risk": "Use adequate volume and context; a single isolated imbalance is not sufficient.",
+    "gaps": "A spatial pattern is described, but the transcript’s alternative tick/bar confirmation settings need separate testing.",
+    "refs": [
+      {
+        "id": 256,
+        "term": "selling imbalance below",
+        "pages": null
+      },
+      {
+        "id": 257,
+        "term": "two ticks",
+        "pages": null
+      },
+      {
+        "id": 258,
+        "term": "isolation",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Day 5 places the stop beyond the volume-tipping-point extreme. Day 13’s generic template puts the stop beyond the trigger-bar extreme and takes profit at the next consolidation area; that template is not an explicit stop prescription for every named pattern.",
+    "Day 2 transcript states the instructor’s usual imbalance comparison is 400%, or 4:1, around timestamp 28:19. It is a preferred setting, not a universal market constant.",
+    "Day 13’s slides offer illustrative goals such as 2:1 reward/risk, 55% wins and 1% risk. The spoken lesson explicitly says he does not always shoot for 2:1. Treat the slide numbers as example objectives, not his mandatory trade rules.",
+    "The training process proposes concentrating on one or two liquid markets, replay testing 100–500 trades over 6–12 months, then small-scale execution. Day 15 asks for at least 250 trades, more for scalping.",
+    "Day 12 warns about stop placement inside liquidity voids. Session 15 prefers waiting for completed information rather than entering one tick early on a still-changing footprint.",
+    "There is no single numerical position-sizing or daily-loss policy covering the whole program."
+  ],
+  "courseGaps": "Some terms and settings are inconsistent or experimental. Day 8 reverses its positive/negative skew labels within the deck; use the actual location of volume instead. Day 15 discusses testing two ticks over two bars versus one tick over five bars; neither should silently become a universal confirmation rule.",
+  "evidence": [
+    {
+      "id": 256,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos\\Pdfs\\Day 15 - Summer 2025 Slide Deck.pdf",
+      "pages": null,
+      "term": "selling imbalance below"
+    },
+    {
+      "id": 257,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos\\Pdfs\\Day 15 - Summer 2025 Transcript.pdf",
+      "pages": null,
+      "term": "two ticks"
+    },
+    {
+      "id": 258,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos\\Pdfs\\Day 2 - Summer 2025 Slide Deck.pdf",
+      "pages": null,
+      "term": "isolation"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented.",
+    "Use supplied footprint measurements. Generic trigger-bar stop and supplied target are lab exit choices; source lacks universal pattern exits. Ordered imbalances require 4:1 ratios plus explicit price confirmation."
+  ]
+}

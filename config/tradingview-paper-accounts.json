@@ -1,0 +1,23 @@
+{
+  "mode": "paper-only",
+  "allowedFuturesRoots": ["NQ", "MNQ"],
+  "createdDate": "2026-11-03",
+  "startingEquityUSDPerAccount": 10000,
+  "marginControl": true,
+  "futuresLeverage": 20,
+  "assumedCommissionUSDPerContractPerSide": 1,
+  "commissionNote": "Explicit simulation placeholder, not a verified broker fee schedule. TradingView settings differ from the historical local engine's basis-point cost model.",
+  "ordersPlaced": 0,
+  "automaticRoutingConnected": false,
+  "accounts": {
+    "opf-opening-range": "OPF Opening Range NQ-MNQ",
+    "opf-flag": "OPF Flag NQ-MNQ",
+    "opf-vwap-reclaim": "OPF VWAP NQ-MNQ",
+    "opf-gap-fill": "OPF Gap Fill NQ-MNQ",
+    "opf-yellow-line": "OPF Yellow Line NQ-MNQ",
+    "of-volume-tipping-point": "OF Absorption NQ-MNQ",
+    "of-volume-skew": "OF Volume Skew NQ-MNQ",
+    "of-delta-failure": "OF Delta Failure NQ-MNQ",
+    "of-ordered-imbalances": "OF Imbalances NQ-MNQ"
+  }
+}

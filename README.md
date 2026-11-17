@@ -1,34 +1,186 @@
-# strategy-agents
+# Nasdaq Strategy Lab
 
-This is an [eve](https://eve.dev) agent bootstrapped with [`eve init`](https://eve.dev/docs/reference/cli#eve-init).
+## Morning Desk
 
-## Getting started
+The home page at `http://127.0.0.1:8765/` is now the Morning Desk. Its **Research** tab (`/#research`) embeds saved Nasdaq strategy comparisons, candidate risk/performance, daily outcomes and course links. The original paper dashboard is at `/lab` (also `/index.html`); the full TradingView report remains at `/backtests`.
 
-First, run the development server:
+Run `.\Start-Morning-Desk.ps1` from this project to start the separate news/calendar/briefing collector, the existing futures worker, and the dashboard in hidden windows. The dashboard launcher waits for API readiness. Everything runs locally while this computer is awake; this is not a hosted service or a Windows startup installation. `npm run desk:once` performs one collection cycle; `npm run desk` runs the collector in the foreground.
 
-```bash
-eve dev
+The desk displays observed prior cash-session high/low/close (09:30–16:00 New York), overnight (18:00–09:30) and premarket (04:00–09:30) levels from closed delayed NQ/MNQ bars. Missing minutes, stale/future timestamps and obsolete reference sessions block conditional scenarios. Cash close is not official futures settlement, and an opening gap is unavailable until an observed opening bar exists. The independent eight-day cache never replays trades into the forward portfolios. Main agent cards show setup, entry and rejection counts. Expand “Why recent setups were rejected” for the latest recorded NQ and MNQ attempt separately: modeled one-contract risk, risk budget, shortfall, margin estimate and total margin allowance, with delayed-bar and collection timestamps. Missing fields remain unavailable; newer unpriced rejections do not borrow older budgets. The total margin allowance is before used margin, not remaining buying power. These historical records do not alter sizing or approve a new entry. Agents with recorded entries also expose “Recent paper fills”: up to six individual NQ/MNQ forward-paper entry/exit events from the compact journal, newest appended first. Price, quantity, direction, initial bracket, bar/received timestamps and recorded exit net P&L remain distinct. The panel does not pair truncated events, infer fees, merge same-bar fills, or label an exit as a complete round trip. Missing fields stay unavailable, and the detailed journal and SML review guide remain linked.
+
+The session coverage inspector beneath the NQ chart shows both NQ and MNQ: observed/expected completed minutes, prior cash reference date, per-contract market and collection times, and contiguous absent-minute ranges (end exclusive). Expected minutes stop at the delayed source cutoff, capped at current time. It lists the first eight missing ranges with an omitted-range count; no bars are inserted. Coverage is a continuous-minute desk convention, not a verified outage, holiday or halt diagnosis. Complete through cutoff does not mean a finished session or real-time data. Expanded coverage details persist as bar counts refresh. Existing levels and scenario gates are unchanged.
+
+Official sources are Federal Reserve release/speech RSS, the BLS iCalendar, BEA release schedule, White House public news listing and [Apple Newsroom](https://www.apple.com/ca/rss/). Company-news coverage is Apple-only, not a comprehensive Nasdaq or earnings calendar. Apple supplies an Atom feed with publisher update times; these remain distinct from unavailable publication times and collection times. The most recent valid publisher publication/update timestamp determines news ordering, the 24-hour brief window and 30-minute alert window; update-based items and alerts are explicitly labeled. Invalid, future and unknown dates never become fresh merely because they were collected. Publisher-update-only revisions preserve discovery time and deduplicate on subsequent polls. Headlines/descriptions remain publisher-attributed; relevance is a simple, disclosed keyword interpretation. Source failures retain prior items with stale/error labels. BLS calendar times carry publisher timezone metadata; the Census schedule confirms the joint trade release’s Eastern time. Other BEA times are explicitly labeled as an Eastern-time assumption. No proprietary social feed, complete earnings calendar, comprehensive speech calendar or intraday cross-market quote feed is connected.
+
+The gap agent’s main-desk card shows the saved synthetic case table, expected versus observed signals, limits and next steps. `node scripts/audit-gap-reference.mjs` reproduces `runs/gap-reference-audit-20261104/report.json` using artificial prices only; it never calls the worker or changes an account. The report retains configuration, fixture/script digests and implementation hashes. The dashboard checks code/configuration hashes before labeling findings current, shows mismatched versions as historical, and withholds inconsistent reports. Passing software tests verify honest reporting; **four strategy audit criteria remain unmet**. Active execution is unchanged; any correction requires a separate version/run.
+
+The main desk also reads the [official daily Treasury XML feed](https://home.treasury.gov/treasury-daily-interest-rate-xml-feed) hourly for the current and previous New York calendar months. Its 2-, 10- and 30-year par yields carry observation dates, collection times and fetch health separately. These are daily curve estimates, not live quotes or actual transactions. Basis-point changes use the prior available observation; the 10Y–2Y spread is calculated from the same date. Missing rates stay unavailable, and an empty current month can use previous-month observations. A failed monthly request retains the prior snapshot with an error label. Each generated brief stores its own context and source condition; later corrections do not rewrite that archive. Dollar, volatility and intraday yield feeds remain unconnected.
+
+A read-only briefing status panel shows the local calendar date, today's configured slots, next scheduled time and collector heartbeat. Pending, due, expired, recorded and unconfirmed archive states are distinct. Recorded status requires a matching saved archive/completion pair with plausible timestamps; it is based on desk history, not a new filesystem integrity check. Missing history stays unknown. Source degradation does not stop an archive from being generated with its limitations. The status panel does not schedule jobs, modify records or extend the existing 90-minute catch-up window.
+
+Briefs are deterministic source-linked summaries, with editable default times of 08:00 and 09:15 America/New_York on weekdays and a 90-minute missed-slot catch-up window. Archives are written before the completion cursor and recovered on restart. Settings, per-day checklists, alert acknowledgements, deduplicated alerts and source changes persist under `runs/morning-desk`. In-app alerts honor topics, relevance, quiet periods and calendar lead times. They never submit orders or send external messages. Publisher date changes are tracked even when the headline and description are unchanged: the item keeps its original discovery time, gains a new version and retains the previous publisher time. Missing dates stay unavailable, repeated polls deduplicate, and existing brief archives are not rewritten. Holidays are not comprehensively modeled: partial reference coverage is exposed instead of invented.
+
+The Playbook supports course filtering and case-insensitive topic search across the displayed rules and adaptation notes. Matching counts and a clear-filters control keep research navigation separate from execution. Filters persist through automatic data refresh and reset on a full page reload.
+
+Twenty-one research cards revisit actual Stockmarket Lab, OnlyPropFirms and Tori transcripts plus OrderFlows and Robot Wealth PDF pages. Each separates course principles from draft numerical adaptations and includes local paths, excerpts, page/character locators and content hashes. Robot Wealth cards cover testable hypotheses, parameter/cost sensitivity and whole-portfolio constraints; they add no entry signals or combined portfolio. The added SML level/VWAP cards distinguish context from entries and disclose noisy transcription; the OPF flag-entry card records a separate, unimplemented multi-timeframe scalp candidate. SML structural stop adjustment and OPF premarked targets now add two unimplemented exit candidates, with unresolved rules, next-bar assumptions and single-contract partial-exit limits spelled out. Gap-context and gap-fill confirmation cards distinguish source examples from the active agent’s ATR/range/VWAP/EMA hypotheses. They retain the course’s warning that gaps may not fill and do not adopt its unsourced frequency estimate. Cash-reference gaps are not proof of an absence of futures trading; [CME describes NQ’s nearly 24-hour access](https://www.cmegroup.com/markets/equities/nasdaq/e-mini-nasdaq-100.contractSpecs.html). The November 4 v2 synthetic audit now reproduces four unmet strict first-fill criteria in nine artificial MNQ short-side cases: an obsolete close, incomplete prior-session coverage, an earlier target touch and an earlier crossing followed by reopening. Five controls meet the proposed criteria. These are model-assumption checks, not nine real trades or a performance test. These change research content only. A stop trigger is not a guaranteed exit price; [CME’s futures-order explanation](https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures/futures-order-types) distinguishes stop-limit activation from execution within a stop-protection range. `python scripts/build-course-desk.py` rebuilds the card data. The moving-average lesson adds an unimplemented context-filter research card, with noisy period labels and unresolved warm-up/aggregation conventions exposed. The OPF morning-map card connects event checks, overnight levels and completed opening ranges without imposing a news blackout or changing overnight agents. Its historical calendar and income examples are not current facts or expected returns. The related risk lesson's unsupported account-deficit probability is not adopted; independent [CFTC](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm) and [NFA](https://www.nfa.futures.org/investors/investor-resources/files/investor-best-practices.html) risk context is linked in the main card. The 667-document inventory is coverage metadata, not a claim that every document was re-reviewed in this pass. A Robot Wealth sizing transcript containing only promotional material is explicitly recorded as unavailable lesson evidence. New SML candidates are not deployed or profitability-validated.
+
+TradingView was checked on November 3, 2026: Premium through December 1; no market-data add-on listed; MNQ explicitly ten minutes delayed. Provider options and primary-source links are in `data/market-data-options.json` and the Data access panel. The official TradingView MCP beta is a research integration candidate, not yet authenticated or proven to deliver an entitled continuous CME stream. No subscription, new account grant, credential or broker connection was created. Real-time prices remain unavailable until a suitable entitled source is connected and verified.
+
+The research panel reads `monthly-results.json`, `monthly-decision.json` and `monthly-current-daily.json` under `runs/tradingview-backtests` at each dashboard refresh. Current baselines match risk, capital and full-month scope, retaining both the newest research version and a differently versioned saved candidate. An explicit candidate version is honored; otherwise a uniquely matching older candidate survives a new hypothesis version, with its version disclosed. Ambiguous selections are withheld. Cost stress, fill detail and older/subperiod comparisons are separately filterable. Newly named hypotheses remain visible without being promoted. Daily data must reconcile by strategy, market, period, risk, trade count and net P&L before the chart is displayed. These are exploratory, overlapping simulations, not independent evidence or live profits. No strategy is deployed by this panel.
+
+The **Plan** section (`/#planner`) is a read-only hypothetical setup worksheet based on the SML stop-first and reward/risk lessons. It calculates a risk-only contract ceiling from entered prices, two-sided modeled fees/slippage and initial trailing-drawdown room, capped at 30 MNQ or 3 NQ. It rejects invalid tick prices, misplaced stops/targets and impossible equity inputs. The account defaults are research assumptions; prices start blank and values reset on reload. It does not model margin, existing exposure or the intratrade path of a rising trailing floor, and never changes portfolios or orders. CME contract values are linked beside the formula.
+
+Brief facts and archived coverage retain their source freshness at generation time. Invalid, future, stale or failed calendar fetches cannot generate release reminders. A recovered source does not rewrite the freshness recorded in an older archive.
+
+Validation: 156 tests pass, including 5 paper-fill display, 6 briefing-status, 6 session-coverage, 4 strategy-audit, 8 Treasury-context, 4 rejection-detail, 5 company-news, 4 publication-revision, 4 atomic-write recovery, 16 Morning Desk, 9 research-panel, 7 worksheet, 4 feed-window recovery, 8 agent-status and 9 extended-hours cases. Coverage includes DST, scheduling, incomplete/future/stale data, source parsing/failure, deduplication, quiet periods, settings validation, archive recovery, cross-version research reconciliation and hypothetical sizing boundaries. Browser checks cover desktop/mobile layout, research filters/daily detail, worksheet calculations and source links, refresh-preserved input/disclosure state, checklist persistence, settings save, navigation and console errors. Runtime API checks reject cross-origin writes and unsupported settings. Proofs are under `runs/morning-desk`.
+
+Dependency maintenance on November 4, 2026 pinned `@vercel/connect` 2.8.0 and `zod` 4.6.6, removing the vulnerable Zod versions in the existing connection dependency chain. The saved post-update npm audit reports zero known vulnerabilities; the full tests, syntax build and local module-import checks pass. Audit snapshots and prior package/lockfile copies are under `runs/morning-desk`. No provider was authenticated or invoked by this maintenance.
+
+The futures collector retries an undersized one-day response once using the same provider's five-day window for affected symbols only. This handles an observed midnight reset before delayed new-day bars are available. All existing bar validation, freshness gates and forward cursors still apply; failed or stale fallback data stays unusable. It does not alter strategies, risk, account history or the existing pause setting.
+
+Both dashboards distinguish current agent readiness from the last recorded bar decision. Cards show entry windows, pause/risk/feed blocks, missing footprint inputs and pending evaluations instead of labeling every online worker as evaluating. Quote delay and completed-bar timestamps are separate. A fresh quote cannot make an old candle current in this read-only display. These labels do not change execution checks or replay old decisions; the detailed event journal remains authoritative for fills.
+
+**NQ and MNQ only. Five local paper experiments now evaluate delayed one-minute market data.** The user accepted delayed data on November 3, 2026. Each strategy has an independent $10,000 virtual account. The new dashboard separates forward paper results from historical research, shows individual rule checks and risk rejections, and preserves source excerpts beside added test assumptions. No broker orders are sent.
+
+The active experiments are Opening range, Flag breakout, VWAP reclaim, Gap fill, and Yellow line. Their original course definitions require discretionary observations. The observation module supplies explicit lab hypotheses: the cash setups retain the original rules, while Flag, VWAP reclaim and Yellow Line use the separate **quantified-extended-v2** overnight adaptation described above. These are not exact replicas of the instructor's judgment. Four OrderFlows agents wait for actual bid/ask footprint inputs. OHLCV candles cannot supply those observations.
+
+The worker polls public Yahoo Finance `NQ=F` and `MNQ=F` continuous front-contract research series every 30 seconds. Observed data has been roughly ten minutes delayed; the displayed delay is calculated from provider timestamps, not guaranteed. Only completed candles are processed. Forward accounts warm up indicators without inheriting historical trades. Stale feeds block processing until acceptable data returns. These are local event-time simulations using delayed bars, not current-price fills or delivery-month order execution.
+
+**TradingView Paper Trading accounts remain separate and are not synchronized.** Its built-in paper account does not accept Pine strategy orders automatically. The former crypto/ETF worker is stopped and blocked by `config/trading-scope.json`; its previous positions are frozen records. The watch command also rejects out-of-scope symbols before executing a batch.
+
+Nine separate TradingView paper accounts were created on November 3, 2026: five OnlyPropFirms setups and four OrderFlows setups. Their exact names are recorded in `config/tradingview-paper-accounts.json`. Each starts at $10,000 virtual USD with TradingView's 20x futures leverage, margin control enabled, and an explicit $1-per-contract-per-side simulated commission assumption. No orders have been sent to these accounts by the local experiments.
+
+53 separate strategy definitions from the reviewed local courses: **5 mechanical signal agents, 25 conditional paper agents, and 23 blocked definitions**. Each has its own configuration, source citations, account, pending orders, positions and journal. Grouped course patterns were split into individual definitions; a definition is not necessarily an executable strategy.
+
+Before the NQ/MNQ restriction, four agents ran local paper accounts using public Coinbase crypto data and Yahoo ETF prices. These portfolios are now inactive and retained only as historical records. Each began with $10,000 of independent virtual equity. No broker account, credentials or model API was used.
+
+## Run
+
+Node 24 is installed on this computer. From PowerShell:
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\peter\Documents\ChatGPT\AI Trading Agent\strategy-agents'
+.\Start-Futures-Lab.ps1
 ```
 
-The development TUI opens an interactive session where you can send messages to your agent.
+Open http://127.0.0.1:8765 for the dashboard. `Start-Futures-Lab.ps1` starts the hidden worker and dashboard; `Start-Paper-Trading.ps1` routes to the same futures launcher. `Start-Lab.ps1` starts only the dashboard. They run while this computer is awake; no Windows startup service is installed. The launcher trusts the Windows certificate store without disabling TLS verification. A single-worker lock prevents duplicate processing, and saved cursors prevent duplicate trades on restart. Atomic saves retry temporary sharing/access conflicts with up to 775 ms of backoff, without deleting the committed destination. Persistent failures still surface; the prior snapshot remains authoritative. The November 4 storage-only repair and before/after runtime hashes are recorded under `runs/futures-extended-v2/maintenance/20261104-atomic-retry`; strategy fingerprints and risk settings are unchanged.
 
-Start by editing `agent/instructions.md` to define the agent's identity, purpose, tone, and response guidelines. Configure its model and runtime behavior in `agent/agent.ts`.
+The **Pause entries** button blocks new entries while protective exits continue on arriving bars. **Resume entries** re-enables the existing rules. Controls apply on the next worker cycle. To stop the worker entirely, run `./Stop-Futures-Lab.ps1` or `npm run futures:stop`; open virtual positions are preserved and are no longer monitored until restart. The dashboard itself can remain open.
 
-Add capabilities under `agent/`, including tools, connections, channels, skills, subagents, and schedules. eve reloads your changes as you work.
+## Active futures experiment conventions
 
-## Learn more
+- $10,000 virtual equity per agent; 0.25% planned trade risk ($25 initially), including modeled stop slippage and round-trip fees.
+- At most one contract across NQ/MNQ per agent, four entries per day, and a 1% daily equity loss halt. MNQ gets priority if both roots produce eligible orders at the same timestamp.
+- One adverse tick of fill slippage and $1 per contract per side. Virtual margin is notional divided by 20, capped at account equity; it is a simulation assumption, not broker margin.
+- Cash opening-range and gap-fill retain their morning windows ending 11:00 New York. Flag, VWAP reclaim and Yellow Line use the isolated overnight experiment: 18:00–16:00 next day ET, weekday trading dates. Positions flatten at the observed 16:00 cutoff or the next supplied bar when missed. These are lab choices, not the complete exchange schedule.
+- Completed-bar signals fill at the next available bar open; late pending entries expire. Stops use recent three-bar structure; most targets are fixed at 2R. EMA20, ATR14, pivot confirmation, compression thresholds and target rules are quantified hypotheses recorded in `config/futures-lab.json`.
+- If stop and target are both touched in one candle, the stop wins. Gaps, missing bars, halts and polling delays can cause losses beyond planned risk. Full exchange calendars, bid/ask queues and futures rolls are not modeled.
 
-To learn more about eve, explore these resources:
+The preserved morning-only five-day historical sample produced **81 candidate signals and zero fills**, all rejected by risk or margin checks. Its smallest MNQ candidate required $56.50 of modeled risk versus the $25 budget. This is a sizing finding, not evidence of profitability. The forward account starts independently, and a lack of valid entries must not be replaced by fabricated trades or relaxed limits.
 
-- [eve documentation](https://eve.dev/docs) — learn about eve's features and authoring APIs.
-- [eve on GitHub](https://github.com/vercel/eve) — view the source and contribute.
+## Overnight paper experiment
 
-## Deploy on Vercel
+The user authorized overnight NQ/MNQ paper testing on November 4. The active configuration is `config/futures-lab.json`, staged as `config/futures-lab-extended-v2.json`, and writes to `runs/futures-extended-v2`. The original `runs/futures-lab` remains stopped and preserved; its source/config copies and integrity manifest are in `runs/preserved-morning-20261104`. Forward and historical results remain separate. All monetary risk settings, contract caps, fees, slippage and virtual margin assumptions are unchanged.
 
-Deploy your agent to [Vercel](https://vercel.com) from the project root:
+Flag breakout, VWAP reclaim and Yellow Line use an explicit overnight adaptation from 18:00 to 16:00 the next day in America/New_York. Weekends and 16:00–18:00 are excluded. Positions and existing loss/entry budgets persist across midnight; limits reset at the 18:00 trading-date boundary. Opening range and cash-gap fill retain their original cash-session windows. Footprint strategies still require footprint data.
 
-```bash
-eve deploy
+The three extended strategies use available-bar VWAP and swing context from an observed 18:00 anchor. Missing earlier minutes remain excluded, with observed/expected coverage displayed; recent indicator bars must be contiguous. An absent anchor blocks signals. These overnight rules are quantitative adaptations, not source-prescribed rules or a validated profit edge. Startup data only warms indicators and creates no forward fills.
+
+The selected test window is narrower than the nearly round-the-clock access described by [CME](https://www.cmegroup.com/markets/equities/nasdaq/e-mini-nasdaq-100.contractSpecs.html). Full holiday/early-close schedules and delivery-month rolls are not modeled. Delayed quotes, completed candles, gaps and freshness gates still govern what the simulation can observe.
+
+## Learning and audit trail
+
+The worker accumulates observations, setup decisions, execution events, risk rejections and per-agent equity. The learning log summarizes actual sample size, rejection causes and fee effects. It does not rewrite strategies or optimize thresholds automatically. New numerical rules require a separate run so performance cannot silently mix different hypotheses.
+
+Historical research is refreshed from a five-day sample roughly daily when fresh data is available; forward accounts remain independent. Summaries are archived in `runs/futures-lab/research-reports/` and appear under Saved research reviews. Rolling windows overlap and must not be counted as independent trials. `research-source.json` retains the public responses used for the latest historical result. `research.json`, `snapshot.json`, `events.jsonl`, `worker-status.json` and `control.json` hold the historical run, forward accounts, event journal, heartbeat and entry-control state. Course evidence and explicit gaps are in `data/futures-research-notes.json` and each agent's `strategy.json`.
+
+Changing `config/futures-lab.json`, an enabled strategy definition or the execution/observation implementation requires a new `runDirectory`. The runtime rejects mismatched configuration or implementation fingerprints. The dashboard is bound to loopback, and entry controls accept only its exact local origin. No API key, model API, account credentials or external order connection is used.
+
+## Other research commands
+
+The current TradingView test is `tradingview/research-monthly-scalps-50k.pine`, saved privately as **Nasdaq Lab - Monthly Scalps 50K v4**. All new tests are restricted to **October 3–November 3, 2026**, as requested. It uses $50,000 simulated capital, a native $2,000 trailing equity drawdown limit, **$200 planned risk per trade**, user-requested ceilings of **30 MNQ or 3 NQ contracts**, eight daily entries, and a $300 daily loss halt. Stop distance and simulated margin can reduce actual size below those ceilings. The extended session is 9:30–15:30 New York. The $200 daily goal is a measurement, not a forced entry or promised return.
+
+V4 adds Range Scalp and VWAP Snapback: confirmed one-minute signals, signal-bar structural stops, 1.25R targets, a five-bar holding limit, and more than two bars between signals. Their explicit rules and selection protocol are in `tradingview/scalp-research-plan.json`. Both are lab hypotheses, not exact course replicas. The unchanged non-scalp setups use their previous stop/target rules and more than five bars between signals. `scripts/generate-pine-scalps.mjs` reproduces v4 from the preserved v3 source. Increased-risk tests are exploratory because the same month was already inspected. Drawdown violations are rejected even if net profit is positive.
+
+`tradingview/monthly-research-plan.json` preserves the seven original v3 hypotheses at $100 risk with 5 MNQ / 1 NQ caps. Development is October 3–18 (10 weekdays); validation is October 19–November 3 (12 weekdays). Candidate selection is recorded before viewing validation. Full-month results use 22 weekdays, including inactive days. These are short samples. The dashboard's **TradingView tests** link opens `/backtests`, generated from actual saved native reports with `node scripts/build-tv-report.mjs`. Exported native trade CSVs are reconciled with `scripts/summarize-tv-trades.ps1`; daily profit charts use actual trade exits, including zero-trade weekdays.
+
+Five standalone Pine files preserve the original $10,000 assumptions. `research-50k-2k.pine` and `research-plan.json` preserve the superseded annual research version; those earlier results are archived and excluded from the current monthly comparison. Saved private scripts are not published or connected to alerts.
+
+`tradingview/research-plan.json` records dates, assumptions and selection criteria. Results and UI evidence go in `runs/tradingview-backtests/`. The native broker emulator estimates intrabar paths differently from the local simulator, calculates risk before a next-open fill, and does not apply market-order slippage to limit exits. Results must be identified by engine, market, period and settings. Native backtests do not change the local forward portfolios.
+
+```powershell
+npm run agents
+npm test
+npm run futures:once
+node src/cli.mjs replay --input examples/synthetic.jsonl --out runs/my-replay
+node src/cli.mjs replay --input examples/synthetic.jsonl --out runs/one-agent --agent opf-opening-range
+node src/cli.mjs watch --input examples/my-feed.jsonl --out runs/my-feed
 ```
 
-`eve deploy` links a Vercel project if needed and deploys the agent to production. See the [eve deployment documentation](https://eve.dev/docs/guides/deployment/vercel) for authentication, environment variables, and deployment options.
+`futures:once` runs a single cycle and must not run alongside the continuous worker. For a foreground worker, set `$env:NODE_USE_SYSTEM_CA='1'` and run `npm run futures`. The legacy `npm run paper` is intentionally blocked while NQ/MNQ scope is active.
+
+`replay` needs a new output directory. `watch` remains an alternative for manually supplied append-only JSONL feeds, with saved offsets. Ctrl+C stops it. A leftover `.writer.lock` after an unclean watch-process crash requires checking the recorded process ID before removing that lock. The active real-data portfolio is displayed independently from synthetic demos and test runs.
+
+## Historical crypto/ETF implementation (inactive)
+
+Only completed daily candles generate signals. Sixty-five days of history warm up the indicators without creating past trades. On initial activation, the days-since-high strategy adopts its latest completed daily regime and the ETF agent initializes its one-third allocations at fresh observed prices. New-high breakout agents wait for a new completed daily signal after activation. Daily crypto bars close at midnight UTC (7 PM New York during standard time); being active does not imply frequent trades.
+
+Coinbase paper buys use observed asks, and sells use bids, with the configured fees and slippage. Crypto shorts are hypothetical, unlevered paper exposures using spot prices; no spot borrowing or funding availability is asserted. Yahoo ETF fills use indicative last-trade estimates with fees/slippage, not executable broker quotes. New ETF fills require the provider's regular-session window and a timestamp less than two minutes old. Data can be delayed or unavailable; stale/future/invalid/wide quotes pause new entries.
+
+Realized and unrealized P/L update from observed prices. Paper daily loss limits apply to this polled data, not unobserved prices between polls. Failures are displayed, and an inactive worker is visibly marked offline. `runs/live-paper/quotes/` contains dated quote audit logs; the snapshot and separate account journals preserve fill prices, provider, quote timestamp and reason. No external orders are sent.
+
+The dashboard compares active portfolios and their long/short exposure. Select an agent to inspect its equity chart, positions, rules and journal. The chart retains up to 24 hours of observed account marks (at most 5,760 samples), starts when chart recording was enabled, and leaves gaps for unavailable data or closed sessions. Earlier performance is not reconstructed.
+
+See `config/live-paper.json` for enabled agents, symbol universe, cadence, freshness limits and explicit startup conventions. These are implementation choices, distinct from the instructor's original rules. [Coinbase candles](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles), [Coinbase ticker](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker), [Yahoo data coverage and limitations](https://help.yahoo.com/kb/SLN2352.html).
+
+## What the agents do
+
+| Family | Implemented locally | Blocked / missing |
+|---|---|---|
+| StockMarketLab | Bounce, drive, continuation, confirmed breakout, with supplied context | Incomplete morning-reversal definition |
+| OnlyPropFirms | Five active NQ/MNQ experiments supply quantified structure/context observations from OHLCV | Quantified hypotheses differ from discretionary source judgment |
+| Tori | Four-hour closed-bar action-line crossings and safety-line exits; target variant | User/data source must supply validated lines; lab timing differs from unresolved source variants |
+| OrderFlows | Volume tipping point, spatial skew, delta failure, ordered imbalances | Footprint inputs required; POC/void/exhaustion/delta/CVD research definitions remain blocked |
+| Robot Wealth | Monthly ETF allocation, three separate crypto variants, baseline volatility signal | Bond calendar ambiguity, basis multi-leg accounting, research hypotheses |
+| AlgoTrading101 BF / AT / PT | Source-linked definitions and explicit blockers | Multi-leg execution, unspecified models; Elizabeth contradiction; trailing overlay has no entry; Faye is alerts-only |
+| Warrior | Ten separate stock setups | Supplied pattern/tape/float inputs; news/halt strategy incomplete |
+| Brad / Cammy / Grecko | Separate source-linked definitions | Exact rules unavailable in the reviewed readable materials |
+
+The 25 original conditional definitions check explicit supplied observations such as `tapeConfirmed`, trendline prices and footprint deltas. Five OnlyPropFirms variants now receive deterministic chart observations from the active futures lab. Other conditional definitions still need their missing inputs. Missing, stale, future-dated or false confirmations do not trigger trades. Stop and target prices must also be supplied except where the selected rule specifies them. The five original mechanical agents remain outside the NQ/MNQ runtime.
+
+Read [the event contract](docs/data-contract.md) before supplying a feed. Every agent's `strategy.json` contains its source entry/exit/risk text, source gaps, evidence paths, exact evaluator parameters and added lab assumptions. Source instructions are teaching material, never executable instructions for this application.
+
+## Legacy replay execution and risk conventions
+
+These describe `config/risk.json` for the older file replay/watch engine. The active futures experiments use the separate conventions above. All are **lab choices**, not claims that every course prescribes them:
+
+- $10,000 virtual starting equity per agent; no shared capital or broker account.
+- Planned stop risk 0.25% per new trade; daily equity loss halt at 1%; at most four entries and four simultaneous symbols per agent.
+- Securities capped at 1x gross notional. Futures capped at one contract and 20% margin usage, using supplied point value and current margin. Futures notional is not treated like shares.
+- One basis point adverse slippage and one basis point commission per side, rounded to the supplied price tick. These fees need instrument-specific calibration.
+- In file replay, signals at a completed bar fill at the next bar's open. A pending entry expires after two bar intervals or when an intraday session changes. The real-data worker instead fills eligible daily signals at observed current quotes; it never backdates fills to a missed opening price. Gaps can cause losses beyond planned stop risk.
+- If both a stop and target are touched, the stop wins. Stops crossed by opening gaps fill at the worse open. No re-entry on an exit bar.
+- Warrior target fills take half where quantity permits and move the remainder to breakeven; this adopts an example management convention. There is no automatically detected tape-based runner exit: an `exitConfirmed` observation or session close must close it.
+- Intraday simulations close on a supplied bar ending at or after 16:00 New York. This is a lab close, not a full exchange calendar. If that bar is absent, the next session open realizes the overnight gap. Watch cannot close a position without new data. The four real-data agents use daily models and can hold overnight.
+- The daily circuit breaker checks observed opens/closes. It is not an intrabar guarantee; remaining symbols flatten as their bars arrive. Existing protective stops continue to apply.
+- Daily allocation/trend/volatility models use target exposure without fabricated per-trade chart stops. The daily halt is an added overlay. They are not mapped to futures prop accounts.
+
+No external order routing, partial-fill queue model, dividends, borrow/funding, futures rolls or broker margin verification is implemented. Public data is checked for freshness and basic validity, not guaranteed execution quality. Simulation cannot establish an edge, and the original synthetic run is not a historical backtest.
+
+## Files and persistence
+
+- `agents/<id>/strategy.json`: authoritative per-agent configuration; `agent/instructions.md`: Eve-compatible description.
+- `src/strategies.mjs`: deterministic signal evaluation; `src/engine.mjs`: paper execution and account risk.
+- `src/cli.mjs`: replay, resumable feed watch and dashboard.
+- `runs/<name>/snapshot.json`: authoritative atomic snapshot including journals and feed offset.
+- `runs/<name>/accounts/<id>/state.json` and `journal.jsonl`: per-agent exports derived from the snapshot.
+- `config/risk.json`: simulation limits. Changing rules/risk requires a new run, preventing a resumed portfolio from silently changing its assumptions.
+- `config/live-paper.json`, `src/market-data.mjs`, `src/live-paper-core.mjs`, `src/paper-worker.mjs`: public market feeds and current-quote paper execution.
+- `runs/active.json`: active real-data run pointer; `runs/live-paper/worker-status.json`: worker heartbeat. These keep demo/test output separate from the live paper dashboard.
+- `scripts/generate-catalog.py`: reconstructs definitions from `../folder-analysis/strategy-breakdown.json` and its evidence corpus. Re-running it overwrites generated agent configs; preserve manual edits first.
+
+The project uses Eve's per-agent filesystem layout. The trading runtime is deterministic JavaScript and does not invoke Eve's model runtime or require an API key. The scaffold's chat interface is not part of the trading product.
+
+## Current readiness limits
+
+The volatility agent needs the exact SPVIXSTR total-return index price series plus VIX/VIX3M. The tested public chart endpoint did not provide that index; no substitute was invented. Outside the five active quantified futures variants, conditional definitions still need their dated tape, footprint or chart-structure inputs. The 23 blocked definitions still lack complete rules or execution models. Their waiting/blocked state does not authorize the worker to fabricate inputs.

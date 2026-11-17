@@ -1,0 +1,74 @@
+{
+  "id": "pt-vix-vstoxx",
+  "name": "VIX futures versus VSTOXX futures convergence",
+  "course": "AlgoTrading101 archive — PT101 Practical Python for Finance & Trading",
+  "kind": "context",
+  "status": "blocked",
+  "blockedReason": "Needs synchronized multi-leg futures data, hedge ratio, entry/exit spread thresholds, expiry rolls and loss limits.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "VIX futures versus VSTOXX futures convergence",
+    "setup": "Use VX and FVS as related volatility exposures; test whether their divergence has a reliable economic and statistical basis.",
+    "entry": "Bet on convergence after divergence by buying the relatively cheap leg and selling the relatively rich leg. Exact normalization and entry thresholds are not fixed in the readable summary.",
+    "exit": "Close on the intended convergence or loss of the premise; an exact exit threshold and stop are missing from the teaser.",
+    "risk": "Correct time alignment, settlement/close differences, contract sizing and regime risk before treating the test as tradable.",
+    "gaps": "The course itself calls the initial test an oversimplification and warns against live reliance on it.",
+    "refs": [
+      {
+        "id": 433,
+        "term": "VX and FVS",
+        "pages": null
+      },
+      {
+        "id": 438,
+        "term": "over-simplification",
+        "pages": null
+      },
+      {
+        "id": 439,
+        "term": "prices are matched",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Align timestamps and distinguish settlement prices from actually tradable prices. The teaser backtest explicitly uses assets with different closing times and does not establish a live-executable result.",
+    "Size legs for their relevant exposure, including volatility, contract point value and currency. Equal dollar notionals do not automatically produce a hedge.",
+    "Diversify across pairs and include transaction costs. The example of 20 pairs at 5% capital each is an illustration, not a universal risk rule.",
+    "The teaser explicitly omits stop losses and unusual-market filters and warns that crisis divergence can create significant losses."
+  ],
+  "courseGaps": "The PDFs do not supply a universal z-score trigger, lookback, stop threshold or holding period for the volatility pair. These must remain unspecified rather than being filled with common pairs-trading defaults.",
+  "evidence": [
+    {
+      "id": 433,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\PT101 Practical Python for Finance & Trading Masterclass\\Chapter 4  Volatility Pairs Trading - Our First Strategy (A Teaser into Practical Pair Trading)\\4. Volatility Pairs Trading_Intro.pdf",
+      "pages": null,
+      "term": "VX and FVS"
+    },
+    {
+      "id": 438,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\PT101 Practical Python for Finance & Trading Masterclass\\Chapter 4  Volatility Pairs Trading - Our First Strategy (A Teaser into Practical Pair Trading)\\Volatility Pairs Trading – The Real Test! Running our Statistical Backtest (Part 4).pdf",
+      "pages": null,
+      "term": "over-simplification"
+    },
+    {
+      "id": 439,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\PT101 Practical Python for Finance & Trading Masterclass\\Chapter 4  Volatility Pairs Trading - Our First Strategy (A Teaser into Practical Pair Trading)\\Volatility Pairs Trading_Strategy Details for the Real World.pdf",
+      "pages": null,
+      "term": "prices are matched"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

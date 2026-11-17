@@ -1,0 +1,48 @@
+{
+  "frozenAt": "2026-11-04T08:31:39.397Z",
+  "classification": "Descriptive arithmetic on four dependent saved BASE paths in the already-inspected month. Not new backtests, untouched validation, forecast or strategy selection.",
+  "inputs": [
+    {
+      "id": "v4-base",
+      "file": "v4-flag-MNQ-trades.csv",
+      "trades": 49,
+      "net": 1966.5
+    },
+    {
+      "id": "v6-base",
+      "file": "continuation-flag-outside-or-MNQ-trades.csv",
+      "trades": 33,
+      "net": 2728.5
+    },
+    {
+      "id": "v7-base",
+      "file": "continuation-flag-runner-MNQ-trades.csv",
+      "trades": 35,
+      "net": 2362.5
+    },
+    {
+      "id": "v9-base",
+      "file": "continuation-flag-macd-MNQ-base-recovered-trades.csv",
+      "trades": 27,
+      "net": 2688
+    }
+  ],
+  "nativeMaximumEquityDrawdown": {
+    "v4-base": 1431.5,
+    "v6-base": 1068.5,
+    "v7-base": 990.5,
+    "v9-base": 722
+  },
+  "method": [
+    "Reconcile ordered paired CSV records, fill-price quantity commissions and cumulative net against prior audit. Use $50,000 initial closed equity.",
+    "Compute peak-to-trough drawdown from closed-exit net values only, with peak timestamp, trough timestamp, first later exit recovering the peak if any, and unrecovered amount at final exit.",
+    "Report longest underwater episode by number of exits until recovery (or observed final exit), retaining whether recovery is censored. Count consecutive losing closed trades with zero-net trades breaking the run.",
+    "Do not use bins, resample, omit trades, vary start dates or parameters, change risk/entries, label market regimes or recompute native drawdown from MFE/MAE. Native intrabar equity DD stays authoritative."
+  ],
+  "limitations": [
+    "Closed-exit equity omits intratrade unrealized paths and gaps between exits. It cannot prove compliance with an intrabar trailing drawdown or daily halt.",
+    "Minute timestamps do not show exact intrabar time; no recovery-time forecast.",
+    "Overlapping paths in one inspected month are dependent. No new native cases or ranking changes."
+  ],
+  "sourceReview": "course-review-20261104-0830/source-review.json"
+}

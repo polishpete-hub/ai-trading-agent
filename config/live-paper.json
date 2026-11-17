@@ -1,0 +1,29 @@
+{
+  "mode": "local-paper-real-data",
+  "runDirectory": "runs/live-paper",
+  "pollSeconds": 15,
+  "historyRefreshSeconds": 300,
+  "maxQuoteAgeSeconds": 120,
+  "maxSpreadFraction": 0.01,
+  "cryptoSymbols": ["BTC-USD", "ETH-USD", "SOL-USD", "ADA-USD"],
+  "etfSymbols": ["VTI", "TLT", "GLD"],
+  "enabledAgents": ["rw-crypto-age-high", "rw-crypto-new-high", "rw-crypto-new-high-low", "rw-risk-premia"],
+  "waitingForData": {
+    "rw-volatility": "Exact SPVIXSTR total-return index feed unavailable from the tested public source. No ETF or spot-VIX substitution."
+  },
+  "assumptions": [
+    "Independent $10,000 paper account per agent. No broker or exchange account is connected.",
+    "Coinbase public spot prices supply BTC, ETH, SOL and ADA. The crypto short leg is a hypothetical unlevered paper exposure, not an assertion that spot margin is available; borrow and funding are not modeled.",
+    "Yahoo Finance public ETF quotes are indicative and may be delayed. Their exchange timestamps and regular-session bounds are checked; they are not an execution-grade brokerage feed.",
+    "Daily candles are used only after completion. Historical candles warm up indicators and never create retrospective fills.",
+    "On first activation, the days-since-high agent adopts its latest completed daily regime and the ETF agent initializes equal thirds at fresh observed quotes. New-high breakout agents wait for new completed-bar signals after activation.",
+    "Subsequent signals fill locally using the first eligible polled quote. Polling can miss prices between updates; no historical opening price is assumed to be available.",
+    "Coinbase paper buys use ask and sells use bid, plus the existing slippage/fee assumptions. ETF fills use last-trade estimates plus slippage/fees because this feed does not provide executable bid/ask.",
+    "The worker runs only while this Windows computer is awake and the process is running. Connection failures pause new entries and are shown in the dashboard."
+  ],
+  "sources": [
+    "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
+    "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker",
+    "https://help.yahoo.com/kb/SLN2352.html"
+  ]
+}

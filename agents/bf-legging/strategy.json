@@ -1,0 +1,75 @@
+{
+  "id": "bf-legging",
+  "name": "Legging for execution advantage",
+  "course": "AlgoTrading101 — BF101 Bond Futures",
+  "kind": "context",
+  "status": "blocked",
+  "blockedReason": "Requires multi-leg execution with partial fills, queue position and unhedged-leg exposure; bar fills are insufficient.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Legging for execution advantage",
+    "setup": "Try to obtain a favorable synthetic entry by choosing which leg to execute first, using queues and a correlated proxy market.",
+    "entry": "The core approach is limit-first/market-second or market-first/limit-second under the right conditions. The material stresses getting early queue position for a limit and being late in a queue-consuming move for a market order.",
+    "exit": "Scratch or cancel when the complementary leg can no longer be obtained at a sensible price; completed structures are managed under the range/inventory framework.",
+    "risk": "“Dangle” variants intentionally leave leg exposure and are described as requiring more directional confidence. Fees can overwhelm repeated scratches.",
+    "gaps": "Fill probability, queue data, maximum dangling time and a hard unhedged-loss limit are not fully formalized.",
+    "refs": [
+      {
+        "id": 338,
+        "term": "Limit-Market",
+        "pages": null
+      },
+      {
+        "id": 339,
+        "term": "scratch",
+        "pages": null
+      },
+      {
+        "id": 356,
+        "term": "Overnight",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "The source’s sizing example allows a maximum of one double-butterfly unit per roughly $2,000 of capital, and ±10 units for $20,000. Its margin lesson explicitly says to recheck requirements and add a buffer; these historical dollar amounts are not current margin quotes.",
+    "A clip is a fraction of maximum inventory. The instructor suggests at least three clips of capacity so the position can be accumulated at different prices; no mathematical proof is claimed.",
+    "Choose smaller size for less stable/higher-duration structures. Watch changes in rate expectations, term-structure kinks, execution costs and overnight exposure.",
+    "An unhedged leg is a different risk from a completed structure. Watch order queues, cancel stale orders, and scratch incomplete legs when necessary.",
+    "Rollover can require closing and re-legging all legs and paying spreads; the lesson warns against casually dismantling a well-hedged structure."
+  ],
+  "courseGaps": "This is an inventory/market-making approach, not a conventional single-entry/stop/target system. Range boundaries are chart-specific, and no universal emergency stop for a structural break is supplied. The BAX examples and margin values are historical.",
+  "evidence": [
+    {
+      "id": 338,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\AlgoTrading101 - BF101 Bond Futures\\Chapter 2  Bond Futures Synthetic Structures - The Calendar Spreads\\14. Bond futures calendar spreads Part 3.pdf",
+      "pages": null,
+      "term": "Limit-Market"
+    },
+    {
+      "id": 339,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\AlgoTrading101 - BF101 Bond Futures\\Chapter 2  Bond Futures Synthetic Structures - The Calendar Spreads\\15. Bond futures calendar spreads Part 4.pdf",
+      "pages": null,
+      "term": "scratch"
+    },
+    {
+      "id": 356,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\AlgoTrading101 - BF101 Bond Futures\\Chapter 3  Bond Futures Synthetic Structures - The Calendar Spreads\\9. Bond futures calendar spreads Part 7.pdf",
+      "pages": null,
+      "term": "Overnight"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "createdDateET": "2026-11-03",
+  "purpose": "Continue native TradingView futures research without repeatedly selecting the best settings on the same month.",
+  "scope": {
+    "symbols": [
+      "MNQ1!",
+      "NQ1!"
+    ],
+    "interval": "1 minute standard candles",
+    "from": "2026-10-03",
+    "through": "2026-11-03",
+    "capital": 50000,
+    "maximumTrailingDrawdown": 2000,
+    "maximumRiskPerTrade": 200,
+    "maximumMNQ": 30,
+    "maximumNQ": 3,
+    "dailyLossHalt": 300
+  },
+  "classification": "All new comparisons are exploratory: this month has already been inspected. Later-half checks are consistency checks, not untouched validation.",
+  "batch": [
+    {
+      "id": "flag-200-development",
+      "strategy": "Flag Breakout",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200
+    },
+    {
+      "id": "flag-200-validation",
+      "strategy": "Flag Breakout",
+      "symbol": "MNQ1!",
+      "phase": "Validation",
+      "risk": 200
+    },
+    {
+      "id": "flag-200-cost2",
+      "strategy": "Flag Breakout",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "commissionPerSide": 2,
+      "slippageTicks": 2
+    },
+    {
+      "id": "flag-200-cost4",
+      "strategy": "Flag Breakout",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "commissionPerSide": 2,
+      "slippageTicks": 4
+    },
+    {
+      "id": "flag-200-magnifier",
+      "strategy": "Flag Breakout",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "barMagnifier": true
+    },
+    {
+      "id": "yellow-150-full",
+      "strategy": "Yellow Line",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 150
+    },
+    {
+      "id": "yellow-150-development",
+      "strategy": "Yellow Line",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 150
+    },
+    {
+      "id": "yellow-150-validation",
+      "strategy": "Yellow Line",
+      "symbol": "MNQ1!",
+      "phase": "Validation",
+      "risk": 150
+    },
+    {
+      "id": "yellow-150-cost2",
+      "strategy": "Yellow Line",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 150,
+      "commissionPerSide": 2,
+      "slippageTicks": 2
+    },
+    {
+      "id": "range-nq-magnifier",
+      "strategy": "Range Scalp",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "barMagnifier": true
+    },
+    {
+      "id": "range-nq-cost4",
+      "strategy": "Range Scalp",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "commissionPerSide": 2,
+      "slippageTicks": 4
+    },
+    {
+      "id": "opening-range-mnq-200-full",
+      "strategy": "Opening Range",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "vwap-mnq-200-full",
+      "strategy": "VWAP Reclaim",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "gap-mnq-200-full",
+      "strategy": "Gap Fill",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "trend-mnq-200-full",
+      "strategy": "Trend Pullback",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "combined-mnq-200-full",
+      "strategy": "VWAP + Trend",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "opening-range-nq-200-full",
+      "strategy": "Opening Range",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "vwap-nq-200-full",
+      "strategy": "VWAP Reclaim",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "gap-nq-200-full",
+      "strategy": "Gap Fill",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "trend-nq-200-full",
+      "strategy": "Trend Pullback",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "combined-nq-200-full",
+      "strategy": "VWAP + Trend",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 2
+    },
+    {
+      "id": "combined-nq-200-development",
+      "strategy": "VWAP + Trend",
+      "symbol": "NQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 3
+    },
+    {
+      "id": "combined-nq-200-validation",
+      "strategy": "VWAP + Trend",
+      "symbol": "NQ1!",
+      "phase": "Validation",
+      "risk": 200,
+      "batch": 3
+    },
+    {
+      "id": "combined-nq-200-cost2",
+      "strategy": "VWAP + Trend",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 3,
+      "commissionPerSide": 2,
+      "slippageTicks": 2
+    },
+    {
+      "id": "combined-nq-200-cost4",
+      "strategy": "VWAP + Trend",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 3,
+      "commissionPerSide": 2,
+      "slippageTicks": 4
+    },
+    {
+      "id": "combined-nq-200-magnifier",
+      "strategy": "VWAP + Trend",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 3,
+      "barMagnifier": true
+    },
+    {
+      "id": "or-retest-mnq-200-development",
+      "strategy": "Opening Range Retest",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 4,
+      "version": 5
+    },
+    {
+      "id": "failed-or-mnq-200-development",
+      "strategy": "Failed Opening Range",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 4,
+      "version": 5
+    },
+    {
+      "id": "trend-vwap-mnq-200-development",
+      "strategy": "Trend VWAP Pullback",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 4,
+      "version": 5
+    },
+    {
+      "id": "prior-day-retest-mnq-200-development",
+      "strategy": "Prior Day Retest",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 5,
+      "version": 6
+    },
+    {
+      "id": "double-turn-mnq-200-development",
+      "strategy": "Double Turn Break",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 5,
+      "version": 6
+    },
+    {
+      "id": "flag-outside-or-mnq-200-development",
+      "strategy": "Flag Outside OR",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 5,
+      "version": 6
+    },
+    {
+      "id": "flag-outside-or-mnq-200-validation",
+      "strategy": "Flag Outside OR",
+      "phase": "Validation",
+      "version": 6,
+      "risk": 200,
+      "batch": 6,
+      "symbol": "MNQ1!"
+    },
+    {
+      "id": "flag-outside-or-mnq-200-full",
+      "strategy": "Flag Outside OR",
+      "phase": "Full month",
+      "version": 6,
+      "risk": 200,
+      "batch": 6,
+      "symbol": "MNQ1!"
+    },
+    {
+      "id": "flag-outside-or-mnq-200-cost2",
+      "strategy": "Flag Outside OR",
+      "phase": "Full month",
+      "commissionPerSide": 2,
+      "slippageTicks": 2,
+      "version": 6,
+      "risk": 200,
+      "batch": 6,
+      "symbol": "MNQ1!"
+    },
+    {
+      "id": "flag-outside-or-mnq-200-cost4",
+      "strategy": "Flag Outside OR",
+      "phase": "Full month",
+      "commissionPerSide": 2,
+      "slippageTicks": 4,
+      "version": 6,
+      "risk": 200,
+      "batch": 6,
+      "symbol": "MNQ1!"
+    },
+    {
+      "id": "flag-outside-or-mnq-200-magnifier",
+      "strategy": "Flag Outside OR",
+      "phase": "Full month",
+      "barMagnifier": true,
+      "version": 6,
+      "risk": 200,
+      "batch": 6,
+      "symbol": "MNQ1!"
+    },
+    {
+      "id": "double-turn-mnq-200-validation",
+      "strategy": "Double Turn Break",
+      "phase": "Validation",
+      "version": 6,
+      "risk": 200,
+      "batch": 6,
+      "symbol": "MNQ1!"
+    },
+    {
+      "id": "flag-outside-or-nq-200-full",
+      "strategy": "Flag Outside OR",
+      "symbol": "NQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 7,
+      "version": 6
+    },
+    {
+      "id": "flag-runner-mnq-200-development",
+      "strategy": "Flag Structural Runner",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 8,
+      "version": 7
+    },
+    {
+      "id": "flag-runner-mnq-200-validation",
+      "phase": "Validation",
+      "batch": 9,
+      "symbol": "MNQ1!",
+      "version": 7,
+      "strategy": "Flag Structural Runner",
+      "risk": 200
+    },
+    {
+      "id": "flag-runner-mnq-200-full",
+      "phase": "Full month",
+      "batch": 9,
+      "symbol": "MNQ1!",
+      "version": 7,
+      "strategy": "Flag Structural Runner",
+      "risk": 200
+    },
+    {
+      "id": "flag-runner-mnq-200-cost2",
+      "phase": "Full month",
+      "commissionPerSide": 2,
+      "slippageTicks": 2,
+      "batch": 9,
+      "symbol": "MNQ1!",
+      "version": 7,
+      "strategy": "Flag Structural Runner",
+      "risk": 200
+    },
+    {
+      "id": "flag-runner-mnq-200-cost4",
+      "phase": "Full month",
+      "commissionPerSide": 2,
+      "slippageTicks": 4,
+      "batch": 9,
+      "symbol": "MNQ1!",
+      "version": 7,
+      "strategy": "Flag Structural Runner",
+      "risk": 200
+    },
+    {
+      "id": "flag-runner-mnq-200-magnifier",
+      "phase": "Full month",
+      "barMagnifier": true,
+      "batch": 9,
+      "symbol": "MNQ1!",
+      "version": 7,
+      "strategy": "Flag Structural Runner",
+      "risk": 200
+    },
+    {
+      "id": "donchian-mnq-200-development",
+      "strategy": "Donchian Channel",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 10,
+      "version": 8
+    },
+    {
+      "id": "rsi-adx-mnq-200-development",
+      "strategy": "RSI ADX Recovery",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 11,
+      "version": 9
+    },
+    {
+      "id": "flag-macd-mnq-200-development",
+      "strategy": "Flag MACD Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "batch": 11,
+      "version": 9
+    },
+    {
+      "id": "flag-macd-mnq-200-validation",
+      "strategy": "Flag MACD Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Validation",
+      "risk": 200,
+      "batch": 11,
+      "version": 9
+    },
+    {
+      "id": "flag-macd-mnq-200-full",
+      "strategy": "Flag MACD Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 11,
+      "version": 9
+    },
+    {
+      "strategy": "Flag MACD Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 12,
+      "version": 9,
+      "supplemental": true,
+      "id": "flag-macd-mnq-200-cost2",
+      "commissionPerSide": 2,
+      "slippageTicks": 2
+    },
+    {
+      "strategy": "Flag MACD Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 12,
+      "version": 9,
+      "supplemental": true,
+      "id": "flag-macd-mnq-200-cost4",
+      "commissionPerSide": 2,
+      "slippageTicks": 4
+    },
+    {
+      "strategy": "Flag MACD Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "batch": 12,
+      "version": 9,
+      "supplemental": true,
+      "id": "flag-macd-mnq-200-magnifier",
+      "barMagnifier": true
+    },
+    {
+      "id": "sma-volatility-mnq-200-development",
+      "strategy": "SMA Volatility Cross",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "version": 10,
+      "batch": 11
+    },
+    {
+      "id": "stochastic-divergence-mnq-200-development",
+      "strategy": "Stochastic Divergence",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "version": 11,
+      "batch": 14
+    },
+    {
+      "id": "flag-staged-mnq-200-development",
+      "strategy": "Flag Staged Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "version": 12,
+      "batch": 15,
+      "tradeCountNote": "Native count represents entry legs; gate requires at least10 initial positions."
+    },
+    {
+      "id": "flag-staged-mnq-200-validation",
+      "strategy": "Flag Staged Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Validation",
+      "risk": 200,
+      "version": 12,
+      "batch": 16
+    },
+    {
+      "id": "flag-staged-mnq-200-full",
+      "strategy": "Flag Staged Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "version": 12,
+      "batch": 16
+    },
+    {
+      "id": "flag-outside-or-mnq-200-limit1",
+      "strategy": "Flag Outside OR",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "version": 6,
+      "batch": 17,
+      "limitFillTicks": 1
+    },
+    {
+      "id": "flag-macd-mnq-200-limit1",
+      "strategy": "Flag MACD Confirmation",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "version": 9,
+      "batch": 17,
+      "limitFillTicks": 1
+    },
+    {
+      "id": "flag-keltner-mnq-200-development",
+      "strategy": "Flag Keltner Exit",
+      "symbol": "MNQ1!",
+      "phase": "Development",
+      "risk": 200,
+      "version": 13,
+      "batch": 18
+    },
+    {
+      "id": "flag-keltner-mnq-200-validation",
+      "strategy": "Flag Keltner Exit",
+      "symbol": "MNQ1!",
+      "phase": "Validation",
+      "risk": 200,
+      "version": 13,
+      "batch": 19
+    },
+    {
+      "id": "flag-keltner-mnq-200-full",
+      "strategy": "Flag Keltner Exit",
+      "symbol": "MNQ1!",
+      "phase": "Full month",
+      "risk": 200,
+      "version": 13,
+      "batch": 19
+    }
+  ],
+  "defaults": {
+    "commissionPerSide": 1,
+    "slippageTicks": 1,
+    "barMagnifier": false,
+    "script": "Nasdaq Lab - Monthly Scalps 50K v4"
+  },
+  "rules": [
+    "First reproduce the saved full-month Flag baseline in Deep Backtesting. Default chart history can omit the start of the month.",
+    "Record every result with visible native evidence, exact settings and script hash. Repeated baseline checks are not new independent trials.",
+    "Cost stress uses unchanged strategy sizing allowance; actual costs may make realized risk exceed planned risk.",
+    "Reject drawdown above $2000 even when net profit is positive. Flag low trade counts and failures in the later half.",
+    "Keep current local forward portfolios, broker accounts, existing scripts and other project work unchanged.",
+    "No live orders, TradingView paper orders, alerts, webhook connections, paid services or strategy publication.",
+    "Complete this bounded matrix before designing another batch. Do not keep tuning indefinitely on this same month. Genuine fresh validation requires a new untouched period within user-authorized scope."
+  ],
+  "updatedAt": "2026-11-04T10:31:10.440Z"
+}

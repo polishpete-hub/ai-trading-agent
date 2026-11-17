@@ -1,0 +1,73 @@
+{
+  "id": "sml-opening-bounce",
+  "name": "Opening bounce",
+  "course": "StockMarketLab — Day Trading Accelerator",
+  "kind": "context",
+  "status": "conditional",
+  "blockedReason": null,
+  "requiredFeatures": [
+    "earlyWeakDrop",
+    "demandHeld",
+    "buyingTapeStrong"
+  ],
+  "parameters": {
+    "direction": 1,
+    "start": 572,
+    "end": 630
+  },
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Opening bounce",
+    "setup": "An early weak move in the market/stock reaches a previously identified strong demand zone.",
+    "entry": "Look for strong buying on the tape at that demand zone before entering the bounce.",
+    "exit": "Exit if the stock continues making new lows or breaks the low at the demand/buying area. Profit-taking is described, but the transcript renders the numerical target ambiguously as “2.5 or 10%”.",
+    "risk": "Use the demand-zone failure as the invalidation, with size constrained by the course’s separate risk plan.",
+    "gaps": "No mechanical demand-zone definition, tape threshold, or dependable numeric profit target is provided in this lesson.",
+    "refs": [
+      {
+        "id": 52,
+        "term": "opening bounce",
+        "pages": null
+      },
+      {
+        "id": 1,
+        "term": "Morning Bounce",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Position Sizing teaches account equity × chosen risk fraction ÷ entry-to-stop distance for shares. It describes 1–2% as an ideal range; this is the instructor’s guidance, not a setting chosen for you. The text contains a $200/$20 transcription inconsistency in its worked example.",
+    "Place stops where the trade thesis is invalidated, beyond the relevant support/resistance with room for movement. Do not tighten the stop merely to buy more shares. Hard stops are preferred for beginners over mental stops.",
+    "The risk-plan lesson gives a 2:1 reward-to-risk entry rule in its example plan and taking half or all off at a target. Those sample rules are not a proven universal setting for every SML setup.",
+    "Scale into a trade that is working; treat an additional entry as a new risk decision. The scaling lesson explicitly warns against adding to a losing day trade. Reduce exposure when uncertain and adjust stops as new structure develops.",
+    "Umar’s personal written plan: roughly $50,000 trading capital; $1,000–$2,000 maximum loss per trade, $3,000–$6,000 per day, maximum four trades. These are dated personal-plan numbers and differ from the general 1–2% lesson.",
+    "Written operating rules: be at the computer 30 minutes before the open; skip the first 1–2 minutes; after two opening trades wait until 10:00; walk away if no trades by 11:00; stop after uploading the day’s trades. The routine says 9:30–11:00, while another rule says an 11:30 cutoff. The source does not reconcile those times."
+  ],
+  "courseGaps": "Tape strength, demand zones, weak moves and high-quality setups remain judgement calls. Option contract selection and execution risk are discussed separately; the share-sizing formula cannot simply be applied to option contracts. Some target numbers in speech transcripts are too corrupted to recover reliably.",
+  "evidence": [
+    {
+      "id": 52,
+      "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module B - Stepping Into the Real World of Trading\\B.2 - Building Your Trading Plan\\4 - Trade Setups Example_m4a.txt",
+      "pages": null,
+      "term": "opening bounce"
+    },
+    {
+      "id": 1,
+      "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\Umars_Trading_Plan.docx",
+      "pages": null,
+      "term": "Morning Bounce"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

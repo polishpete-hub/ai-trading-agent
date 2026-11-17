@@ -1,0 +1,46 @@
+{
+  "version": 4,
+  "source": "research-monthly-scalps-50k.pine",
+  "period": {
+    "from": "2026-10-03",
+    "through": "2026-11-03"
+  },
+  "settings": {
+    "capital": 50000,
+    "trailingDrawdown": 2000,
+    "riskPerTrade": 200,
+    "maximumMNQContracts": 30,
+    "maximumNQContracts": 3,
+    "dailyLossHalt": 300,
+    "maximumDailyEntries": 8,
+    "commissionPerSide": 1,
+    "slippageTicks": 1
+  },
+  "newCandidates": [
+    {
+      "name": "Range Scalp",
+      "entry": "After 09:35 ET, confirmed close outside preceding three-bar range, range no more than 1.5 ATR14, aligned with cash VWAP and EMA20 slope; candle body in entry direction.",
+      "stop": "Signal-bar low minus one tick for longs, high plus one tick for shorts.",
+      "target": "1.25 times signal-close stop distance.",
+      "timeExit": "At close of fifth bar including the filled entry bar.",
+      "cooldown": "More than two bars between signal submissions."
+    },
+    {
+      "name": "VWAP Snapback",
+      "entry": "After 09:35 ET, preceding close at least 0.8 ATR beyond its cash VWAP, current close breaks the prior high/low back toward VWAP, candle body in reversal direction, at least 1.25R room to current VWAP.",
+      "stop": "Signal-bar low minus one tick for longs, high plus one tick for shorts.",
+      "target": "1.25 times signal-close stop distance.",
+      "timeExit": "At close of fifth bar including the filled entry bar.",
+      "cooldown": "More than two bars between signal submissions."
+    }
+  ],
+  "protocol": [
+    "These are lab scalp hypotheses, not verbatim course rules.",
+    "Test both new scalp hypotheses on development October 3–18 before selecting one for October 19–November 3 validation.",
+    "If both lose in development, reject both rather than tuning on validation.",
+    "Flag and Yellow Line retests at the user's increased risk are exploratory because the month was already inspected.",
+    "Record capacity ceilings separately from actual filled contract counts; no forced maximum size.",
+    "Reject any result with reported drawdown above $2000. Simulation cannot enforce a guaranteed loss cap or daily income.",
+    "NQ scalp subperiod checks were added after the full-month NQ result was inspected; these are exploratory consistency checks, not untouched validation."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "warrior-premarket-high",
+  "name": "Gap and Go — premarket-high break",
+  "course": "Warrior Pro Trading Course",
+  "kind": "context",
+  "status": "conditional",
+  "blockedReason": null,
+  "requiredFeatures": [
+    "catalystOrRunner",
+    "dailyAboveMAs",
+    "overheadClear",
+    "tapeConfirmed"
+  ],
+  "parameters": {
+    "warrior": true,
+    "start": 570,
+    "end": 585,
+    "trigger": "premarketHigh"
+  },
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Gap and Go — premarket high / pivot break",
+    "setup": "A qualifying gapping stock, preferably with catalyst and low float, during roughly 9:30–9:45.",
+    "entry": "Buy the premarket high break, or the high of a premarket consolidation/pivot below that high. Prepare the limit order and confirm buying on Level 2/tape.",
+    "exit": "Use the last five-minute candle low or the source’s small fixed-cent stop variants; take staged profits with the shared momentum exit rules.",
+    "risk": "Avoid immediate overhead daily resistance. A missed entry is not permission to chase.",
+    "gaps": "Float and price preferences are filters, not guarantees; the exact allowed slippage is not uniform across every setup.",
+    "refs": [
+      {
+        "id": 182,
+        "term": "",
+        "pages": [
+          5,
+          7,
+          23,
+          24,
+          33,
+          44
+        ]
+      }
+    ]
+  },
+  "courseRisk": [
+    "Gap and Go watchlist: gaps over 4%; prioritize float below 50 million, catalyst/former-runner context and clear daily-chart room. The lesson prefers $1.50–$10 stocks for its account-building examples.",
+    "Many setup pages require the stock already to be up at least 10%. This is an additional setup condition, not a replacement for the initial 4% gap scan.",
+    "Confirm buyers and the absence of a large blocking seller using Level 2 and time-and-sales. Stop references include the last relevant candle low or 5/10/20-cent examples.",
+    "The exit discussion usually describes a 10-cent stop and 20-cent maximum price loss, with 20–30-cent first targets. Sell half at the first target and move the remaining stop to breakeven; sell more into later targets.",
+    "Exit early for a large seller on Level 2 or loss of buying/surge in selling on the tape. A five-minute entry often exits on the first red five-minute candle, with discretionary exceptions.",
+    "These are historical per-share distances. The written material examined does not supply a universal account-level risk percentage or daily loss cap for the whole Warrior package."
+  ],
+  "courseGaps": "There are variant timing/stop statements across pages, and fixed cent examples should not be generalized across all stock prices. The course’s claimed accuracy figures were not independently verified. Rules for the other seven video tracks remain unavailable from these PDFs.",
+  "evidence": [
+    {
+      "id": 182,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Warrior Pro Trading Course\\02. Warrior Trading - Day Trading Course\\06. Momentum Strategies\\Day_Trading_Course_-_Class_6.pdf",
+      "pages": [
+        5,
+        7,
+        23,
+        24,
+        33,
+        44
+      ],
+      "term": ""
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

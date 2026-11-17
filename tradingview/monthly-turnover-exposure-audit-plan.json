@@ -1,0 +1,45 @@
+{
+  "frozenAt": "2026-11-04T08:01:29.608Z",
+  "classification": "Descriptive arithmetic of dependent saved trade paths, not a new backtest or untouched validation.",
+  "reason": "Source535 separates chart timeframe from behavior; source536 treats indicators as system components. Inspect actual turnover and exposure without adding filters.",
+  "inputs": [
+    {
+      "id": "v4-base",
+      "file": "v4-flag-MNQ-trades.csv",
+      "trades": 49,
+      "net": 1966.5
+    },
+    {
+      "id": "v6-base",
+      "file": "continuation-flag-outside-or-MNQ-trades.csv",
+      "trades": 33,
+      "net": 2728.5
+    },
+    {
+      "id": "v7-base",
+      "file": "continuation-flag-runner-MNQ-trades.csv",
+      "trades": 35,
+      "net": 2362.5
+    },
+    {
+      "id": "v9-base",
+      "file": "continuation-flag-macd-MNQ-base-recovered-trades.csv",
+      "trades": 27,
+      "net": 2688
+    }
+  ],
+  "existingAudit": "monthly-execution-timing-audit.json already records holding-time summaries forv6/v7/v9; cite and cross-check rather than label those as new findings.",
+  "metrics": [
+    "Closed-trade rows paired once; verify integer quantity, MNQ2USD/point,1USD/side fee and cumulative net.",
+    "Round-trip contracts and contract sides, explicit commissions summed once per closed trade; net plus explicit commissions labeled as still including modeled slippage, not native gross profit.",
+    "Elapsed position minutes, contract-minutes and fraction of all22weekdays times359minutes(09:30-15:29); ensure no overlapping positions or overnight spans before adding durations.",
+    "Holding duration median/mean/max shown only for context; cross-check existing audit. No duration-bin or time-of-day P/L selection."
+  ],
+  "limitations": [
+    "CSV minute timestamps have minute resolution, not exact intrabar exposure.",
+    "No signal-bar OHLC, original stop reconstruction, volatility regime or execution-quality inference.",
+    "No v6stressCSV or v9stressCSV included. Do not estimate static slippage deductions or resimulate trades.",
+    "No portfolio combination, optimization, risk change or claim that higher exposure predicts returns."
+  ],
+  "nativeCasesAdded": 0
+}

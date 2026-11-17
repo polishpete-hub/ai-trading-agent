@@ -1,0 +1,52 @@
+{
+  "id": "at-faye-alerts",
+  "name": "Faye 02 — human-confirmed alerts",
+  "course": "AlgoTrading101 archive — AT101 Algorithmic Trading Immersive Course",
+  "kind": "alert",
+  "status": "blocked",
+  "blockedReason": "Source explicitly says alerts only and supplies no complete quantitative detector. Never an autonomous trading strategy.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Faye 02 — human-confirmed alerts",
+    "setup": "A machine detects a quantitative event while a human checks the qualitative context.",
+    "entry": "Examples: rising volatility plus material news; a discrepancy between two firms with no fundamental explanation; or an order-book pattern whose context supports exploitation.",
+    "exit": "Faye 02 notifies and does not place trades. Exit conditions must come from the underlying trading thesis.",
+    "risk": "Human confirmation is part of the strategy, so it cannot be silently removed from an automated version.",
+    "gaps": "The PDF illustrates architecture rather than giving complete numerical entry/exit rules.",
+    "refs": [
+      {
+        "id": 613,
+        "term": "no-trades",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "The design principle is to choose entries, exits and sizing together around the intended inefficiency. Enter when the intended opportunity exists with positive expected value; exit when the opportunity is gone and continued exposure has negative expected value.",
+    "Hard stops serve as a fail-safe and an input to sizing. Hidden stops depend on the robot executing; the adaptive trailing-stop lesson retains a wider non-hidden protective stop.",
+    "Traditional trailing stops ratchet in the favorable direction. A Keltner-based adaptive boundary may widen as volatility changes, which is why the source warns it can run away from price.",
+    "The advanced-sizing summary favors optimization-based sizing plus an adaptive component in many cases. Kelly requires stable hit-rate/reward estimates; the Adaptive Kelly lesson documents denominator problems, unstable estimates and the need for caps.",
+    "The course disputes automatic breakeven stops as a generally valid market-based exit. It asks whether they improve the whole strategy, rather than assuming that reaching entry price is special."
+  ],
+  "courseGaps": "Adeline and Belinda are explicitly labeled educational simple-price-action robots. The PDF set does not provide enough exact conditions to reconstruct every named robot. No source code was executed, and no performance claims were tested.",
+  "evidence": [
+    {
+      "id": 613,
+      "path": "C:\\Users\\peter\\Documents\\ChatGPT\\AI Trading Agent\\folder-analysis\\archive-pdfs\\AlgoTrading101\\AT101 Algorithmic Trading Immersive Course\\Chapter 30  Robot 7 Faye - Semi-Automated Trading\\3. Faye 02 Theory.pdf",
+      "pages": null,
+      "term": "no-trades"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone."
+  ]
+}

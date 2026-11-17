@@ -1,0 +1,19 @@
+{
+  "mode": "paper-only",
+  "delayedDataAccepted": true,
+  "delayedDataAuthorization": "User: Use delayed data for paper testing (2026-11-03)",
+  "allowedFuturesRoots": ["NQ", "MNQ"],
+  "preferredRoot": "MNQ",
+  "instruction": "Only NQ and MNQ. Separate strategy portfolios. Delayed-data paper experiments only; TradingView paper accounts are separate.",
+  "eligibleAgents": ["opf-opening-range", "opf-flag", "opf-vwap-reclaim", "opf-gap-fill", "opf-yellow-line", "of-volume-tipping-point", "of-volume-skew", "of-delta-failure", "of-ordered-imbalances"],
+  "status": "Five quantified futures experiments enabled; four order-flow strategies await footprint data. See the worker heartbeat for current operating status.",
+  "chartFeedObserved": "TradingView MNQ chart explicitly marked Data is delayed",
+  "execution": "Local delayed-data experiments; TradingView paper accounts remain separate with no automatic order routing",
+  "previousRun": "runs/live-paper",
+  "previousRunStatus": "Stopped; prior crypto/ETF paper positions preserved as frozen records",
+  "contracts": {
+    "NQ": {"pointValueUSD": 20, "tickSize": 0.25, "tickValueUSD": 5},
+    "MNQ": {"pointValueUSD": 2, "tickSize": 0.25, "tickValueUSD": 0.5}
+  },
+  "sources": ["https://www.cmegroup.com/markets/equities/sp-500-and-nasdaq-100-futures.html", "https://www.cmegroup.com/articles/faqs/frequently-asked-questions-micro-e-mini-equity-index-futures.html", "https://www.tradingview.com/pine-script-docs/faq/strategies/"]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "tori-horizontal-target",
+  "name": "Trendline strategy with horizontal targets",
+  "course": "Tori Trades V2 — Learn To Trade",
+  "kind": "tori",
+  "status": "conditional",
+  "blockedReason": null,
+  "requiredFeatures": [
+    "linesValid"
+  ],
+  "parameters": {
+    "horizontal": true
+  },
+  "market": "swing",
+  "timeframeMinutes": 240,
+  "source": {
+    "name": "Trendline strategy with horizontal targets",
+    "setup": "Add horizontal levels that have repeated historical reactions, starting from higher timeframes.",
+    "entry": "Keep the same action-line entry; the horizontal levels supplement the strategy rather than replacing the trigger.",
+    "exit": "Use a nearby relevant horizontal level to take profit sooner when holding to the eventual safety-line exit is unsuitable.",
+    "risk": "For a wide safety line, pass, size down, or find a technically valid steeper line. Do not invent a steeper line from a single candle just to reduce apparent risk.",
+    "gaps": "No fixed touch count beyond the examples, target hierarchy, or minimum reward/risk is made universal.",
+    "refs": [
+      {
+        "id": 166,
+        "term": "high risk",
+        "pages": null
+      },
+      {
+        "id": 166,
+        "term": "horizontal lines",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Always have an opposing safety line while in a position. Enter because an action line is crossed, and close because the safety line is crossed.",
+    "Assess the distance to the safety line before entering. If it creates excessive risk, skip the trade, reduce the position, or use a valid steeper line only when genuine anchor points support it.",
+    "Do not close merely because the position is temporarily in drawdown while the safety line remains intact. Conversely, accept the loss when the line is crossed.",
+    "Horizontal support/resistance can provide earlier take-profit levels when a full trend ride does not fit the account or prop-trading constraints.",
+    "No numerical account-risk percentage, daily loss cap or contract-sizing formula is established in these transcripts."
+  ],
+  "courseGaps": "Trendline placement remains a chart judgement. “Once per bar” alerts in Application are not the same setting as “once per bar close”; a mandatory close-confirmation rule cannot be inferred. The e-book’s printed pages 21–23 also distinguish immediate reversal from a discretionary wait of a few bars (“Hyper” versus “Chill”), with the latter admitting potentially larger losses. That is an unresolved timing choice, not one identical rule across every source. No complete broker-held stop-order procedure is specified.",
+  "evidence": [
+    {
+      "id": 166,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\7. Support & Resistance (transcribed on 26-Feb-2026 00-06-40).txt",
+      "pages": null,
+      "term": "high risk"
+    },
+    {
+      "id": 166,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\7. Support & Resistance (transcribed on 26-Feb-2026 00-06-40).txt",
+      "pages": null,
+      "term": "horizontal lines"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented.",
+    "Lab variant: completed four-hour bar crossings; safety line also supplies a protective stop. No automatic same-bar reversal. These resolve source timing ambiguities for simulation only."
+  ]
+}

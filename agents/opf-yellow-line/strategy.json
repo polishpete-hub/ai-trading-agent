@@ -1,0 +1,71 @@
+{
+  "id": "opf-yellow-line",
+  "name": "Little Yellow Line confirmation",
+  "course": "OnlyPropFirms — The 2-Hour Trading Day",
+  "kind": "context",
+  "status": "conditional",
+  "blockedReason": null,
+  "requiredFeatures": [
+    "lineValid",
+    "lineBreakConfirmed"
+  ],
+  "parameters": {
+    "start": 570,
+    "end": 660,
+    "trigger": "breakout"
+  },
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Little Yellow Line confirmation",
+    "setup": "Draw a trendline around the developing pullback/flag to reduce premature entries.",
+    "entry": "Wait for a clean break; a worked short example uses a close below the line.",
+    "exit": "Use the same preceding support/resistance targets and structure-based exits as the underlying flag strategy.",
+    "risk": "The line is a timing and discipline aid, not a separate moving-average indicator.",
+    "gaps": "Anchor choice and the meaning of a clean break remain discretionary.",
+    "refs": [
+      {
+        "id": 312,
+        "term": "close below",
+        "pages": null
+      },
+      {
+        "id": 312,
+        "term": "patient",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Choose the structural stop first, then size the contracts to the dollar loss you can accept. If the distance is too large, reduce size, wait for a better entry, or pass. Avoid imposing a tiny stop solely to trade a larger position.",
+    "Planning Exits asks for at least as much potential reward as risk; Create a Trading Plan aims for 2:1. The plan’s two-contract example takes one off at the first target and trails the remaining contract.",
+    "The daily-limit example says a trader whose good day is $500 should not lose more than $500 on a bad day, preferably something smaller such as $250. These are examples, not mandatory limits for all accounts.",
+    "The instructor describes finishing around 11:00, avoiding overtrading and repeating a small set of setups. The 9:30 open and 9:45 range refer to the US cash-session context.",
+    "The lesson titled How to Manage Risk mostly discusses claimed benefits of futures and contains repeated transcription filler. The concrete sizing/risk rules come from Contract Sizing, Planning Exits and Create a Trading Plan."
+  ],
+  "courseGaps": "No consistent account-percentage risk cap, fixed number of daily losses, or completely mechanical definition of every flag is supplied. Chart-specific point distances are worked examples. Prop-firm rules mentioned in the material are not verified as current.",
+  "evidence": [
+    {
+      "id": 312,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\4. Little Yellow Line (transcribed on 26-Feb-2026 08-56-48).txt",
+      "pages": null,
+      "term": "close below"
+    },
+    {
+      "id": 312,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\4. Little Yellow Line (transcribed on 26-Feb-2026 08-56-48).txt",
+      "pages": null,
+      "term": "patient"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

@@ -1,0 +1,904 @@
+{
+  "generatedAt": "2026-11-04T11:33:04.935224+00:00",
+  "cards": [
+    {
+      "id": "sml-preparation",
+      "course": "Stockmarket Lab · DTA",
+      "title": "Environment before entry",
+      "status": "Preparation feature added",
+      "principle": "Review the broad-market phase, significant levels and current catalysts before evaluating a price pattern. Refresh the watchlist each morning.",
+      "entry": "Preparation only: identify trend, range or reversal context, relevant event times and nearby prior-session levels.",
+      "exit": "Do not act on a setup whose invalidation has not been written down. Reassess the context when new information arrives.",
+      "risk": "NQ/MNQ only. This dashboard checklist does not override the execution engine or its risk controls.",
+      "adaptation": "The lessons discuss individual stocks and market internals. The desk applies the preparation process to Nasdaq futures; it does not invent unavailable ADD/TICK/TRIN readings.",
+      "validation": "Compare preparation completeness with later journal outcomes without treating correlation as causation.",
+      "evidence": [
+        {
+          "sourceId": 58,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 10 - Building a Watchlist\\3 - Building a Master Watachlist_m4a.txt",
+          "lesson": "3 - Building a Master Watachlist_m4a.txt",
+          "excerpt": "at is all know this watchlist whenever whatever stocks that have your get refreshed on a daily basis every single morning I may go through each stop I may go through my levels may understand okay where support wears resistance what's the overall direction of the market what's the overall direction of the stock is any good news or bad news come out related to this either keep it up or a take it off now is in the morning I refresh the news I look at any stock of major news let's say your I don't have stock Amazon let's right now you guys can see I don't have Amazon appear now I might wake up tomorrow morning and I might do a premarket scan and I might see Amazon has just got Amazon's upgrade to Amazon gets an upg",
+          "locator": "Transcript character offsets 10430–11150 (zero-based)",
+          "page": null,
+          "sha256": "139b2fab496285277a8597638fc6ff810d537afdcbc0503aa89e3cac290a8b3a"
+        },
+        {
+          "sourceId": 103,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 5 - Mastering Price Action\\3 - Knowing the Trading Environment_m4a.txt",
+          "lesson": "3 - Knowing the Trading Environment_m4a.txt",
+          "excerpt": "to their environment right number one you need to look into the overall market right need to look at what is happening with the overall market such as the S&P 500 and NASDAQ down Jones or whatever market you should ask yourself the following questions what phase is the market is trending up to 20 down is it turning sideways is it reversing is that having a retracement is continuing what is actually happening so when I look at new large timeframe of the market what is the market telling me the second thing that you guys have to ask yourself what is the market sentiment and what is the driving factor behind the sentiment okay the market is going up why going up the market is going down why going down okay the market was going and now it's taking a break rights of these things have to be evaluated next you have to look at is there any major",
+          "locator": "Transcript character offsets 2300–3150 (zero-based)",
+          "page": null,
+          "sha256": "2bbc9945152ad78fc6d0ec463108bd01d1d1440fe4cd41e8bd184b54ee668997"
+        }
+      ]
+    },
+    {
+      "id": "sml-breakout-retest",
+      "course": "Stockmarket Lab · DTA",
+      "title": "Breakout, pause & retest",
+      "status": "Untested NQ/MNQ candidate",
+      "principle": "Distinguish the initial break from the retest and continuation. Inspect consolidation before the level and the quality of the retest instead of chasing an extended move.",
+      "entry": "Draft: freeze prior cash high/low; require a completed one-minute close beyond the level, then a retest within the next five completed bars and a close back on the breakout side. One entry per level per session.",
+      "exit": "Draft: structural stop one tick beyond the retest extreme; 2R target; flatten at 15:30 ET. Reject a stop on the wrong side or a trigger after invalidation.",
+      "risk": "Draft risk budget $200 inclusive of modeled fees/slippage; cap 30 MNQ or 3 NQ; remaining trailing-drawdown room must also constrain size. Requires complete OHLCV bars and frozen session levels.",
+      "adaptation": "Five bars, one-tick buffer, 2R and the session limits are lab hypotheses, not exact numerical instructions from the course. Not connected to the paper worker.",
+      "validation": "Implement a new isolated research run; test event ordering and look-ahead prevention; evaluate only the last month. That month has already been explored, so results would remain exploratory.",
+      "evidence": [
+        {
+          "sourceId": 105,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 5 - Mastering Price Action\\5 - Mastering Breakout and Breakdowns_m4a.txt",
+          "lesson": "5 - Mastering Breakout and Breakdowns_m4a.txt",
+          "excerpt": "onsider outfitters number one how is this start breaking out number two what happens on the breakout is as strong breakout as a week breakout sometimes even if it's a strong breakout stop might retest the support level if it retest the support level we can read if this is a strong retest or if it's a week retest if it's a strong retest and received buying pressure stepping in here we now have high probability that the start may continuously go up now if it's a week pullback right and it doesn't have a lot of buying pressure on the upside this could just selloff right so understanding these is very important as a ministry lesson examples right now this right here is strong breakout what makes this a strong breakout you can see stock is rejec",
+          "locator": "Transcript character offsets 2960–3710 (zero-based)",
+          "page": null,
+          "sha256": "2c5417ba0f38edec49d3b025feb8ec2cdcbed05e3a8943b5e358adf7296e96cc"
+        },
+        {
+          "sourceId": 105,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 5 - Mastering Price Action\\5 - Mastering Breakout and Breakdowns_m4a.txt",
+          "lesson": "5 - Mastering Breakout and Breakdowns_m4a.txt",
+          "excerpt": "mile 10 right you ran you took a break and I read this point you have more room in the gas tank to continues to keep running but at this point you might have to take a break which may cause a pullback which may cause you to panic also situation a there was no profiting very hard to see profiting here there was consolidation there was profit-taking there was a break so B is the proper answer B is the stronger breakout because it was able to take a break before breaking out of the critical level you consolidated took a breather parquet did not do that so understanding that understanding how to run a run down was into the critical level it's extremely important and initially got examples in a bit next what is volume telling me by looking at lines also very very important aspect obscene stock is breaking a critical level I want to see volume picking up because volume picking up if a stock b",
+          "locator": "Transcript character offsets 10700–11600 (zero-based)",
+          "page": null,
+          "sha256": "2c5417ba0f38edec49d3b025feb8ec2cdcbed05e3a8943b5e358adf7296e96cc"
+        }
+      ]
+    },
+    {
+      "id": "sml-failed-break",
+      "course": "Stockmarket Lab · DTA",
+      "title": "Failed break & return to range",
+      "status": "Untested NQ/MNQ candidate",
+      "principle": "A large volume bar alone does not establish directional control. Observe rejection and whether buying or selling actually follows through around the critical level.",
+      "entry": "Draft: a bar trades beyond the prior cash high/low but closes back inside, followed by a confirming close toward the range. Use only completed bars; no inferred market-maker intent.",
+      "exit": "Draft: stop one tick beyond the rejection extreme; target the smaller of 1.5R or the frozen range midpoint; skip if the midpoint is behind entry. Time exit after ten bars.",
+      "risk": "No martingale or averaging down. Draft budget and caps match the research account; every additional parameter must be logged as an assumption.",
+      "adaptation": "The course is discretionary. Candle/level rules are an OHLC research translation, not a tape-reading or stop-hunt detector.",
+      "validation": "Audit costs and same-bar stop/target ordering before comparing with the existing range scalp. Do not select parameters from the desired daily income.",
+      "evidence": [
+        {
+          "sourceId": 106,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 5 - Mastering Price Action\\6 - Mechanisms of Traps_m4a.txt",
+          "lesson": "6 - Mechanisms of Traps_m4a.txt",
+          "excerpt": "ant to See Is I Want to See This Candle Clause below That Level and I Want to See Continued That's Going to Show Me a Strong Move down Now Where A Lot Of People Mess up As They See This High Volume Bar and the like Wow That Was Aggressive Selling Sellers Had Control Not Really Look at the Candle Lit in the Buying Pressure to Such Very Hard to Tell Who Had Control Because Look at the Candle Yes the Candle Was Red I Look at the Wake on the Laurent Right Now There Is No Trade Right Now What A Lot Of People Are Doing Is A Lot Of People Are Entering Their Shorting Their Buying Puts Now If You Look at This Constantly You Can See What's Happening You Can See Buyers Keep Stepping in Buyers Keep Holding Stock Price You Guys Once Again Take a Look Here You Can See Star Goes down Buyer Step in and They're Bringing the Stock Price up This Is Also a Formation of a New Five Minute Candle the New Five Minute Candle Is Showcasing Us That This Is Holdin",
+          "locator": "Transcript character offsets 30460–31410 (zero-based)",
+          "page": null,
+          "sha256": "847c90c6f081124862f4bc613a5568dd56a0c2313dcb2ae19b568cc84692a3bd"
+        }
+      ]
+    },
+    {
+      "id": "sml-risk-plan",
+      "course": "Stockmarket Lab · DTA",
+      "title": "Stop first, size second",
+      "status": "Hypothetical worksheet added",
+      "principle": "Know the loss exit before entering. Position size follows the dollar risk and stop distance, rather than investing the whole account in a setup.",
+      "entry": "Gate: a structural stop and risk budget must exist before a signal can become a simulated order.",
+      "exit": "Predefine invalidation and intended exit management. A fill can exceed planned risk through gaps, slippage and costs.",
+      "risk": "For a proposed futures trade, contracts = floor(available risk / per-contract stop risk including modeled costs), further limited by margin, contract cap and remaining drawdown room.",
+      "adaptation": "The source teaches share sizing. Futures point value and contract granularity are necessary adaptations; local forward and TradingView account settings stay separate.",
+      "validation": "Inspect zero-fill reasons, minimum feasible contract risk and margin constraints. Never force the maximum contract size just to increase trade frequency.",
+      "evidence": [
+        {
+          "sourceId": 117,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 7 - Risk Management\\3 - Position Sizing_m4a.txt",
+          "lesson": "3 - Position Sizing_m4a.txt",
+          "excerpt": "Welcome back to another video in this video we are going to cover position sizing we are going to break down what his position sizing and how to properly opposition size rights of first and foremost what is position sizing position sizing is the number of shares you can train based on the total amount you're willing to risk based on your account size to control risk and maximize returns so basically the whole ideal position sizing is based on your account size based on the amount of risk you're willing to put out based on your account size there is only a certain amount of security starts the cases you are allowed to buy based on your total amount of risk right so this is a prime example of this is what most traders do most traders have let's say an account of $10,000 right and what they do right off the bat if they don't their full account interest rate I am pretty sure some you guys have done this and this is absolutely not the way we",
+          "locator": "Transcript character offsets 0–950 (zero-based)",
+          "page": null,
+          "sha256": "d4727774cd8232bbd8facf98b20bbfdbdd88f2b6186c4afe4cd32230d47b33cb"
+        },
+        {
+          "sourceId": 120,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 7 - Risk Management\\6 - Where do i place my stops_m4a.txt",
+          "lesson": "6 - Where do i place my stops_m4a.txt",
+          "excerpt": "Welcome back to another video in this video I'm going to show you where do you place to stop what is a proper point to place stop losses so we are going to go over what is to stop how do I properly set stocks mental stocks were's heart stops stops and marketmakers by now everyone should have a solid idea and a solid understanding that before you take on any single trade you should always know where you want to exit for a loss you should always protect your downside should always have a stop so this video I'm in a breakdown a proper level to actually place a stop loss that you are familiar with placing stopwatches how to place it that's good but this next step is where do I place it right because knowing or having the understanding of placing stop loss is only half of it remaining have is k",
+          "locator": "Transcript character offsets 0–800 (zero-based)",
+          "page": null,
+          "sha256": "05ac665df6aa60676ed7f71e60ddc246988b1f67b3be4764f9ec7b263524e023"
+        },
+        {
+          "sourceId": 121,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 7 - Risk Management\\7 - Creating a Risk Management Plan_m4a.txt",
+          "lesson": "7 - Creating a Risk Management Plan_m4a.txt",
+          "excerpt": "Welcome back to another video in this video we are going to create a risk management plan I'm going to break down what is a risk management plan and steps to create the plan so first and foremost what is a risk management plan risk management plan helps you limit your losses and drawdowns by setting rules and guidelines to the whole idealist having a risk management plan is for us to set certain guidelines to set certain rules that we are required to follow as traders and as we follow them these rules and guideline",
+          "locator": "Transcript character offsets 0–520 (zero-based)",
+          "page": null,
+          "sha256": "544a92f7bbaedd5a27bb86a6018ca529a658a6f685b6611bb00b873d3fe60b6e"
+        }
+      ]
+    },
+    {
+      "id": "opf-opening-range",
+      "course": "OnlyPropFirms · The 2-Hour Trading Day",
+      "title": "15-minute opening range",
+      "status": "Existing quantified paper experiment",
+      "principle": "Mark the opening 15-minute range and consider directional context and subsequent breaks or retests.",
+      "entry": "Existing lab variant waits for the complete 09:30–09:45 ET range, then checks a range crossing and VWAP/EMA alignment.",
+      "exit": "Existing quantified experiment uses its configured structural stop and target. Inspect the agent lab for the exact active rules and sizing.",
+      "risk": "The local forward account uses $10,000 capital and $25 initial risk; the TradingView account is separate. No rules or live positions changed by this card.",
+      "adaptation": "Mechanical VWAP/EMA filters and all sizing/time parameters belong to the lab variant. Course examples are not proof of edge.",
+      "validation": "Continue checking completed-bar decisions and comparing rejected risk with affordable contract size. Retain the saved last-month TradingView evidence.",
+      "evidence": [
+        {
+          "sourceId": 304,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\8. The 15 Minute Opening Range (transcribed on 26-Feb-2026 08-28-52).txt",
+          "lesson": "8. The 15 Minute Opening Range (transcribed on 26-Feb-2026 08-28-52).txt",
+          "excerpt": "Today we are talking about the 15 minute opening range strategy, how to identify the 15 minute opening range and how to execute trades. Let's break it down today. Not the sexiest, not the best 15 minute opening range, but either way we can still show you how I identify it and what I'm looking at and all of that fun stuff. So obviously right now we're on the 15 minute chart. You can see this is a one hour chart, a five minute chart, and then now back to the 15 minute chart. We got our pivot point there. We got our VWAP there. Now we know the market opens every day at 930 AM. You know, normally the New York session starts at 930 AM. So we know that there's a candle that would be from 930 to 945. That would be a 15. Minute range, right? That would be from 930 to 945. So if we look here at the 15 minute chart and obviously now the market's already moved well past this level. But as we can see that first 15 minute candle of the day. So here's the 915 candle, the 930 candle, and then 945 can",
+          "locator": "Transcript character offsets 0–1000 (zero-based)",
+          "page": null,
+          "sha256": "c7710ada4def692e811ab6166e423d793a3edeff4bb4002f83b6c074eef50eeb"
+        },
+        {
+          "sourceId": 323,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\9. Chapter 9 - Building and Testing Your Trading Plan\\2. Create a Trading Plan (transcribed on 26-Feb-2026 09-50-35).txt",
+          "lesson": "2. Create a Trading Plan (transcribed on 26-Feb-2026 09-50-35).txt",
+          "excerpt": "now it's time. It's time to come up with a trading plan. And this is going to come down to a couple different things. Number one, what's your maximum risk in your target kind of profit target for the day? What is your normal trading hours? Are you able to trade from 9 a.m. to 11 a.m.? Do you trade overnight? Do you trade certain different hours depending on your job scheduling? And then also, let's talk about what you're going to trade. Are you trading the ES? Are you trading? The NASDAQ, both the ES and the NASDAQ give plenty of opportunities. The ES itself is going to be a little slower, not as volatile, not as crazy with the NASDAQ. You can start out with the NASDAQ, start out with the ES. If you're a beginner, probably the best thing to do is start out with the ES. But let's talk simply about a trading plan. What do you need for a trading plan to be successful? So we basically know that. You cannot allow yourself to lose more than you're making. And you've got to be able to identi",
+          "locator": "Transcript character offsets 250–1250 (zero-based)",
+          "page": null,
+          "sha256": "417095928849c8f37734600bcd98d38265d6dad02caa83a361f7aea82ca0c394"
+        }
+      ]
+    },
+    {
+      "id": "tori-action-safety",
+      "course": "Tori Trades · V2",
+      "title": "Action line / safety line",
+      "status": "Needs deterministic line rules",
+      "principle": "An action-line crossing prompts consideration of an entry; the opposing safety line defines when the trade no longer remains valid.",
+      "entry": "Candidate requires two pre-existing, timestamped trend lines with a documented anchor-selection process. A crossing alone is not enough to automate discretionary line placement.",
+      "exit": "Safety-line crossing is the course’s exit principle. A Nasdaq adaptation must also specify bar-close versus intrabar crossing and protective stop behavior.",
+      "risk": "Blocked from autonomous execution until line anchors, redraw rules, sizing and slippage assumptions are deterministic. No hindsight line fitting.",
+      "adaptation": "The transcript examples include equities and higher timeframes; a one-minute Nasdaq scalp would be a new adaptation, not a faithful copy.",
+      "validation": "Freeze anchors before future bars arrive and audit redraw events. Compare a manual annotated sample with any eventual detector.",
+      "evidence": [
+        {
+          "sourceId": 165,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\6. Action Lines & Safety Lines V2 (transcribed on 26-Feb-2026 00-06-13).txt",
+          "lesson": "6. Action Lines & Safety Lines V2 (transcribed on 26-Feb-2026 00-06-13).txt",
+          "excerpt": "sected, this is how we know when to get in. When price does cross or does intersect. That's when we get into this trade. Now, the first thing is we'll just say, let's say that the price of Netflix comes up, comes down and then boom. Crosses through our downward line that we have on the screen. This right here would be our indication to place a buy order because price has crossed through this downward line that it was trending along and is no longer trending along. So we're going to give these two names. When price crosses a line, that becomes our action line. So we're going to go and write these two names down. These are going to be the most important parts of the strategy. Action line and safety line. These are when we were talking about psychology. What things do we have in place to keep us safe because when we get into the market, there's a very high probability we're going to lose money. What do we do to keep us safe? We've got an action line and a safety line. So the line that gets crossed is our action line. And the reason I call it that is because that's our signal to take action to get into a trade to place an order. So we're going to say that the price of Netflix did this. Came up came down in the boom. Crossed through our downward line. It's time to take action. We are placing a buy order right here. How long do we stay into this trade for? Okay, so we're going to say that the price of Netflix came up came down and then crossed through that downward line. That is our action line. We're taking action. The opposing line is going to be our safety line. That keeps us safe. As long as price travels along this line, wh",
+          "locator": "Transcript character offsets 1700–3350 (zero-based)",
+          "page": null,
+          "sha256": "0304f8534c1020965b3549c6acd7a3de4c05da04bcadf0d1c292350840246c4a"
+        },
+        {
+          "sourceId": 167,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Tori Trades V2 Learn To Trade\\8. Application (transcribed on 26-Feb-2026 00-07-08).txt",
+          "lesson": "8. Application (transcribed on 26-Feb-2026 00-07-08).txt",
+          "excerpt": "confidence in the strategy is going to help out a lot, but now I'm going to have it just go ahead and skip to real time. So now we're going to set alerts on our trend line. So this is going to be one of the biggest game changers of my strategy is now I no longer have to watch the charts crossing these lines. I get to set alerts on every single one of these lines that we draw so that I can close my screen be done, and then as soon as price crosses one of these lines, now I need to look at the market. Now I need to look at the charts, and now I need to either get into a position because one of the lines are getting crossed and that's an action line, or one of my safety lines are getting crossed because I'm currently in a trade. The alert feature on trading view is going to be such a game changer. I no longer trade any specific sessions and also especially because I'm in that for our timeframe, but for those of you that are trading maybe the five minute or the 15 minute, even the 30 minu",
+          "locator": "Transcript character offsets 1240–2240 (zero-based)",
+          "page": null,
+          "sha256": "62f7b1605b43304782b241b71d74e6a6e182a67626d0e68d0e8e3c49e4a97548"
+        }
+      ]
+    },
+    {
+      "id": "orderflows-delta",
+      "course": "OrderFlows · Mike Valtos",
+      "title": "Delta-shift confirmation",
+      "status": "Blocked: true footprint data required",
+      "principle": "The slide deck describes rapid shifts in aggressive buying versus selling, measured from traded bid/ask volume at individual prices.",
+      "entry": "No OHLC substitute enabled. Research requires genuine per-price traded volume, aggressor-side classification and a defined delta-shift threshold.",
+      "exit": "A quantitative invalidation, stop placement and time/target exit still need to be specified and tested. The reviewed pages describe the signal concept, not a complete mechanical strategy.",
+      "risk": "Do not calculate footprint delta from green/red candles or total bar volume. Live top-of-book alone is not proof that the required observations exist.",
+      "adaptation": "The lesson uses qualitative small/average/big delta categories. Numerical thresholds and Nasdaq-specific calibration remain unknown.",
+      "validation": "Obtain an entitled suitable trade/footprint dataset, verify classification semantics, then reproduce reviewed examples before enabling a separate experiment.",
+      "evidence": [
+        {
+          "sourceId": 266,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos\\Pdfs\\Day 6 - Summer 2025 Slide Deck.pdf",
+          "lesson": "Day 6 - Summer 2025 Slide Deck.pdf",
+          "excerpt": "Sudden shifts in the order flow delta are one of the most critical signals you can \nwatch on a volume footprint chart. They show you, in real-time, a rapid change in \nthe battle between aggressive buyers and sellers. Think of it as a sudden, \nforceful push in one direction that can often signal the start of a new move or the \nend of a current one.",
+          "locator": "PDF page 2",
+          "page": 2,
+          "sha256": "b2346d77eccd3a16e652e556a71611c6e4c1e54754805b8e6ba7f456d9a1cbcb"
+        },
+        {
+          "sourceId": 266,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos\\Pdfs\\Day 6 - Summer 2025 Slide Deck.pdf",
+          "lesson": "Day 6 - Summer 2025 Slide Deck.pdf",
+          "excerpt": "First, let's quickly break down what you're looking at. A volume footprint chart \nshows you the volume traded at each specific price within a candle. The delta \nthen tells you the difference between the volume of aggressive buyers (who lift \nthe ask price) and aggressive sellers (who hit the bid price).\nPositive Delta: More aggressive buyers are in the market.\nNegative Delta: More aggressive sellers are in the market.\nSo, in simple terms, delta shows you who is winning the aggression battle.",
+          "locator": "PDF page 3",
+          "page": 3,
+          "sha256": "b2346d77eccd3a16e652e556a71611c6e4c1e54754805b8e6ba7f456d9a1cbcb"
+        },
+        {
+          "sourceId": 266,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos\\Pdfs\\Day 6 - Summer 2025 Slide Deck.pdf",
+          "lesson": "Day 6 - Summer 2025 Slide Deck.pdf",
+          "excerpt": "Scenarios we will cover today:\n1. Small positive to big positive\n2. Average positive to big positive\n3. Big negative to small positive – sideways to strong.\n4. Small negative to big positive\n5. Big negative to big positive – strong.",
+          "locator": "PDF page 6",
+          "page": 6,
+          "sha256": "b2346d77eccd3a16e652e556a71611c6e4c1e54754805b8e6ba7f456d9a1cbcb"
+        }
+      ]
+    },
+    {
+      "id": "sml-reward-risk",
+      "course": "Stockmarket Lab · DTA",
+      "title": "Reward/risk before a trade",
+      "status": "Hypothetical worksheet added",
+      "principle": "Choose entry, invalidation and a plausible chart-based profit objective before evaluating size. The lesson prefers at least two units of potential gross reward for one unit of risk.",
+      "entry": "Preparation only: write the intended entry and structural stop, then check whether the chart offers enough room to the target. A ratio alone is not an entry signal.",
+      "exit": "The stop defines the proposed loss exit; the target defines a scenario, not a promise. Compare the planned exit with the eventual realized exit.",
+      "risk": "The main desk worksheet shows gross reward/risk and a separate cost-adjusted ratio. Two-sided fees and adverse slippage reduce the target scenario and increase the modeled stop loss.",
+      "adaptation": "The 2:1 preference is in this SML lesson; it is not a universal requirement for the other courses or active strategies. Futures multipliers, contract caps, a trailing equity floor and two-sided cost estimates are explicit lab adaptations. Margin and other exposure are not included.",
+      "validation": "Check the worksheet against hand calculations and boundary cases. A high reward/risk ratio without a credible hit rate does not establish positive expectancy. Do not change deployed targets to satisfy this card.",
+      "evidence": [
+        {
+          "sourceId": 116,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 7 - Risk Management\\2- Reward to Risk Ratio_m4a.txt",
+          "lesson": "2- Reward to Risk Ratio_m4a.txt",
+          "excerpt": "trade this is what needs to be done you need to know what is the reward to risk ratio you need to know these three points you need to know where are you looking to potentially take your profits where are you looking to enter and where is your stop loss so whenever a trade is taken you should understand the following are excellent looking at a chart let's a chart of quick write the questions you ask yourselves okay if I take this trade right where would I be wrong right and does not have enough money to be made right so for example let's say stop it showing goes something like this very basic example policy as you guys got better and better with price action you understand is more it's much much more to it now looking at this what we know we know that let's just say basic example once again I like to go this basic design of people I don't",
+          "locator": "Transcript character offsets 1500–2350 (zero-based)",
+          "page": null,
+          "sha256": "66b77be1bad0bd98644dbeabec094f50f0ac69fa234f35b5c77ed77dad8d00ef"
+        },
+        {
+          "sourceId": 116,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 7 - Risk Management\\2- Reward to Risk Ratio_m4a.txt",
+          "lesson": "2- Reward to Risk Ratio_m4a.txt",
+          "excerpt": ".25 remember you want to see something above to find my numbers I want to see two or more this is .25 this makes absolutely no sense in saying once again I'm risking $40 I think about you risking $40 to make that terrible terrible terrible trade I go to the third example your risking $0.72 to make about $2062.60 when you divide you get 3.61 which basically gives you 321 ratio which is good the only one that's bad is this one why we want to see at least 2 to 1 ratio we want to make IIx of what we are willing to risk on a trade very very important to keep that in mind very important also follow that price let's go over some examples nothing take a look at this trade is good reward to risk ratio let's say we enter this trade at $200 we take a traitor to take a traitor 200 hour stop is at 196 hour stop is at 16 anywhere wrong right we lose four dollars now where does the 196 come from it's not a random number cannot go on a chart and just start making random numbers it has to be with price options like for example in this situation you ca",
+          "locator": "Transcript character offsets 5200–6250 (zero-based)",
+          "page": null,
+          "sha256": "66b77be1bad0bd98644dbeabec094f50f0ac69fa234f35b5c77ed77dad8d00ef"
+        }
+      ]
+    },
+    {
+      "id": "sml-journal-review",
+      "course": "Stockmarket Lab · DTA",
+      "title": "Review the plan, not only the P&L",
+      "status": "Source-linked review guide",
+      "principle": "Journal every trade, including losses. Record entry/exit times, size, stop and target, commissions, reasons for entry, trade rating and why the realized outcome differed from the plan.",
+      "entry": "Before a simulated entry, preserve the setup identifier, direction, time, intended stop, target and planned risk. This is a review convention, not a new signal.",
+      "exit": "After closing, compare actual exit timing and net outcome with the plan. Distinguish rule violations from normal losses, price gaps or modeled execution costs.",
+      "risk": "Review planned risk versus realized loss and the contribution of fees. A profitable trade can still violate a plan; a losing trade can follow it correctly.",
+      "adaptation": "The source uses shares and options examples. The lab keeps futures contracts and point values instead of the options multiplier. Narrative trade ratings remain human annotations; the app does not invent them.",
+      "validation": "Use the existing paper journal and saved TradingView trade evidence to audit a sample. Do not relabel a loss as a discipline failure without an observed rule violation.",
+      "evidence": [
+        {
+          "sourceId": 67,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 11 - Trade Management\\8 - Trade Journal Breakdown_m4a.txt",
+          "lesson": "8 - Trade Journal Breakdown_m4a.txt",
+          "excerpt": "exit price, to 4.5 how many contracts 55×100 is 500 now open position zero now this is the proper number right next my commissions you guys can also get commissions from your platform you get your and daytrading statement on how much money you spent on commissions let's say I spent $6.92 that automatically gets factored in here to because I obscene want to see how much I'm paying in commissions especially if you got trading options because options obscene have a higher commission amount than just taking on shared next thing you can do right here this automatically shows he was a loss or when how much did you make how much did you lose you guys see we lost $796 on this trade now you take a look right here this is where you guys can give you trade a rating based on whatever you think Kate was a was it a B was to see how good was this trade obscene a being the best seeping the worst beeping somewhere in the middle and you also want to have",
+          "locator": "Transcript character offsets 3800–4750 (zero-based)",
+          "page": null,
+          "sha256": "3a8926b101772ec1cd0cfc5974b3219d867fd0486ded52e354d146bea64c1ba1"
+        },
+        {
+          "sourceId": 67,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 11 - Trade Management\\8 - Trade Journal Breakdown_m4a.txt",
+          "lesson": "8 - Trade Journal Breakdown_m4a.txt",
+          "excerpt": "lan now there may be times where you have a solid reason behind that but if you don't have a solid reason behind that and it was just Foley just emotions than then that's not a good trait to trade confirmations why did you enter but say breakout on the five minute short on the five minute chart okay solved buyers stepping in let's say market internals were strong right Lester said that's my whole trade confirmation now when I go here this is going to show me my pre-reward risk ratio and my after obviously if it doesn't match or to lower there's an issue right if you guys are the first trade before I took the trade my risk reward ratio was a three meaning I was willing to risk one dollar to potentially make three or make three dollars and risk one right after the trade it was not even one so in simple terms what that means is if you look at this trade I made $1500 okay but when I go to the actual trade I was blowing to risk 2500 to make",
+          "locator": "Transcript character offsets 5300–6250 (zero-based)",
+          "page": null,
+          "sha256": "3a8926b101772ec1cd0cfc5974b3219d867fd0486ded52e354d146bea64c1ba1"
+        }
+      ]
+    },
+    {
+      "id": "opf-replay-review",
+      "course": "OnlyPropFirms · The 2-Hour Trading Day",
+      "title": "Chart replay versus quantified evidence",
+      "status": "Research review protocol",
+      "principle": "The backtesting lesson reviews recent opening-range, flag, VWAP and prior-level interactions, asks what happened after the break or retest, and recommends replay away from the pressure to trade.",
+      "entry": "Research protocol: freeze the hypothesis before revealing the next bar. Record all eligible triggers and rejections, not only visually attractive examples.",
+      "exit": "Log the originally planned stop/target and the bar-by-bar outcome. Separately label a hindsight alternative instead of replacing the original trade.",
+      "risk": "Review costs, missed fills and drawdown alongside net P&L. Extra chart examples do not provide additional independent samples when they reuse the same month.",
+      "adaptation": "The instructor describes a discretionary visual review, not a statistically controlled test. Frozen parameters, chronological replay, rejection logs and explicit exploratory labels are lab research safeguards. Only the requested last month is used for historical tests.",
+      "validation": "The already-inspected month cannot be called untouched validation. The desk preserves baseline, subperiod and cost/fill tests separately and does not promote a visually appealing result into live execution.",
+      "evidence": [
+        {
+          "sourceId": 325,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\9. Chapter 9 - Building and Testing Your Trading Plan\\4. Backtesting Strategies (transcribed on 26-Feb-2026 09-54-29).txt",
+          "lesson": "4. Backtesting Strategies (transcribed on 26-Feb-2026 09-54-29).txt",
+          "excerpt": "All right, now that you have all of this knowledge from the course and you've learned about the setups, you've seen everything that you've seen, now it's time to go back and do a little bit of backtesting. I like to go back and do some backtesting whenever I'm bored or maybe the market's slow. I like to go back and just kind of look at the setups, look at how the market's moving in the last few weeks and kind of just analyze and be like, okay, look, okay, let me see, let me see. Let me look at the 15-minute range for the last few weeks. So here we have the 15-minute range. I'm looking at it. I'm like, all right, how do we interact with the 15-minute range? Did we break the downside? And then what happened? We had the VWAP there, so we balanced off the VWAP and then we pushed up. All right, that makes sense. We're looking at these charts and we're just getting an idea of patterns, recent patterns. What has been the big... kind of fundamental kind of setup lately? Are we getting a lot of follow-through? Is the market choppy? Is the mark",
+          "locator": "Transcript character offsets 0–1050 (zero-based)",
+          "page": null,
+          "sha256": "7a8877405114c67cdcdef8d74867b93064bbaad6aecfb1ea91689175a1cb5150"
+        },
+        {
+          "sourceId": 325,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\9. Chapter 9 - Building and Testing Your Trading Plan\\4. Backtesting Strategies (transcribed on 26-Feb-2026 09-54-29).txt",
+          "lesson": "4. Backtesting Strategies (transcribed on 26-Feb-2026 09-54-29).txt",
+          "excerpt": "e differently? Trying to like, could I have maximized my potential there? What was kind of the reason for me to take profit? I was taking profit into this pushup from this high here earlier and just kind of talking yourself through these trades. I think that's a really good thing to do. You know, at the end of the day, the whatever, you don't want to get all caught up emotional and really try to like, you know, I could have, shoulda woulda, but you want to be able to kind of look through the charts and just look for different setups and be like, wow, see how this popped up. And then it dropped and then it went high. You know, seeing those setups and trying to train yourself to see those steps in the moment is what's going to lead you to really find that consistency and you know, learn, you've got to kind of just train your brain. This is a game of just survival. Really the more you survive, the longer you survive, the more time you have",
+          "locator": "Transcript character offsets 5450–6400 (zero-based)",
+          "page": null,
+          "sha256": "7a8877405114c67cdcdef8d74867b93064bbaad6aecfb1ea91689175a1cb5150"
+        }
+      ]
+    },
+    {
+      "id": "robotwealth-research-method",
+      "course": "Robot Wealth · Trade Like A Quant",
+      "title": "Hypotheses before optimization",
+      "status": "Source-linked research protocol",
+      "principle": "Expose assumptions, make a testable hypothesis and try to disprove it. The simulation lesson emphasizes trading-cost trade-offs and parameter stability rather than searching for arbitrary rules that improve a backtest.",
+      "entry": "Research gate only: describe the proposed effect, the necessary observations and the conditions that would count against it before running another comparison. This card supplies no new entry signal.",
+      "exit": "Research invalidation: record failed hypotheses and sensitivity to costs or parameters. Preserve the original result rather than replacing it with a better-looking variant.",
+      "risk": "The existing last-month sample has already been inspected. Additional variants and subperiod checks remain exploratory and cannot establish a reliable daily income.",
+      "adaptation": "The PDFs discuss equity risk premia, ETF portfolios and crypto research. Frozen NQ/MNQ hypotheses, chronological tests and promotion gates are lab applications of the research process, not strategies or numerical thresholds specified by these pages.",
+      "validation": "Review baseline, cost stress and parameter sensitivity separately. Prefer the smallest test capable of disproving an idea; do not search until a desired profit target appears.",
+      "evidence": [
+        {
+          "sourceId": 236,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Robot Wealth - Trade Like A Quant Bootcamp\\PDFs\\5 - Research Mindset and Data Analysis Techniques.pdf",
+          "lesson": "5 - Research Mindset and Data Analysis Techniques.pdf",
+          "excerpt": "Research\nIn this session, we wrap-up the research we’ve done so far on\ntrend, momentum and seasonality e/ects.\nVideo: 06. Research Example 4 - Wrap-up Trend,\nSeasonality and Momentum E/ect Research (87 min)\nResearch notebook is available here\nModule 5 – Summary\nI hope you enjoyed the research module.\nMy hope is that it gave you an idea of what research “looks like” –\nand gives you the conZdence to get stuck in and do it yourself.\nRemember:\nCall “bullshit” and uncover assumptions\nChunk down as small as possible\nCreate testable hypotheses\nTry to disprove them with logic and data analysis\nAlways reach for the simplest next step\nDon’t be prissy about it – keep making progress and don’t get\nstuck\nBe ok that you’re never going to “know”. The best we can\nmanage is to weigh up the evidence and make a probabilistic\nassessment.\nFinally, go easy on yourself.\nYou won’t be good at this to start with. And it’ll be slow going on\nthe technical side.",
+          "locator": "PDF page 5",
+          "page": 5,
+          "sha256": "a7884380f29328832d8d5978e75b817c91d23c35ea46fc6a93214f7c9e0c23fd"
+        },
+        {
+          "sourceId": 237,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Robot Wealth - Trade Like A Quant Bootcamp\\PDFs\\6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "lesson": "6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "excerpt": "That’s all highly appropriate I think. \nWe don’t need a super precise simulation to tell us stonks go up,\nand that trying to trade as little as possible whilst keeping our risk\nunder control is a good idea.\nSo it’s totally One to skip the simulation step in my opinion.\nCertainly, we don’t want to end up in a backtest cycle of doom of\nsearching for random rules that make a backtest look better.\nThat’s a waste of everyone’s time.\nBut we might be interested in how sensitive our strategy is to our\nthreshold for rebalancing.  \nUsing common sense and Onger-in-the-air analysis, we came up\nwith a rule to rebalance positions back to target when they\ndiSered by 5%.\nThis was a sensible rule to minimize the number of trades –\nbecause we felt that most people would have a signiOcant Oxed\nelement to their trading (if they were trading with interactive\nbrokers or similar), so we didn’t want to be doing lots of little\nadjustments.",
+          "locator": "PDF page 2",
+          "page": 2,
+          "sha256": "e5d6cef7bf8d0d961610e3d0316929eb70d20ee6e8711c8fc5c2ab2c6e558550"
+        },
+        {
+          "sourceId": 237,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Robot Wealth - Trade Like A Quant Bootcamp\\PDFs\\6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "lesson": "6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "excerpt": "simulation is not a good way to do research – it’s for something\nelse entirely!\nSimulation is for exploring real-world settings:\nTrade-oSs between trading actively and having higher trading\ncosts\nTrade-oSs between reducing risk and having higher trading\ncosts\nLooking for parameter stability and looking for evidence that\nyour parameters are sensible\nPortfolio Zen\n \nSummary\nSo far, we’ve put together 3 simple systematic trading strategies. \nThese are the raw material we are working with. How do we put it\nall together to satisfy our portfolio objectives?\nVideo: 04. Portfolio Zen (7 min)",
+          "locator": "PDF page 17",
+          "page": 17,
+          "sha256": "e5d6cef7bf8d0d961610e3d0316929eb70d20ee6e8711c8fc5c2ab2c6e558550"
+        }
+      ]
+    },
+    {
+      "id": "robotwealth-portfolio-constraints",
+      "course": "Robot Wealth · Trade Like A Quant",
+      "title": "Independent agents are not a shared portfolio",
+      "status": "Portfolio research remains separate",
+      "principle": "Judge the whole system against its objectives and practical constraints instead of relying on one component. The portfolio examples scale exposure and then examine the combined result and buying-power limits.",
+      "entry": "Research prerequisite only: align strategy observations and overlapping positions on a common timeline before proposing a combined paper portfolio. Independent saved backtests cannot simply be added together.",
+      "exit": "A combined experiment would need explicit aggregate exposure, loss-halt and exit rules. These are not defined or enabled by this research card.",
+      "risk": "NQ and MNQ share Nasdaq-100 exposure. Several differently named agents can still take the same directional risk. Current local and TradingView portfolios remain independent, with their own settings and histories.",
+      "adaptation": "The source uses diversified strategies and volatility-scaling examples. Its illustrative percentages are not copied into the Nasdaq accounts, and portfolio volatility is not a substitute for the user’s trailing-dollar drawdown limit.",
+      "validation": "Before any future combined run, test simultaneous positions, fees, margin, correlated losses and the exact trailing-equity path. This card does not claim that combining the current agents improves performance.",
+      "evidence": [
+        {
+          "sourceId": 237,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Robot Wealth - Trade Like A Quant Bootcamp\\PDFs\\6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "lesson": "6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "excerpt": "When trying to achieve portfolio objectives it’s important to\nconcentrate on the whole. We want the system as a whole to\nperform well.\nAnd to do that, under conditions of signiOcant market uncertainty,\nwe design the system so that we are not dependent on any one\npiece to drive performance. \nYour focus, therefore, needs to be on the whole system. You don’t\nwant to be obsessing about the ups and downs of any one piece of\nthe puzzle. \nThat’s really important – because market outcomes are\ntremendously variable even at the best of times.",
+          "locator": "PDF page 18",
+          "page": 18,
+          "sha256": "e5d6cef7bf8d0d961610e3d0316929eb70d20ee6e8711c8fc5c2ab2c6e558550"
+        },
+        {
+          "sourceId": 237,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Robot Wealth - Trade Like A Quant Bootcamp\\PDFs\\6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "lesson": "6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "excerpt": "And it’s why I’ve called this section Portfolio Zen. \nBecause acceptance of what you can and can’t control is essential. \nSo here’s the plan…\nFirst we’re going to get clear on your objectives. What are you\ntrying to achieve and how do we express that in a way we can\nmanage? \nThen we discuss how we’d size and manage our strategies in\nthe theoretical sense where we’re operating under no\nportfolio or buying power constraints.\nUnfortunately, we are under constraints though… we\nconfront what it means to trade in the real world given not all\nstrategies are created equal, and the market is a dynamic\nsystem.\nNext we use simulation of our strategies and our constraints\nto work out how you are going to size and manage your\nstrategies to try to meet your objectives.\nAfter that – we’ll discuss the practicalities of trading this stuS\nThen the crucial bit… How to relax, trust the market gods, and\ngo and Ond some new stuS to trade.",
+          "locator": "PDF page 19",
+          "page": 19,
+          "sha256": "e5d6cef7bf8d0d961610e3d0316929eb70d20ee6e8711c8fc5c2ab2c6e558550"
+        },
+        {
+          "sourceId": 237,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Robot Wealth - Trade Like A Quant Bootcamp\\PDFs\\6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "lesson": "6 - Simulation, Portfolio Construction and The Fine Art of Sitting on Your Hands.pdf",
+          "excerpt": "Now we do the same thing to strategy B.\nThis time we want less vol. \nAgain, we scale strategy B to the ratio of the volatility we want in\nthe portfolio (which is 4%) and the volatility of the fully invested\nsimulation (which is 15%) – so we want 27% of our portfolio capital\nin strategy B if we want it to deliver 4% volatility by itself to our\nportfolio.\nFirst, let’s see if this is actually possible.\nWell, our strategy weights now add up to 104% – which is more\nthan we have… but let’s say that we can borrow that on margin\nfrom our broker. So we’ll add a -4% allocation to cash. \nNow if we naively added up the volatility contributions in isolation,\nthen our portfolio volatility would come to 12%.",
+          "locator": "PDF page 30",
+          "page": 30,
+          "sha256": "e5d6cef7bf8d0d961610e3d0316929eb70d20ee6e8711c8fc5c2ab2c6e558550"
+        }
+      ]
+    },
+    {
+      "id": "sml-level-context",
+      "course": "Stockmarket Lab · DTA",
+      "title": "A level is an area, not an entry",
+      "status": "Source-linked preparation guide",
+      "principle": "Treat support and resistance as areas that can hold, break or produce a false break. The lesson repeatedly says a touch alone is insufficient and asks for price-action confirmation and market context.",
+      "entry": "Preparation only: mark the observed reference, distinguish it from a discretionary surrounding area, and write the confirmation needed before considering an entry. The main desk high/low lines are exact observed prices; they do not automatically define the width of a tradable zone.",
+      "exit": "The lesson places a protective stop beyond support in its long example and asks for room around the area. It does not provide a universal tick offset or zone-width formula. Any futures rule must specify its invalidation before entry.",
+      "risk": "A repeated touch does not guarantee either a bounce or a break. The source discusses order absorption as a possible explanation; OHLCV alone does not verify hidden orders or institutional intent.",
+      "adaptation": "Applying stock-chart context to NQ/MNQ is a research adaptation. Prior cash and overnight highs/lows are already shown; automatic zone detection, fixed buffers and entry confirmation are not introduced by this card. Transcript wording is noisy, so only repeated, clear principles are retained.",
+      "validation": "Annotate levels and area boundaries before revealing subsequent bars. Log holds, breaks, failed breaks and no-trade cases; do not redraw a zone after seeing the result. No new execution rule or profitability claim.",
+      "evidence": [
+        {
+          "sourceId": 86,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 3 - Price Action Breakdown\\5 - Support and Resistance_m4a.txt",
+          "lesson": "5 - Support and Resistance_m4a.txt",
+          "excerpt": "is level by focusing on the context and you guys can see what I mean by that is move forward but understand just because a stock is support does not mean you should buy right just because stock below support does not mean you should short yourself there is a lot of other things you have to look into as mentioned in previous lessons you have to add more pieces together to get the highest probability trade now in this situation you can see stock is rejected right it's rejected and bone what happens right here in breaks that resistance up right and this intraday time. I run a five minute chart. Shop five meeting each can present five minutes I'll show you how I your critical levels what time gone and all that important for now just focus on what's in front was I said you can see breaks… A str",
+          "locator": "Transcript character offsets 5830–6630 (zero-based)",
+          "page": null,
+          "sha256": "465c4a86caa1322f51cd55375a21809d4ae3fef4db7f08b97d99263e49100a6b"
+        },
+        {
+          "sourceId": 86,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 3 - Price Action Breakdown\\5 - Support and Resistance_m4a.txt",
+          "lesson": "5 - Support and Resistance_m4a.txt",
+          "excerpt": "ce is our support and resistance are not are areas that are not exact lines so if you look right here you can see the common areas are never an exact lines never say 1005 is my support that if the stock breaks 1005 right I'm going to sell on the short know it is an area you can see around you become scenario so it looks something like this look right here. 055 Jorgensen five chart each can represent five minutes you can see it's the small little area you see stock goes down by step in right to go get rejected again comes down by step in cells reject comes back in by step in cells reject it goes back to our area and you can see what happens bulls and bears a little indecisive in the moment. The way aggressive by step out of the way happens to the stock strong move down goes down takes a break goes down right nice move down right here is re",
+          "locator": "Transcript character offsets 7900–8750 (zero-based)",
+          "page": null,
+          "sha256": "465c4a86caa1322f51cd55375a21809d4ae3fef4db7f08b97d99263e49100a6b"
+        },
+        {
+          "sourceId": 86,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 3 - Price Action Breakdown\\5 - Support and Resistance_m4a.txt",
+          "lesson": "5 - Support and Resistance_m4a.txt",
+          "excerpt": "its existence me to understand different types of things that can happen around levels so an example a stocking support and you get a buy signal if you stocking support in you getting biasing them over multiple signals that will give you a confirmation by you place a stop was below support level make sure you give yourself trade this is support stock is going right into support we never buy unless we get a buy signal I will break down the body signals once you get to that that we get a buy signal and it does start balancing we do see strong by pressure there is maybe some new catalyst that comes in that's giving us trade idea there is volume all these things are present cool we can take a trade. Lost a little bit of way from our support of our supporters and stuff maybe 950 stop right at hand why stop at 10 there's a high possibility marketmakers and prerogatives… We don't want right here stock breaks the support area and retest critical level sometimes the stock may break support and that is retesting retest that area right breaks im",
+          "locator": "Transcript character offsets 10580–11630 (zero-based)",
+          "page": null,
+          "sha256": "465c4a86caa1322f51cd55375a21809d4ae3fef4db7f08b97d99263e49100a6b"
+        }
+      ]
+    },
+    {
+      "id": "sml-vwap-session-context",
+      "course": "Stockmarket Lab · DTA",
+      "title": "VWAP needs a defined session and coverage",
+      "status": "Context only · source wording is noisy",
+      "principle": "The short VWAP lesson presents a volume-weighted intraday reference and treats price above or below it as directional context. It does not establish a complete entry, stop and target system.",
+      "entry": "Context only: record the session anchor, price/volume basis and observed-bar coverage before interpreting a VWAP crossing. A crossing by itself is not promoted to a new signal.",
+      "exit": "No complete exit or invalidation rule can be recovered from this lesson. Existing agents keep their explicit structural stops and target rules; this card does not replace them.",
+      "risk": "Missing bars and the choice of session anchor change the calculated reference. The overnight lab displays an observed-bar VWAP with missing minutes excluded. It cannot establish who is buying or selling.",
+      "adaptation": "The transcript repeatedly mistranscribes the indicator name and formula. No exact formula or institutional-flow detector is inferred from that wording. The 18:00 ET anchor, bar-based calculation, coverage counts and current confirmation filters are explicit lab choices, not numerical rules supplied by the source.",
+      "validation": "Compare a future entitled dataset using the same session and price basis before claiming agreement with an external chart. Until then retain the observed-bar and delayed-data labels. No new candidate is enabled.",
+      "evidence": [
+        {
+          "sourceId": 114,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 6 - Technical Indicators\\7 - VWAP_m4a.txt",
+          "lesson": "7 - VWAP_m4a.txt",
+          "excerpt": "The web in this video we are going to cover the bebop over what is the view out how DWF helpless and going to go over the bebop bebop in action so what is the beeswax of the stencil volume weighted average price is the average price of all the transaction within a training session so this is used as a daytrading indicator on an interim date that this is how it looks this right here is if you are distributor outline about look at the Senate what looks like a moving average. Actually formulates the line currently doesn't work okay number one was a formula to follow the total amount transacted divided by total wind today so it's not only focusing on price but it's also focusing on the total number of transactions present in that time. So for example if",
+          "locator": "Transcript character offsets 0–760 (zero-based)",
+          "page": null,
+          "sha256": "168365dda610511d0bb4eff1723d2b068d8df2c3590c9f44b2fb28fe8ed5c9c6"
+        },
+        {
+          "sourceId": 114,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 6 - Technical Indicators\\7 - VWAP_m4a.txt",
+          "lesson": "7 - VWAP_m4a.txt",
+          "excerpt": "you go back here you can see this is going based off the volume and price instead of just getting the average the price some keynotes about the bebop to keep in mind number one daytrading indicator using intraday time frame that's what is the dictating indicators on something that we should use on a weekly or daily timeframe are institutions used to be retrograde the quality of their order refills and then use deceived traders or overpayment underpaying for the shares relative to everyone else so now how does the bebop helpless it can indicate the stock very bullish stock above the web is bullish.low V rapids parish now a few things to keep in mind the reroute is it helps us identify levels of support resistance helps identify what institutions are buying it helps us identify all intraday levels are if the stock has strong wind going to the upside would require going to the downside and once we get to our back to trade I will show you t",
+          "locator": "Transcript character offsets 760–1710 (zero-based)",
+          "page": null,
+          "sha256": "168365dda610511d0bb4eff1723d2b068d8df2c3590c9f44b2fb28fe8ed5c9c6"
+        }
+      ]
+    },
+    {
+      "id": "opf-confirmed-flag-entry",
+      "course": "OnlyPropFirms · The 2-Hour Trading Day",
+      "title": "Flag break, close, then optional pullback",
+      "status": "Unimplemented scalp research candidate",
+      "principle": "The timing-entry lesson aligns a flag with the broader trend. Its short example waits for a two-minute candle to close through nearby structure, then enters on a small push back; later examples also describe direct breaks of previous candle highs.",
+      "entry": "Source pattern: identify the existing trend and flag, then require the chosen break or close confirmation. Before a new test, select either next-bar entry after a confirmed close or a defined pullback entry and freeze that choice; do not combine whichever entry looks better in hindsight.",
+      "exit": "The example takes partial profits into nearby lows/support and trails a remaining contract. The initial protective stop, partial allocation, retracement tolerance and time exit are not fully specified in this transcript and must be defined before a mechanical test.",
+      "risk": "Worked chart prices and changing example contract counts are not universal NQ/MNQ sizing rules. A one-contract local account cannot copy partial exits; any partial-exit experiment must remain separate and respect its own account limits.",
+      "adaptation": "The existing quantified Flag agent uses its documented one-minute, ATR/VWAP/EMA and next-bar assumptions. The course example uses multiple chart timeframes and discretionary retest selection. A two-minute close/pullback variant is a new research candidate, not an update to the active overnight agent.",
+      "validation": "First freeze bar aggregation, signal timing, pullback expiry, stop and exits; test missing-bar handling and the order of confirmation versus entry. Then compare only the requested last month as exploratory research, with costs and rejected fills retained. No backtest result is claimed.",
+      "evidence": [
+        {
+          "sourceId": 310,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\2. Timing Entries (transcribed on 26-Feb-2026 08-46-26).txt",
+          "lesson": "2. Timing Entries (transcribed on 26-Feb-2026 08-46-26).txt",
+          "excerpt": "oing to go 10-minute chart. We can see there's resistance here on the 10-minute chart, that 235 level. I know that's obviously there. I'm going to go back to the 2-minute chart now. I want to see how that's reacting. All right, we're starting to break to the downside here. Our entry might be coming right here. I think we basically, now that we're back below the 200s, we can look to short any type of little pop back up. So get this channel to close. 2-minute chart right now. We're going to get this 2-minute channel to close here below the 200s in 15 seconds. And then we're looking to. Short into any type of pop. We probably could have shorted right there below the break of 200. All right, that probably would have been nice to get short right below the low of these candles, like 200 level there. So let's see what happens. I'm going to try to get short now. Maybe a little pop back up. Test that 200 one more time. Now that candle closed below 200. At this point, the trade is valid, right? You got to take this trade. It's looking beautiful. I'm going to grab some short. I'm going to grab some short. I'm going to grab some short. We push back up here. \r\n\r\nAll right. So now we are short.",
+          "locator": "Transcript character offsets 400–1600 (zero-based)",
+          "page": null,
+          "sha256": "cc81e719757dfbef4d494832eabff543160f60fcebd6ff81ee9d138ac0c7e474"
+        },
+        {
+          "sourceId": 310,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\2. Timing Entries (transcribed on 26-Feb-2026 08-46-26).txt",
+          "lesson": "2. Timing Entries (transcribed on 26-Feb-2026 08-46-26).txt",
+          "excerpt": "n. We've got the 80. We've got the 80s right here to get through. And then down there to the 50s. I'm getting filled one contract already. Can we get through the 70s here nicely? Okay. I like it. Looking to take off a little bit more into this sell-off here. We are around this double bottom area. So I want to be careful just in case they try to do something silly and pop it back up. But you guys saw the entry. Perfect little entry setup. We had the double top resistance coming in there. We're going to go ahead and do that. Resistance. We knew that resistance was there. You can see on multiple time frames that double top there. Beautiful little setup on that flag push back up. We know these flags push back up. The bear flags push back up. And then they break to the downside like they're doing right now. So looks really good here. Taking off more as we go. \r\n\r\nWe got four contracts left. Like I said, just a little bit hesitant to be too good. I'm a little too greedy here because I know that there's been a lot of support kind of bouncing around down here for now. We got two contracts left. Let me put one. Let me put one contract right here. So getting filled there at 60. I got one contract left. Let's see if we can make a new low. Make a new low through the 90s here. Such a beautiful setup there. Look at that thing. This is how you",
+          "locator": "Transcript character offsets 1880–3230 (zero-based)",
+          "page": null,
+          "sha256": "cc81e719757dfbef4d494832eabff543160f60fcebd6ff81ee9d138ac0c7e474"
+        },
+        {
+          "sourceId": 310,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\2. Timing Entries (transcribed on 26-Feb-2026 08-46-26).txt",
+          "lesson": "2. Timing Entries (transcribed on 26-Feb-2026 08-46-26).txt",
+          "excerpt": "t? It's just a retracement. The overall trend is down. So any type of pushback up is just a retracement, an opportunity to look for a short and as you saw, once we start to get these little wick, wick, wick, wick, wick. We're kind of holding, we're holding. And then this is the first candle to really make a new break or a new low. And it closes below that candle. So once we got that close, we waited for a little pushback. We got short and then we took our profit as we move down there to below the low. So your entry right there. And the best part about this, if you're doing it for a short, you obviously do it this way, but if you're doing it for a long, you do it exactly the same, but the opposite, right? You're doing it exactly like you would for a short, but just doing it to the opposite. Way. I guess is the way to put it like this, for example, trying to find a little bull flag here for your entry on a bull flag set up. Where's a bull fly when you need them? Well, it's a bear market right now. The market sell, sell, sell. And where",
+          "locator": "Transcript character offsets 6150–7200 (zero-based)",
+          "page": null,
+          "sha256": "cc81e719757dfbef4d494832eabff543160f60fcebd6ff81ee9d138ac0c7e474"
+        }
+      ]
+    },
+    {
+      "id": "sml-structure-trailing-exit",
+      "course": "Stockmarket Lab · DTA",
+      "title": "Move a stop when the structure changes",
+      "status": "Unimplemented exit research candidate",
+      "principle": "The stop-adjustment lesson places the loss exit where the trade idea would be wrong, then asks for a new meaningful invalidation level before moving it. A small favorable price move alone is not a sufficient reason to tighten the stop.",
+      "entry": "Exit research only: retain the original entry signal, initial stop and timestamp. The exit lesson asks traders to plan their response to a target, a stop, a stalled trade and a changing reward/risk balance before those situations occur.",
+      "exit": "Course principle: reassess the next structural invalidation level and the remaining room to the target. Candidate lab translation: confirm a new level on completed bars, make a tighter stop effective only on a subsequent bar, and never loosen the existing stop. Exact level detection, buffer and expiry rules still need specification.",
+      "risk": "The source contrasts placed stops with mental stops and warns that beginners may not follow mental stops. A profitable-looking stop level does not guarantee a fill or net profit. Preserve costs, gaps and the original loss budget; this card does not modify an active stop.",
+      "adaptation": "The examples use stocks and options across intraday and daily charts. The one-way stop rule, completed-bar confirmation and next-bar activation are explicit lab proposals. No options premium, numerical stock example, discretionary uncertainty or claimed market-maker intent becomes an NQ/MNQ signal. The transcript is noisy; no exact pivot algorithm can be recovered.",
+      "validation": "Define the unresolved structural rules before an isolated run. Compare exits on the same entry sample; test a stop touched before confirmation, gaps across the old stop and missing bars. Preserve each original result. A more favorable hindsight exit is not evidence that a new rule would have been known in time.",
+      "evidence": [
+        {
+          "sourceId": 64,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 11 - Trade Management\\5 - Adjusting My Stops_m4a.txt",
+          "lesson": "5 - Adjusting My Stops_m4a.txt",
+          "excerpt": "the whole idea you will establish great levels you want to do a multiple timeframe analysis and units down the struggles that really really makes sense and showcase you are wrong okay now the second question everyone has a so when and where do I adjust stop loss you should only adjust your stop loss on a level the next level that showcases you are wrong besides that you should not move up your stop stop down you should talk to stop what a lot of traders do is if the buyer stock… 10 and their stock is at nine the moment the starbursts 10 to let's say 10.5 right they start moving to stop up and it's like why are you moving your stop what what's the reason the stock barely moved in the $0.50 where even a mood on what level you can place that is there level that cannot be higher than mine I intend right does that level make sense of these are questions you need to ask yourself right so let's walk through a realtor Showing a good-natured walk-through okay so when you guys are placing your stops August 1 thing you will establish is no whatever treaty or are you scalping the daytrading of a swing trading something to go over to examples daydreamed any swing trade right there but have dif",
+          "locator": "Transcript character offsets 5450–6650 (zero-based)",
+          "page": null,
+          "sha256": "03ff3cfc6ae7c0c166fec9c09b7b73d828706d914fb58dea85b5ee80cbda9a5c"
+        },
+        {
+          "sourceId": 64,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 11 - Trade Management\\5 - Adjusting My Stops_m4a.txt",
+          "lesson": "5 - Adjusting My Stops_m4a.txt",
+          "excerpt": "night I will automatically sell this is not a good idea for most people starting out because what tends to happen is they do not follow your plan and they do not actually execute on their mental stop this is for more experienced traders that have discipline to follow your plan if your new trailer please start off by using heart stops right now the question is where do I place my stop loss now you place a stop loss at levels that showcase you are wrong right it's the same idea as in when should I exit the trade you should enter the trade if you're not confident right if you're unsure if the risk reward ratio becomes different so the whole idea was stop loss is to protect you from losing a lot of money and when you place a stop loss you must place another level that showcases you are wrong so for example right let's say we have a start toward budget is 10 very basic elementary examples were let's say start keeps bouncing off 10 if you buy the stock at $10.20 where would you place your stop you will place you stop a little bit below 10 maybe 950 maybe 940 why because you want to also give you some space and obviously if the start gets below 10 there is a high probability that you will then be wrong for your stop loss is always have t",
+          "locator": "Transcript character offsets 1400–2650 (zero-based)",
+          "page": null,
+          "sha256": "03ff3cfc6ae7c0c166fec9c09b7b73d828706d914fb58dea85b5ee80cbda9a5c"
+        },
+        {
+          "sourceId": 63,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 11 - Trade Management\\4 - When Should I exit a position_m4a.txt",
+          "lesson": "4 - When Should I exit a position_m4a.txt",
+          "excerpt": "ere how you react to this something something about this right I bring this up a lot I really want this to be drilled in your head you understand I do really really something Scott Tobias.okay using the same numbers to Sony on most measures you you you by stock attend to stop and I you're asking about about okay your profit target is a 13 okay looking to me about three bucks okay now let's say when you take the strain okay the mom you think the straight stock in a few days ghost 12 now it was 12 write what you do know your your your your loss point is now three your profit point is now one what are you doing right do you leave your stop loss do you sell some your position right do you move up your stop loss and where do you move it up and why these questions need to ask what are you doing the situation is decent different scenarios I think you need to like really really get a deep understanding scenarios and use language and build muscle everywhere know what you were doing a lot you can react very quickly and effectively what are you doing are you going to risk three dollars at this point to make what are you going to up your stop loss are you going to take some off the table what would make you take some off table if you want to size down what would be the requirements of what y",
+          "locator": "Transcript character offsets 10000–11300 (zero-based)",
+          "page": null,
+          "sha256": "b00847c7a7acc62580032d304e6221d56116e9af43e4f8d03ca884e4c19319e1"
+        }
+      ]
+    },
+    {
+      "id": "opf-premarked-targets",
+      "course": "OnlyPropFirms · The 2-Hour Trading Day",
+      "title": "Mark the first target before entering",
+      "status": "Unimplemented target research candidate",
+      "principle": "The exit-planning lesson looks left for earlier support/resistance, prior-day lows or a relevant gap, and checks the planned reward against the stop distance. It treats those levels as possible targets rather than guaranteed destinations.",
+      "entry": "Preparation only: identify the entry setup and initial stop, then record a first target that was already visible before entry. The source uses an opening-range/flag short and a VWAP-related long; it does not recommend buying a VWAP touch without confirmation.",
+      "exit": "Course examples take some profit into an earlier level and may manage a remainder toward the next level if momentum continues. A future mechanical variant must freeze the target-selection priority, partial quantities, continuation trigger and final time exit; the transcript leaves these discretionary.",
+      "risk": "The worked short discusses roughly 30 points of risk and 60 points of reward. Those chart numbers are not universal stops or targets. A one-contract portfolio cannot take a fractional-contract partial exit, and extra contracts must not be added merely to imitate the example.",
+      "adaptation": "A premarked NQ/MNQ target ladder would be a new research experiment. The QQQ gap cited by the instructor cannot be copied as a futures price level. Session definitions, eligible levels, tie-breaking, minimum net reward/risk and fill timing remain quantitative assumptions, not recovered course rules.",
+      "validation": "First specify and freeze levels using only information available at the signal. Compare a full exit at the first target with a separately defined management variant on identical entries; include fees, slippage, missed fills and stop/target ordering. Any last-month comparison remains exploratory. No backtest or deployment is claimed.",
+      "evidence": [
+        {
+          "sourceId": 313,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+          "lesson": "5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+          "excerpt": "pushed back up. We tested it. So if I'm getting, let's say I'm getting short right here. I'm short when we break below the low of that candle. So I'm short at the 83s. My stop is up into this level. At this point, I'm like, I don't want it back above 500. I kind of want to keep it in mind. So I'm also managing my position sizing as well, knowing that I'm going to risk 30 points here. So if I know I'm risking 30 points, I need to make at least 30 points. 40 to 50, 60 points would be better. So where is a target from there that would make sense? So 480, you can see the market moved all the way down there to the 400s. Why did it move down there to the 400s? First off, we've got the VWAP up here. So we know the trend is pointing down. We broke the 15-minute opening. So I'm looking for basically right off the bat. I know that I pretty much want to try to take some profit down here in the 420s from the 480s to the 420s. That's 60 points. So that gives me my $2. One risk to reward on this trade so I can take some profit into this sell-off. S",
+          "locator": "Transcript character offsets 370–1420 (zero-based)",
+          "page": null,
+          "sha256": "5a5a33380bfc276097b29da0db1ef0df7a44f7b8c2b9237d10ee94c65e6385c0"
+        },
+        {
+          "sourceId": 313,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+          "lesson": "5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+          "excerpt": "se candles. We're breaking the downside. This is the move we're looking for. And you can see all you're pretty much doing is looking to the left. Whenever you enter a trade, you should have already looked to the left. But while you're trading, you're looking at where the market has bounced at before. Like, you know, it's bounced right here. But there's a lot of stuff going on down here. So that would set us up for a double bottom. So if we move from here, we're going to have a double bottom. So if we move from here, we're going to have a double bottom. So if we move from here to here, that would make sense, right? We also had a gap in the chart as well. If you look here at the QQQ, the market moved down, filled the gap. So again, your target can be the gap fill. It can be the low from the previous day. It can be 20 points. It can be 50 points. It really just depends on your style of trading. If the market's moving, there's a lot of opportunity. Then you can be a little bit more greedy. Look for those bigger moves. If the market's not giving big moves, it's not really, making big moves in general, then it's probably a good idea to not get greedy. Look for those 20 point moves. Look for those 10 point moves. Nothing wrong with taking profit. There's nothing wrong with that. Again,",
+          "locator": "Transcript character offsets 1970–3270 (zero-based)",
+          "page": null,
+          "sha256": "5a5a33380bfc276097b29da0db1ef0df7a44f7b8c2b9237d10ee94c65e6385c0"
+        },
+        {
+          "sourceId": 313,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\7. Chapter 7 - Entering and Exiting Trades\\5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+          "lesson": "5. Planning Exits (transcribed on 26-Feb-2026 09-00-17).txt",
+          "excerpt": "at my targets are always just kind of previous areas of resistance. Can we break through them? Is there momentum? You know, I can manage the trade as I'm in it, but that's basically in my exits. I'm looking for, I'm looking for previous areas where the market got stuck at either trying to sell, you know, into that push up to that level for a possible re retest or being a little bit more patient, maybe holding for a breakthrough and then kind of playing the idea of another leg forming and moving higher from there. So. Yeah, just looking to the left, it's pretty much always kind of the same situation. You know, if you're, if you're trading, like let's say, you know, you're bought the dip off the pivot point down here. Well, then you're thinking, okay, there's a good chance that we probably push back up into this level from earlier right there. And you can see, we push back up obviously in hindsight right now, looking at it. But if I'm looking for a target, you know, if I'm like, Hey, I'm going to buy this dip and there's a pivot point right there. There's a resistance right there. I'm thinking that there's a good chance we could push up into there again. So same thing for the shorts. If I'm getting short right here, I'm looking for",
+          "locator": "Transcript character offsets 6070–7320 (zero-based)",
+          "page": null,
+          "sha256": "5a5a33380bfc276097b29da0db1ef0df7a44f7b8c2b9237d10ee94c65e6385c0"
+        }
+      ]
+    },
+    {
+      "id": "sml-gap-context",
+      "course": "Stockmarket Lab · DTA",
+      "title": "A cash gap is a reference, not a promise",
+      "status": "Source-linked preparation guide",
+      "principle": "The lesson distinguishes common, continuation, exhaustion and breakaway gaps. It repeatedly rejects the idea that every gap must fill, asking what preceded the move, what catalyst is known and how price behaves at surrounding levels.",
+      "entry": "Preparation only: record the previous cash-session close and the observed 09:30 ET open in the same instrument. Before that open, the desk shows displacement rather than a completed opening gap. A gap direction by itself is not an entry trigger.",
+      "exit": "The examples wait for price-action confirmation around a level before considering a continuation or reversal. The transcript does not supply a deterministic gap classifier, universal stop distance, fill deadline or complete exit rule.",
+      "risk": "A gap can continue away from the reference or remain unfilled. No same-day fill probability is established by these examples. A known catalyst is context; it does not prove an entry has positive expectancy.",
+      "adaptation": "The source uses stock charts and regular-session gaps, with noisy transcription. Nasdaq futures trade beyond the cash session, so this cash-reference difference is not evidence that no futures traded between the two prices. Do not copy an equity or QQQ price into an NQ/MNQ target, treat cash close as official settlement, or infer hidden liquidity from OHLC bars.",
+      "validation": "For a future isolated study, freeze the session, reference, gap definition and outcome horizon before inspecting later bars. Count unfilled and continuing gaps as well as fills; keep partial coverage, holidays and contract-roll ambiguity visible. Any test using the already explored last month remains exploratory. No new classifier or entry is deployed.",
+      "evidence": [
+        {
+          "sourceId": 88,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 3 - Price Action Breakdown\\7 - Gaps_m4a.txt",
+          "lesson": "7 - Gaps_m4a.txt",
+          "excerpt": "gap all so let's say this is Tuesday let's say the next day Wednesday right Tuesday the stock closed at but it's a green candle right screen open here 10 closed at 11 that's widescreen the next day free to gap all the stock would have to open above 11 open meeting the first transaction and 9:30 AM Eastern standard Time I am the market opens the first transaction would have to happen at or above 11 my sorry about 1111 50 let's say 12 let's say 13 whatever number above 11 will be considered gap all and it would look something like this is no trading activity during normal market hours at this point that's why there's a gap all gap down would be the opposite let's say Wednesday weekend was well right but the stock opened at 10 closed at 12 members the weight presents the lowest $0.9 let's say the next day Thursday the stock have to open below what number one number using the stop have to pull over to gap down the stock would have to open",
+          "locator": "Transcript character offsets 800–1750 (zero-based)",
+          "page": null,
+          "sha256": "9bf6d63cd4cb2dc50f1f31074a4dc9677e5548baa46e5171e325d09d240a1853"
+        },
+        {
+          "sourceId": 88,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 3 - Price Action Breakdown\\7 - Gaps_m4a.txt",
+          "lesson": "7 - Gaps_m4a.txt",
+          "excerpt": "seeing a candle like that there's a difference of seeing a gap of candle looking maybe like a strong DC-10 like that any capital you should be able to identify what this is an exhaust stock is exhausted I did not move his is probably in a dioxin from you once again wait for confirmation without confirmation trade see what happens gaps of candle showcase is exhausted and you can see what happens. So exhaust and operator to start was a nice healthy move-up stock Apple right gap so because of earnings gets rejected at a critical level we have a critical year for Apple to 15 candle gets rejected and you can see what was the people that I have been training Apple rabbitry for a while you understand that here there was marketing using market sentiment because that but that exhaustion gap candle formation right here is, helping our play much mu",
+          "locator": "Transcript character offsets 9900–10750 (zero-based)",
+          "page": null,
+          "sha256": "9bf6d63cd4cb2dc50f1f31074a4dc9677e5548baa46e5171e325d09d240a1853"
+        },
+        {
+          "sourceId": 88,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 3 - Price Action Breakdown\\7 - Gaps_m4a.txt",
+          "lesson": "7 - Gaps_m4a.txt",
+          "excerpt": "ARE not created equally just because you see it gap and I mentioned this multiple times because she gap does not mean it is the same ARE different as you can see not all gaps created equal and therefore a generalization like NEED to be filled is not something we should pay mind to let's get rid of this thinking that all gaps need to get filled because GOING to get filled and DO not get filled instead we ask ourselves the questions what type of gap is this why the stopgap up or down and how this gap within the context which is the most important thing of the rest of our very very important presence of these three questions what type of gap as it is common gap break we got one type of gap is it why stopgap for now and how does this fit within the context of the rest of our evidence not a context meeting is a start gapping….Right gaps of right to resistance point my buying not really I wanted to kind of break my resistance point stopgap up into my resistance point and I see a strong rejection is not some strong will and possibly short un",
+          "locator": "Transcript character offsets 14964–16014 (zero-based)",
+          "page": null,
+          "sha256": "9bf6d63cd4cb2dc50f1f31074a4dc9677e5548baa46e5171e325d09d240a1853"
+        }
+      ]
+    },
+    {
+      "id": "opf-gap-fill-evidence",
+      "course": "OnlyPropFirms · The 2-Hour Trading Day",
+      "title": "Gap fill: confirmation before the target",
+      "status": "v2 synthetic audit · limitations found",
+      "principle": "The detailed lesson marks the prior cash close against the 09:30 open, then uses the gap as a possible destination when a directional break develops. It explicitly says that a gap need not fill that day; the short introductory slogan is not a guarantee.",
+      "entry": "Source short examples combine an opening low or 15-minute opening-range break with directional context, including VWAP. The existing lab agent instead requires a gap of at least one ATR, a three-bar range break toward the prior close, VWAP/EMA agreement and at least 2R room. Those numerical filters are lab assumptions, not verbatim course rules.",
+      "exit": "The source takes profit or protects gains near the prior close/pivot and notes that a reversal can follow a fill. It does not require an automatic reverse trade. The local variant targets its stored prior-close reference and keeps its configured structural stop and time exit; partial exits are not implemented.",
+      "risk": "The transcript gives an unsourced approximate same-day fill percentage without a dataset, period or gap definition. It is not used as a hit-rate assumption or profitability claim. The one-contract paper account keeps its own risk and margin checks; the instructor's confidence or large point examples do not authorize more size.",
+      "adaptation": "The source illustrates QQQ and Nasdaq charts, including a two-minute entry example. The active one-minute lab compares its observed 09:30 open with a stored earlier 15:59-minute close; this is a cash-reference proxy, not exchange settlement. Its morning window stays unchanged even though other agents run overnight. A gap remains context until the actual entry and risk checks pass.",
+      "validation": "The November 4 v2 audit ran nine artificial MNQ short-side observation cases: five met the proposed strict first-fill criteria; four did not. Signals remained possible with a two-weekday-old close, only one prior-session bar, an earlier target touch or an earlier target crossing followed by reopening. These are reproducible synthetic limitations, not observed live trades or a profitability test. Inspect the gap agent in the main desk for the case table and code-match status. Define and test a separate version before changing first-fill semantics; the active run is unchanged.",
+      "evidence": [
+        {
+          "sourceId": 301,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\5. Introduction to Gap Fills (transcribed on 26-Feb-2026 08-20-30).txt",
+          "lesson": "5. Introduction to Gap Fills (transcribed on 26-Feb-2026 08-20-30).txt",
+          "excerpt": "If you've watched my videos live on YouTube, I'm sure you've heard me say that gaps love to get filled. Gaps love to get filled. We're going to talk about gap fills and how you can use a gap fill, identify the gap fill, and what is a gap fill when it comes to the market and the way the market is moving. We're looking for a very simple, very simple thing on the chart. Remember, market structure, what we're identifying, market analysis, it's all coming together now. Gap fills love to get filled. No, gaps love to get filled.",
+          "locator": "Transcript character offsets 0–528 (zero-based)",
+          "page": null,
+          "sha256": "9284c7dd14c68d520c1c0ea8b25eb26c5c4c126b7f2ab2077e317aa14f088273"
+        },
+        {
+          "sourceId": 302,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+          "lesson": "6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+          "excerpt": "All right, so a lot of people hear me talking about gap fills, gap fills, gap fills. Let's talk about how you can identify the gap fill, what it means, and how you can use this in your everyday trading arsenal. Very simple. There are very important hours to remember, right? The 9.30 open and the 4 p.m. close because that is the bread and the butter. That is when the New York session is open. And that's what really matters when it comes to price action. The overnight moves do happen. They will affect the price, but the real volume, the real action is happening during the actual trading hours. And that's when a gap fill comes into play. So pulling up the chart here, this is actually the QQQ, which is an ETF that tracks the NASDAQ. You can do this. You can do this on the NASDAQ. You can do it on the ES. You can do it on the SPY. But basically what we're looking to identify is where the market closed at on the previous day. We can see Friday the market closed there at the 463s. All right, I think you see that. 463 market was closing there. Now if we look at today's open, the market opene",
+          "locator": "Transcript character offsets 0–1100 (zero-based)",
+          "page": null,
+          "sha256": "68aaab6e67f5b7f910d8f6d71cdf3d5835479fded6946d9915f185622d8fc41a"
+        },
+        {
+          "sourceId": 302,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+          "lesson": "6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+          "excerpt": "isn't strong enough to support this move. Now, I do want to make it very clear that not every single gap will get filled that very day. They say it's like 55, 56% of the time gaps get filled that very day. And then after that, it might be a week later. It might be a month later. It could be a day later. You don't really know, but we're always aware of those gaps. Something that I always look at every morning when I wake up. We talk about this throughout the course. The gaps getting filled and the idea of the price action, right? So the market opens up and you can see what happens. We end up popping up there, popping up. And guess what? Markets now open. It's open. And look what happens. The market fills the gap, pulls back into that low. The close from Friday bouncing there. I think it tested a little bit more. But look what happened after we retested that Friday low. And we closed the gap. The market shot straight back up. So this is giving you two things to think about. It's giving you an idea for a short to the downside where your",
+          "locator": "Transcript character offsets 2110–3160 (zero-based)",
+          "page": null,
+          "sha256": "68aaab6e67f5b7f910d8f6d71cdf3d5835479fded6946d9915f185622d8fc41a"
+        },
+        {
+          "sourceId": 302,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+          "lesson": "6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+          "excerpt": "we're aware of that, you know, same thing with all of this. If the gap fill is there and I see that the trend is starting to form and give me an idea of a break to the downside like from here, for example, if I'm looking for a short from the VWAP here and I want to get this move down, well, I'm looking at this like, well, if we break to the downside here, there's a very good chance that we do what? We fill the gap. We hit that pivot point down there. So that's a real beautiful type of setup for a move down because I'm getting confidence that the trend is going to want to push down. It's going to want to get down here and fill this gap, which it ended up doing. Because as you can see, even from here, from the 260s, we still had about a 100-point move to the downside to possibly fill that gap. And well, as you see, we got down there. We filled the gap. We hit the pivot point. And then we rocketed back up. So this, again, is telling me that if we start to sell, sell, sell, we're going down. I'm short. I'm short. Well, guess what? I want to make sure that I'm taking some profit. I'm protecting my profit down here because I know that now the gap has been filled. And you can see the shor",
+          "locator": "Transcript character offsets 5530–6730 (zero-based)",
+          "page": null,
+          "sha256": "68aaab6e67f5b7f910d8f6d71cdf3d5835479fded6946d9915f185622d8fc41a"
+        },
+        {
+          "sourceId": 302,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\5. Chapter 5 - Momentum Trading\\6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+          "lesson": "6. Understanding Gap Fills (transcribed on 26-Feb-2026 08-23-58).txt",
+          "excerpt": "If you're looking here, this is the two-minute chart, the best possible entry for this break to the downside there. You've got this low there at open at the 930 to get that gap fill. Again, that 19,230 area right there is acting as kind of support and then turning into resistance. So you're really, your best bet of attack, your idea of attack would be to break this low. We get short for that move down to fill the gap down there to the 170, 160 area to hit down there to that pivot point. And as you can see as well, when you kind of get rid of all that, the low, the 15-minute opening range, remember, all this stuff plays in together, right? The 15-minute opening range, the gap fill potential, everything is working together. And that's the great part. Think about this is we can put all this stuff together. And when everything lines up beautifully, when the gap fills there, when the 15-minute range is there, when all this stuff plays out beautifully, you're going to get a lot more consistent. And you're going to really have those good like A++ setups, right? A++ setups lead to A+. Plus p",
+          "locator": "Transcript character offsets 6810–7910 (zero-based)",
+          "page": null,
+          "sha256": "68aaab6e67f5b7f910d8f6d71cdf3d5835479fded6946d9915f185622d8fc41a"
+        }
+      ]
+    },
+    {
+      "id": "sml-moving-average-context",
+      "course": "Stockmarket Lab · DTA",
+      "title": "Moving averages: context, not forecasts",
+      "status": "Unimplemented filter research",
+      "principle": "The lesson describes averages as summaries of past prices for trend and level context. It contrasts a faster-reacting exponential average with a slower simple average, while warning that an earlier response can also produce earlier false signals.",
+      "entry": "Research candidate only: evaluate a predeclared moving-average context filter alongside one fixed entry setup. An average touch or cross alone is not a complete source-backed entry strategy. Period, price input, timeframe and confirmation rule must be fixed before testing.",
+      "exit": "The source mentions averages as possible support/resistance and stop-placement context, but gives no complete mechanical exit in this lesson. A test must retain a separately defined initial invalidation, target and time exit; it cannot redraw the stop to rescue a losing trade.",
+      "risk": "No preferred average or profitable NQ/MNQ period is established. The lesson's statement about low-volatility stocks is an instructor claim, not evidence of a Nasdaq futures advantage. Existing agent filters and risk settings stay unchanged.",
+      "adaptation": "The transcript is noisy, including conflicting 15/50-day wording and muddled labels in the chart comparison. It discusses daily stock charts and short intraday examples; those periods are not automatically one-minute futures settings. Aggregation, missing-bar handling, EMA seeding, warm-up and next-bar effectiveness are unresolved lab conventions.",
+      "validation": "Freeze one comparison, its sampling and warm-up before implementing a separate experiment. Check that only completed, correctly ordered bars affect the filter and never interpolate missing prices. Evaluate costs, drawdown and rejected setups as well as trade count. The already explored last month remains exploratory; no backtest or deployment is claimed.",
+      "evidence": [
+        {
+          "sourceId": 112,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 6 - Technical Indicators\\5 - Moving Averages_m4a.txt",
+          "lesson": "5 - Moving Averages_m4a.txt",
+          "excerpt": "Moving averages in this video we are going to talk about what is a moving average how do moving averages helpless tax moving averages and moving averages in action let's get started now first and foremost what are moving averages the moving averages are that average price for stock over a set timeframe that basically help smooth out the price action for trend identification them out let me break that down and shall show you how the chart now in the situation we have a moving average right here so we have a 50 day simple moving average present on the daily chart what this means is that this line right here is representing the price for the past 15 days okay as we can changes the 20 meeting changed 10 and continue by whatever number you want let's just focus on what's in front of us in front of us we have the 50 day moving average and like you said this represents the advertise for this.Z the past 50 days now moving averages work as a level sport resistance and they also help us follow direction or showcases direction when a stock is mo",
+          "locator": "Transcript character offsets 0–1050 (zero-based)",
+          "page": null,
+          "sha256": "bdf32ca6043e83b06932ccc5f1840e0c544717f8b28cea9c6af1da7f8f025acc"
+        },
+        {
+          "sourceId": 112,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 6 - Technical Indicators\\5 - Moving Averages_m4a.txt",
+          "lesson": "5 - Moving Averages_m4a.txt",
+          "excerpt": "difference between the EMA and estimates speed the EMA known as exponential moving average moves faster than the estimate the EMA reacts fast would price changing direction but this also means that the EMA is more likely to give form signals way too early decimating move slower and it can keep your trades longer when there are quick short price situations. So here's the difference between 250 day estimate and EMA's right as you guys can see one of them is moving a lot closer which is simple moving average and the EMA which is the orange line is reacting a lot faster right so what is the best moving average to use so you have to decide what type of trader you are and identify the reason you planning using moving averages in the first place so it basic",
+          "locator": "Transcript character offsets 2380–3140 (zero-based)",
+          "page": null,
+          "sha256": "bdf32ca6043e83b06932ccc5f1840e0c544717f8b28cea9c6af1da7f8f025acc"
+        },
+        {
+          "sourceId": 112,
+          "path": "C:\\Users\\peter\\Desktop\\JAN\\SML TO AUDIO\\STOCKMARKETLAB\\DTA - Transcribed\\Module A - Building the Foundation\\Part 6 - Technical Indicators\\5 - Moving Averages_m4a.txt",
+          "lesson": "5 - Moving Averages_m4a.txt",
+          "excerpt": "owing 9 to 2050 and the 20 to 50 in the charger morsel the long term nine the 20 or more short-term now I primarily use this on a daily and the only thing I use on an intraday is godliness you move forward is denied and possibly may be the 20 and that's only on meeting the five minute I don't go and and and you know my moving averages around but once we do get to the lesson I will show your chart showcasing where I use each moving average and how it implemented into my trading now keynote about moving averages moving averages work best in low volatility stocks will be averages have meaning because they are used by so many traders and moving averages are the average of past high status of a character on predictors they are not going to predict what's going to happen but they will showcase our ski levels so that's always moving averages with that being said as move forward you guys and see",
+          "locator": "Transcript character offsets 3220–4120 (zero-based)",
+          "page": null,
+          "sha256": "bdf32ca6043e83b06932ccc5f1840e0c544717f8b28cea9c6af1da7f8f025acc"
+        }
+      ]
+    },
+    {
+      "id": "opf-morning-map",
+      "course": "OnlyPropFirms · The 2-Hour Trading Day",
+      "title": "Morning map before the first entry",
+      "status": "Source-linked preparation guide",
+      "principle": "The morning lesson starts with the economic calendar, overnight movement and daily-chart context, then reviews other markets, pivot/VWAP areas, the potential cash gap and conditional paths to nearby targets. Preparation precedes choosing an entry.",
+      "entry": "Preparation sequence: verify event times and data coverage; mark available same-instrument levels; write a bullish and bearish conditional path with invalidation; wait for the chosen setup to complete. In the opening-range example, the first 09:30–09:45 ET candle must finish before that range is used. This does not restrict the separate overnight experiments.",
+      "exit": "Premark plausible targets and the point where the idea fails. The instructor waits through the example's scheduled release instead of chasing an earlier missed move. The lesson does not define a universal news blackout duration, stop distance or exit algorithm; none is added to execution.",
+      "risk": "The lesson's micro-contract counts, daily loss examples and income aspirations are not sizing instructions or expected daily profit. A separate OPF risk lesson asserts a tiny chance of an account deficit without evidence. That probability and its broker-liquidation reassurance are not adopted: CFTC and NFA guidance explain that futures losses can exceed the initial investment or expected commitment (official links below).",
+      "adaptation": "The August 13 event times and chart prices are historical course examples, not today's calendar. The desk has delayed NQ/MNQ references and a partial BLS/BEA calendar; daily Treasury observations do not replace live DXY/ES quotes or a verified daily-trend/pivot feed. No cross-market direction, catalyst effect or news-safe trading window is inferred when those inputs are absent. Existing checklist answers and active agent windows remain unchanged.",
+      "validation": "Before the 08:00 and 09:15 brief reviews, check source age, missing session minutes and unavailable event coverage. An incomplete calendar is not an all-clear. A future event-window filter needs frozen release timestamps, revision handling and a separately versioned test; do not retroactively edit the paper journal or use the course's predicted chart outcome as validation.",
+      "evidence": [
+        {
+          "sourceId": 285,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\11. Chapter 11 - The Morning Game-Plan\\10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "lesson": "10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "excerpt": "first step every morning when you wake up and you get ready for the market to open, you want to check out the economic calendar. We're going to look at the economic calendar here. We can see today is August 13th, right? August 13th. What do we got going on today? We've got some PPI numbers, some inflation, numbers coming out there at 830. We've got 855 numbers and then nothing really else for the rest of the day. So the big numbers are going to be those 830 numbers. Luckily for us, we don't normally start trading until about 9 a.m. till 930. So these numbers won't really be that big of an issue for us, but hopefully it'll get the market moving. So they're on the onlyproffirms.com website. We've got the free economic calendar. So that's the first thing I'm going to do when I wake up in the morning just to get an idea of what is in store. So I want to see if there's 945 numbers. Are there 10 o'clock numbers? What should I be looking out for? Is there an FOMC meeting? Is there a major eve",
+          "locator": "Transcript character offsets 523–1523 (zero-based)",
+          "page": null,
+          "sha256": "8322829f9dac5715bfc066229d6bd6560ecf473d144315799da29e8b7bbe86f4"
+        },
+        {
+          "sourceId": 285,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\11. Chapter 11 - The Morning Game-Plan\\10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "lesson": "10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "excerpt": "pared for the market open so now that we've identified the daily chart we're going to take a look at the other markets here we're looking at the dollar dxy dxy is the dollar index it's showing us what the dollar is kind of doing with the overall trends against the rest of the market and other currencies out there right now the dollar kind of breaking back to the upside here this overnight move kind of very similar to the nasdaq move we got numbers coming out here at 8 30 so that might be kind of why the market's just kind of you know in this point where we're in the middle of this range and the dollar is also trying to decide which way it's going to go so the dollar right now pulling back but kind of looking very similar to the nasdaq if we look at the es here very similar setup here as well the es the high 5400 pulling back there to the 5370s and right now kind of in the middle of that range as well and a little to the upside but still very similar charts for everything so everything is kind of looking very similar i think those numbers at 8 30 are going to kind of keep the market where it's at for now so let's pull the nasdaq here again we've gone through the fourth check which is kind of looking at the rest of the market get an",
+          "locator": "Transcript character offsets 5250–6500 (zero-based)",
+          "page": null,
+          "sha256": "8322829f9dac5715bfc066229d6bd6560ecf473d144315799da29e8b7bbe86f4"
+        },
+        {
+          "sourceId": 285,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\11. Chapter 11 - The Morning Game-Plan\\10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "lesson": "10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "excerpt": "problem is with these numbers coming out anything could happen from here so i'm not taking trades you know at least until after these numbers come out being patient waiting watching getting ready for the market open remember the worst thing you can do is rush into a trade sometimes the best thing is kind of missing out on an entry and then being forced to like wait for that next setup that sometimes it really does save you because maybe that first entry you want to take you don't take it because it's not the right setup and then it ends up being a chop or it ends up you know doing a fake out or vice versa so i'm not taking trades you know at least until after these numbers come out being patient waiting waiting for these numbers to come out so sometimes it plays in your favor when you don't take an entry because you're like well i missed the entry like on this setup here like do i really want to get long now after i kind of missed this",
+          "locator": "Transcript character offsets 12708–13658 (zero-based)",
+          "page": null,
+          "sha256": "8322829f9dac5715bfc066229d6bd6560ecf473d144315799da29e8b7bbe86f4"
+        },
+        {
+          "sourceId": 285,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\11. Chapter 11 - The Morning Game-Plan\\10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "lesson": "10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "excerpt": "ed i've got this all mapped out and then i'm waiting for that first 15 minute candle once the market opens i'm looking to identify that first 15 minute candle like yesterday you know that first 15 minute candle 9 30 the market opens at 9 45 you get your first 15 minute candle and then you're ready to go down to the market and you're ready to go down to the market and you're ready to go down to the market and you're ready to go down to the market 15 minute candle to close and then you look for an opportunity to take a trade based on the 15 minute opening range setup so we have all of our levels we have everything prepared we've got a pretty good idea of what the price action is doing we've got these numbers coming out in two minutes and now it's just sitting back and waiting and being patient and you know i think there's nothing wrong with just waiting for the market to open sometimes it's even better to not start trading until like you know 9 45 10 a.m taking it slow remember we're not",
+          "locator": "Transcript character offsets 16500–17500 (zero-based)",
+          "page": null,
+          "sha256": "8322829f9dac5715bfc066229d6bd6560ecf473d144315799da29e8b7bbe86f4"
+        },
+        {
+          "sourceId": 285,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\11. Chapter 11 - The Morning Game-Plan\\10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "lesson": "10 Step Morning Game Plan (transcribed on 26-Feb-2026 10-42-51).txt",
+          "excerpt": "start small, start small, start with the micros, one micro, two micros. Start very small. Make your losses like $100 a day. Start with the micros and just find consistency. I cannot stress enough with you guys how important it is just to try to find that consistency, even in small winners. You know, $50, $20, $10 a day. Do that consistently for a month, two months, three months. Build on top of that. Build those good habits, build those habits of cutting off losers. The worst thing you can do is trade too large. If you trade too large, you're not able to cut off the losers because you can't, I can't accept that you have to cut off a $5,000 loss. That hurts. If you're a new trader, you don't want to go through that. So trade small, look for small opportunities, get in, get out, and then walk away, be done, focus on that first two or three hours of the day and then be done, baby. Get on th",
+          "locator": "Transcript character offsets 20264–21164 (zero-based)",
+          "page": null,
+          "sha256": "8322829f9dac5715bfc066229d6bd6560ecf473d144315799da29e8b7bbe86f4"
+        },
+        {
+          "sourceId": 316,
+          "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OnlyPropFirms - The 2-Hour Trading Day\\8. Chapter 8 - Risk Management and Trading Psychology\\2. How to Manage Risk (transcribed on 26-Feb-2026 09-07-09).txt",
+          "lesson": "2. How to Manage Risk (transcribed on 26-Feb-2026 09-07-09).txt",
+          "excerpt": "One of the biggest misconceptions when it comes to futures is that you're going to lose everything in your account if you go into the red. Well, let's be honest, most of the brokers today, they're going to cut you off before you get to a point where you're going to lose everything. I will be honest, there is a very small chance that if there is some massive news or something going on, there is a possibility that you know your account could go below your zero balance, right? It has happened. There are stories of traders out there that are going to lose everything. There are stories of traders out there who have basically lost more than they had in their account. But that I think is a very small percentage like, you know, one in a million chance that that happens because a lot of the brokers today, they're going to cut you off pretty much right before you know you go into the zero or into the red. There's also you know, margin requirements as well. So you're not a lot of trade, you know,",
+          "locator": "Transcript character offsets 0–1000 (zero-based)",
+          "page": null,
+          "sha256": "caba175f6ef2d812fdbc1017ad1c44ca480ffeb6822f3e590a47b1b1d5a55b0b"
+        }
+      ],
+      "references": [
+        {
+          "title": "CFTC · Basics of Futures Trading",
+          "url": "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm",
+          "note": "Independent risk context: losses can exceed the initial investment. Checked November 4, 2026."
+        },
+        {
+          "title": "NFA · Investor Best Practices",
+          "url": "https://www.nfa.futures.org/investors/investor-resources/files/investor-best-practices.html",
+          "note": "Independent risk context: leverage can create obligations above the amount expected to be committed. Checked November 4, 2026."
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "course": "AlgoTrading101 / AT101 Algorithmic Trading Immersive Course",
+      "documents": 188
+    },
+    {
+      "course": "DTA - Transcribed",
+      "documents": 136
+    },
+    {
+      "course": "AlgoTrading101 / PT101 Practical Python for Finance & Trading Masterclass",
+      "documents": 109
+    },
+    {
+      "course": "OnlyPropFirms - The 2-Hour Trading Day",
+      "documents": 53
+    },
+    {
+      "course": "AlgoTrading101 - BF101 Bond Futures",
+      "documents": 45
+    },
+    {
+      "course": "Trading Accelerator",
+      "documents": 41
+    },
+    {
+      "course": "OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos",
+      "documents": 31
+    },
+    {
+      "course": "Robot Wealth - Trade Like A Quant Bootcamp",
+      "documents": 20
+    },
+    {
+      "course": "Day Trading Accelerator",
+      "documents": 14
+    },
+    {
+      "course": "Warrior Pro Trading Course",
+      "documents": 13
+    },
+    {
+      "course": "Tori Trades V2 Learn To Trade",
+      "documents": 11
+    },
+    {
+      "course": "(root)",
+      "documents": 2
+    },
+    {
+      "course": "Cammy Capital - Volume Profile Trading",
+      "documents": 2
+    },
+    {
+      "course": "AlgoTrading101",
+      "documents": 1
+    },
+    {
+      "course": "GreckoThe1 - Art Of Trading",
+      "documents": 1
+    }
+  ],
+  "researchGaps": [
+    {
+      "sourceId": 225,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Robot Wealth - Trade Like A Quant Bootcamp\\1 - Seeing the Market for What it Really is\\09. Trading Too Big - Sizing and Volatility Trade-Offs.txt",
+      "sha256": "37c325bf30a7fc951bafc3f70b98d3fa6d0654f73c4d3964f96bc53813d52551",
+      "reason": "The file named Trading Too Big - Sizing and Volatility Trade-Offs contains promotional text and a no-content marker, not the lesson. No sizing rule was inferred from its title. Research-methodology and portfolio concepts were separately reviewed from the course PDFs; the specific missing lesson remains unavailable."
+    }
+  ],
+  "note": "667 documents indexed in the existing library. Selected actual SML, OPF and Tori transcripts and OrderFlows and Robot Wealth PDF pages were revisited, including SML reward/risk, journaling, level context, VWAP coverage, structural exits, gap context and moving averages; OPF replay, entry timing, premarked targets, gap-fill confirmation, the morning game plan and unsupported risk claims; and Robot Wealth hypothesis testing and portfolio constraints. Counts describe indexed coverage, not a claim that every page was re-reviewed tonight. Course statements are educational evidence, not verified profitability. Other courses remain in the existing 53-agent catalog and research backlog."
+}

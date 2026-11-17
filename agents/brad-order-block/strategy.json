@@ -1,0 +1,62 @@
+{
+  "id": "brad-order-block",
+  "name": "Order Blocks Strategy",
+  "course": "Trading Accelerator — Brad Goh",
+  "kind": "context",
+  "status": "blocked",
+  "blockedReason": "Available text does not contain the exact order-block entry, invalidation and management rules.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Order Blocks Strategy",
+    "setup": "Week 3 explicitly names this strategy alongside premium/discount, order flow, kill zones, liquidity, imbalances and flip zones.",
+    "entry": "The available PDF does not define the qualifying block, confirmation, entry order or timing.",
+    "exit": "Stop, invalidation and profit-taking rules are not supplied in the available overview.",
+    "risk": "Apply only the general written instruction to define risk and calculate size; no course-specific number can be recovered.",
+    "gaps": "Needs the actual strategy lesson transcript/video to become a rulebook.",
+    "refs": [
+      {
+        "id": 212,
+        "term": "Order Blocks Strategy",
+        "pages": null
+      },
+      {
+        "id": 214,
+        "term": "calculator",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Week 4 says to set risk per trade, position size and capital allocation. Its action steps explicitly require sticking to the chosen risk and using a position-size calculator before entering.",
+    "The PDFs call for paper trading and including risk parameters in a written plan.",
+    "No reliable numerical per-trade risk percentage, daily limit, stop-placement rule or fixed target for the main strategies was found in these PDFs."
+  ],
+  "courseGaps": "It would be misleading to fill the gaps using generic smart-money-concept rules: a course name and a topic list do not establish the instructor’s actual method.",
+  "evidence": [
+    {
+      "id": 212,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Trading Accelerator\\4. Week 3_ Market Mechanics\\1. Week 3- Developing Your Institutional Edge.pdf",
+      "pages": null,
+      "term": "Order Blocks Strategy"
+    },
+    {
+      "id": 214,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\Trading Accelerator\\5. Week 4_ Risk Management\\13. Week 4- Action Steps.pdf",
+      "pages": null,
+      "term": "calculator"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

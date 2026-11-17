@@ -1,0 +1,18 @@
+{
+  "selectedAt": "2026-11-04T04:46:11.6503597Z",
+  "primary": "Flag Outside OR",
+  "primaryDevelopment": {
+    "trades": 17,
+    "net": 2162.5,
+    "drawdown": 407
+  },
+  "secondary": "Double Turn Break",
+  "secondaryDevelopment": {
+    "trades": 12,
+    "net": 413,
+    "drawdown": 398
+  },
+  "notPromoted": "Prior Day Retest: +664, drawdown 58, only two trades; too sparse to support ranking.",
+  "classification": "Exploratory same-month selection, no parameter changes",
+  "checks": "Primary: later half, full month, $2/side plus 2 and 4 ticks, high fill detail, reconciled CSV. Secondary: later half first; promote further only if positive and within drawdown."
+}

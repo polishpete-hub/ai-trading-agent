@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "created": "2026-11-03",
+  "objective": "Test course-derived Nasdaq strategies for positive net results under the requested paper account constraints.",
+  "capital": 50000,
+  "drawdownLimit": 2000,
+  "drawdownInterpretation": "Trailing highest equity by $2,000, confirmed by the user's latest instruction: actually make it trailing.",
+  "riskPercent": 0.2,
+  "initialRiskDollars": 100,
+  "maxContracts": 1,
+  "maxEntriesPerDay": 4,
+  "dailyEquityLossHaltPercent": 1,
+  "costs": {"commissionPerContractPerSide":1,"marketAndStopSlippageTicks":1,"marginPercent":5},
+  "universe": ["MNQ1!","NQ1!"],
+  "timeframe": "1 minute, standard candles, electronic trading hours, back adjustment off",
+  "discovery": {"from":"2025-11-03","through":"2026-06-30","timezone":"America/New_York"},
+  "validation": {"from":"2026-07-01","through":"2026-11-03","timezone":"America/New_York"},
+  "candidateSet": ["Opening Range","Flag Breakout","VWAP Reclaim","Gap Fill","Yellow Line"],
+  "selection": "Compare all five MNQ candidates on discovery first. Record every attempt. Freeze selection before viewing its validation result. Check NQ separately; do not pool the two accounts.",
+  "acceptance": "Positive net P/L and profit factor above 1 in both periods, drawdown below $2,000, and adequate trade count. A small sample is inconclusive. No guarantee of future profitability.",
+  "limitations": [
+    "The prior $10,000 full-year aggregate reports were already observed for Opening Range and Flag Breakout, so the later window is not a completely unseen dataset.",
+    "Native fills follow TradingView's broker emulator, rather than the local simulator's stop-first OHLC policy.",
+    "Risk uses the signal-close estimate; a gap before the next open can change realized risk. Drawdown liquidations can overshoot on gaps or slippage.",
+    "Continuous futures and standard bars omit real queue priority and contract roll execution.",
+    "This research harness sends no alerts, webhooks or broker orders and does not change the existing local forward portfolios."
+  ]
+}

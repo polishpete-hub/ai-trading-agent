@@ -1,0 +1,65 @@
+{
+  "id": "of-liquidity-void",
+  "name": "Liquidity-void acceleration",
+  "course": "OrderFlows — Mike Valtos Summer Program 2025",
+  "kind": "context",
+  "status": "blocked",
+  "blockedReason": "Resolve resting-book liquidity versus executed-volume voids, detection thresholds, and an executable stop model.",
+  "requiredFeatures": [],
+  "parameters": {},
+  "market": "intraday",
+  "timeframeMinutes": 1,
+  "source": {
+    "name": "Liquidity-void acceleration",
+    "setup": "Price accelerates into an area of very sparse liquidity/traded volume.",
+    "entry": "The lesson describes following the acceleration in the direction of the breakout.",
+    "exit": "Continuation is expected until liquidity appears. Stops should be outside the void rather than within it; the appropriate side depends on trade direction.",
+    "risk": "The course flags elevated slippage risk. Its example prices are illustrations, not reusable offsets.",
+    "gaps": "Resting-order liquidity and low executed volume are not identical measurements; the lecture uses both descriptions and needs a precise data definition before coding.",
+    "refs": [
+      {
+        "id": 251,
+        "term": "Breakout Entries",
+        "pages": null
+      },
+      {
+        "id": 251,
+        "term": "Stop Placement",
+        "pages": null
+      }
+    ]
+  },
+  "courseRisk": [
+    "Day 5 places the stop beyond the volume-tipping-point extreme. Day 13’s generic template puts the stop beyond the trigger-bar extreme and takes profit at the next consolidation area; that template is not an explicit stop prescription for every named pattern.",
+    "Day 2 transcript states the instructor’s usual imbalance comparison is 400%, or 4:1, around timestamp 28:19. It is a preferred setting, not a universal market constant.",
+    "Day 13’s slides offer illustrative goals such as 2:1 reward/risk, 55% wins and 1% risk. The spoken lesson explicitly says he does not always shoot for 2:1. Treat the slide numbers as example objectives, not his mandatory trade rules.",
+    "The training process proposes concentrating on one or two liquid markets, replay testing 100–500 trades over 6–12 months, then small-scale execution. Day 15 asks for at least 250 trades, more for scalping.",
+    "Day 12 warns about stop placement inside liquidity voids. Session 15 prefers waiting for completed information rather than entering one tick early on a still-changing footprint.",
+    "There is no single numerical position-sizing or daily-loss policy covering the whole program."
+  ],
+  "courseGaps": "Some terms and settings are inconsistent or experimental. Day 8 reverses its positive/negative skew labels within the deck; use the actual location of volume instead. Day 15 discusses testing two ticks over two bars versus one tick over five bars; neither should silently become a universal confirmation rule.",
+  "evidence": [
+    {
+      "id": 251,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos\\Pdfs\\Day 12 - Summer 2025 Slide Deck.pdf",
+      "pages": null,
+      "term": "Breakout Entries"
+    },
+    {
+      "id": 251,
+      "path": "C:\\Users\\peter\\Documents\\MEGA downloads\\OrderFlows - 10 Weeks Summer Program 2025 - Mike Valtos\\Pdfs\\Day 12 - Summer 2025 Slide Deck.pdf",
+      "pages": null,
+      "term": "Stop Placement"
+    }
+  ],
+  "labAssumptions": [
+    "Paper simulation only. No broker connection or real orders.",
+    "Closed-bar decisions execute at the next available bar open; this is a lab timing choice.",
+    "Each account starts with $10,000 of virtual equity. Defaults are engineering limits, not course prescriptions.",
+    "0.25% equity planned stop risk per new trade; 1% daily loss halt; 1% total planned stop risk. Securities use a 1x gross cap; futures use a one-contract and 20%-margin cap.",
+    "1 basis point adverse slippage and 1 basis point commission per side. These are placeholders, not calibrated costs.",
+    "Intraday positions flatten at the last supplied session bar; missing closing bars can leave overnight gap exposure.",
+    "Discretionary features must come from dated external observations. No chart/tape detection is inferred from OHLC alone.",
+    "Except for explicit source exits, supplied stop/target prices are required; no profit multiple is silently invented."
+  ]
+}

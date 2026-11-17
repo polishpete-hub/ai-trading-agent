@@ -1,0 +1,107 @@
+Here’s the updated prompt, expanding it into a **morning trading desk with briefings, news, and market-moving social updates**:
+
+```text
+Act as a senior software engineer, trading-platform product designer, and quantitative research engineer. Improve my existing Nasdaq Strategy Lab in:
+
+C:\Users\peter\Documents\ChatGPT\AI Trading Agent\strategy-agents
+
+Inspect the implementation, README, applicable AGENTS.md instructions, tests, and saved results before making changes. Build on the existing application.
+
+PRODUCT GOAL
+
+Turn this into a practical morning trading companion for NQ/MNQ traders, supported by trustworthy strategy research and paper trading.
+
+A trader opening the dashboard should quickly understand:
+- What happened overnight?
+- What could move the market this morning?
+- Which economic releases, headlines, or public statements need attention?
+- What price levels and conditional scenarios should they watch?
+- What are the strategy agents seeing, and why are they acting or waiting?
+
+1. MORNING BRIEF
+
+Create a dedicated “Morning Desk” as the main landing view.
+
+Provide a dated, source-linked morning briefing with:
+- Overnight and premarket market summary.
+- Prior-session high, low, and close; overnight high/low; opening gap; and other supported reference levels.
+- Major Nasdaq company earnings and relevant sector developments.
+- Relevant context from Treasury yields, the dollar, volatility, and other markets when reliable data is available.
+- Today’s economic calendar, release times, and major scheduled speeches.
+- The most important developments since the previous session.
+- Conditional bullish, bearish, and range scenarios with observable triggers and invalidation levels.
+
+Clearly distinguish reported facts, calculated observations, and interpretation. Every price level must have a defined session and data source.
+
+Make briefing time configurable, with an initial brief around 8:00 a.m. and a pre-open refresh around 9:15 a.m. America/New_York. Handle daylight saving time correctly. Show when each brief was generated and what changed.
+
+2. NEWS AND MARKET-MOVING SOCIAL POSTS
+
+Add an updating news and public-statements feed focused on developments relevant to Nasdaq futures.
+
+Include:
+- Economic releases, Federal Reserve announcements, and major policy changes.
+- Tariffs, trade restrictions, geopolitical developments, and major technology-company news.
+- Donald Trump’s posts on Truth Social, posts on X where available, and relevant official statements.
+- Other policymakers and official accounts when materially relevant.
+
+Use supported APIs, licensed feeds, official sources, or permitted public access. Never invent access to a feed or bypass access restrictions.
+
+Each item should show:
+- Source and direct link.
+- Publication time and ingestion time.
+- A concise summary.
+- Why it may matter to NQ/MNQ.
+- Whether it is an original statement, secondary report, correction, or unverified claim.
+
+Verify account identity and preserve context, including whether a post is a repost or quotes someone else. Treat social posts as statements by their author, not independently established facts.
+
+Deduplicate repeated coverage, group related developments, and track corrections. Avoid declaring that a headline caused a price move without evidence.
+
+3. MORNING WORKFLOW AND ALERTS
+
+Organize the trader’s workflow into:
+- Before the open: briefing, calendar, important levels, and preparation checklist.
+- Approaching a release: countdown and configurable reminders.
+- During the session: relevant news updates, significant level crossings, and strategy decisions.
+
+Provide configurable in-app alerts with relevance filters, severity, quiet periods, and duplicate suppression. Clearly distinguish scheduled events from unexpected headlines.
+
+Keep an accessible “What changed?” timeline so traders can catch up quickly. Present scenarios as decision support; do not promise returns or force trade recommendations.
+
+4. STRATEGY AND RESEARCH IMPROVEMENTS
+
+Explain why each agent is trading, waiting, blocked, or rejecting a setup. Show passed and failed conditions.
+
+Investigate documented zero-fill samples. Display candidate counts, rejection reasons, required risk, available budget, and margin constraints. Do not loosen risk limits to manufacture trades.
+
+Keep forward paper trading, local historical simulations, and TradingView results separate, with their own assumptions and dates.
+
+Audit fill timing, fees, slippage, sizing, stops, targets, and drawdown calculations. Preserve reproducible experiments and distinguish exploratory results from untouched validation.
+
+5. RELIABILITY AND PRESENTATION
+
+Create a polished, responsive dashboard with clear hierarchy, readable charts, accessible contrast, and useful filters.
+
+Show source timestamps and freshness separately for prices, news, calendar data, and social posts. Never label delayed prices as live. Clearly mark missing, stale, or unavailable information.
+
+Review feed failures, restart recovery, duplicate processing, persistence, timezone handling, and pause/resume behavior. If AI summarizes content, retain source links, defend against instructions embedded in external content, and provide a useful fallback when summarization fails.
+
+Keep provider credentials server-side. Make missing integrations and any required paid services explicit.
+
+6. PRESERVE EXISTING BOUNDARIES
+
+Keep order execution paper-only and NQ/MNQ-only. Other markets provide context.
+
+Preserve existing results and risk settings. Changes affecting strategy or execution require a new run. Keep footprint-dependent strategies blocked without valid inputs.
+
+Do not fabricate prices, news, social posts, economic figures, trades, or performance.
+
+DELIVERY
+
+First identify verified defects, existing capabilities, and missing integrations. Then implement the highest-value improvements in manageable stages.
+
+Validate material behavior with targeted tests and inspect the complete morning workflow in a browser. Update setup documentation.
+
+Finish with what changed, what was verified, which integrations still need configuration, and the next three priorities. Do not stop after an audit or plan.
+```

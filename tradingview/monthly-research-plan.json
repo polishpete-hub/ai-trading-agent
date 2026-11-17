@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "userConstraints": {"capital":50000,"trailingDrawdown":2000,"symbols":["NQ","MNQ"],"periodFrom":"2026-10-03","periodThrough":"2026-11-03","desiredDailyProfit":200,"desiredFrequency":"Multiple trades per day"},
+  "settings": {"riskPerTrade":100,"maximumMNQContracts":5,"maximumNQContracts":1,"maximumDailyTrades":8,"minimumBarsBetweenSignals":5,"dailyLossHalt":300,"entrySessionET":"09:30-15:30","targetR":2,"commissionPerContractPerSide":1,"slippageTicks":1,"marginPercent":5},
+  "development": {"from":"2026-10-03","through":"2026-10-18"},
+  "validation": {"from":"2026-10-19","through":"2026-11-03"},
+  "candidateSet": ["Opening Range","Flag Breakout","VWAP Reclaim","Gap Fill","Yellow Line","Trend Pullback","VWAP + Trend"],
+  "protocol": [
+    "All new backtests must stay inside the user's last-month window. Earlier annual results remain archived, not part of the current test claim.",
+    "Compare the declared candidate set on the development half first; record every result, including failures.",
+    "Freeze candidate selection before inspecting its validation result. Both halves are too short to establish a durable edge.",
+    "Record actual trades per weekday and net P/L per weekday, including zero-trade days. $200 per day is a target rather than guaranteed income.",
+    "Reject a candidate that breaches the $2,000 trailing limit. Native risk liquidation may overshoot because of gaps or slippage.",
+    "Do not force trades to meet a frequency target. New signals require their declared technical conditions.",
+    "The extended session, variable contract sizing, EMA9 pullback and combined VWAP/Trend hypotheses are research adaptations, not exact original course rules."
+  ]
+}
