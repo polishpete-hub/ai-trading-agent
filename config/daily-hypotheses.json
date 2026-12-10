@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "registeredAt": "2026-12-10",
+  "purpose": "Pre-registered tests of published Nasdaq-100 effects on long daily history. Committed before any data was fetched. Rules, parameters, costs and gates are fixed here; a change is a new trial.",
+  "disclosure": "The person running these tests already knows, in general terms, how US equities behaved since 1985. Hypotheses were chosen from the published literature, not from this data, but that prior knowledge is a form of look-ahead that no procedure can remove. The post-publication holdout is the main defence.",
+  "data": {
+    "index": "^NDX",
+    "riskFree": "^IRX",
+    "source": "Yahoo Finance daily history, the same provider as the minute bars",
+    "returnBasis": "Excess return: Nasdaq-100 price return minus the 13-week T-bill rate. Dividends are ignored, which understates long returns by roughly 1% a year. This approximates a fully collateralized NQ futures position, which earns the index excess return.",
+    "qualityRule": "A day's open is unusable if it equals the previous close exactly or open, high, low and close are all equal. Strategies that need opens start in the first calendar year with under 5% unusable opens and run from there."
+  },
+  "execution": {
+    "signalLagDays": 1,
+    "basis": "A signal computed from the close of day t sets the position held from the close of day t+1. Overnight positions enter at the close and exit at the next open.",
+    "costScenarios": [
+      {"id": "base", "label": "Base: 1 bp per side", "bpsPerSide": 1},
+      {"id": "stress-2x", "label": "Stress: 2 bp per side", "bpsPerSide": 2},
+      {"id": "stress-3x", "label": "Stress: 3 bp per side", "bpsPerSide": 3}
+    ],
+    "costBasis": "Today one NQ round trip costs about 0.5 bp of notional (one tick plus fees). 1 bp per side is deliberately conservative for wider historical spreads."
+  },
+  "hypotheses": [
+    {"id": "d-buy-hold", "name": "Buy and hold", "rule": "Always long one unit of notional.", "source": "Equity risk premium; Mehra and Prescott, The Equity Premium: A Puzzle, 1985", "publishedYear": 1985},
+    {"id": "d-tsmom-ls", "name": "Time-series momentum, long/short", "rule": "At each month end, long if the trailing 12-month excess return is positive, otherwise short. Held for the next month.", "source": "Moskowitz, Ooi and Pedersen, Time Series Momentum, Journal of Financial Economics 2012", "publishedYear": 2012},
+    {"id": "d-tsmom-lf", "name": "Time-series momentum, long/flat", "rule": "As d-tsmom-ls, but flat instead of short.", "source": "Common practitioner variant of Moskowitz, Ooi and Pedersen 2012", "publishedYear": 2012},
+    {"id": "d-sma10m", "name": "10-month moving average", "rule": "At each month end, long if the close is above its 10-month simple moving average of month-end closes, otherwise flat.", "source": "Faber, A Quantitative Approach to Tactical Asset Allocation, 2007", "publishedYear": 2007},
+    {"id": "d-overnight", "name": "Overnight only", "rule": "Long from each close to the next open; flat during the trading day.", "source": "Cliff, Cooper and Gulen, Return Differences between Trading and Non-trading Hours: Like Night and Day, 2008", "publishedYear": 2008},
+    {"id": "d-turn-of-month", "name": "Turn of the month", "rule": "Long from the close of the second-to-last trading day of the month to the close of the third trading day of the next month; otherwise flat.", "source": "Lakonishok and Smidt, Are Seasonal Anomalies Real? A Ninety-Year Perspective, Review of Financial Studies 1988", "publishedYear": 1988}
+  ],
+  "untestable": [
+    {"id": "intraday-momentum", "reason": "Gao, Han, Li and Zhou (2018) intraday momentum needs years of 30-minute bars; the provider keeps about 60 days."},
+    {"id": "pre-fomc-drift", "reason": "Lucca and Moench (2015) needs a historical FOMC announcement calendar that is not in this project."}
+  ],
+  "gates": {
+    "minTStat": 3.0,
+    "minDeflatedSharpeProbability": 0.95,
+    "bootstrapLowerBoundAboveZero": true,
+    "positiveAtStress": "stress-2x",
+    "positiveInBothHalves": true,
+    "positivePostPublication": true,
+    "minPostPublicationYears": 10
+  },
+  "trialAccounting": "Every hypothesis above is one trial, added to the 36 already counted for the intraday study. The deflated Sharpe benchmark uses the combined total.",
+  "bootstrap": {"resamples": 5000, "confidence": 0.95, "seed": 20261210, "blockLength": 20},
+  "tradingDaysPerYear": 252
+}
