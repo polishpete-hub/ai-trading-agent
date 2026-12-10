@@ -45,6 +45,17 @@ First result (December 2026): no effect passed. Buy and hold, long/flat time-ser
 
 The first attempt silently received quarterly bars, because the provider downsamples `range=max` requests. That run was discarded, not counted as evidence, and the loader now rejects non-daily data.
 
+## Day-trading replication
+
+`npm run research:intraday` replicates two published day-trading strategies on about two years of hourly QQQ bars: last-half-hour momentum (Gao, Han, Li and Zhou, 2018) and noise-band momentum (Zarattini, Aziz and Barbon, 2024). The rules, costs and gates were committed in `config/intraday-replications.json` (commit 06b3c8d) before any hourly data was fetched. Nearly all of the sample postdates both papers, so this is an out-of-sample replication. It is judged at one-sided 5% significance, Bonferroni-corrected for two tests (t of at least 1.96), plus positive at doubled costs and positive in both halves.
+
+First result (December 2026, 730 days): neither replicated.
+
+- Last-half-hour momentum lost 6.8% a year after costs (t = -2.66). Before costs it was about flat; trading twice a day at 1 bp per side costs about 5% a year.
+- Noise-band momentum earned 4.5% a year (Sharpe 0.49, t = 0.83). It was positive in both halves and at doubled costs but is not statistically distinguishable from zero; the 95% interval is -4.7% to +15.4% a year.
+
+Per the pre-registration, no parameter was changed and no further variant of either strategy will be tested on this sample. A forward record, added after the results, counts only days after 2026-12-09 and is reviewed at 250 forward days.
+
 ## Corrections after review
 
 An independent review on 2026-12-10 found no formula errors. It did find these defects, all now fixed:

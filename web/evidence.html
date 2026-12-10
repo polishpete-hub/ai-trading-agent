@@ -61,6 +61,27 @@ function daily(d){
   if(d.untestable?.length)box.append($('p',{},'Not testable with this data: '+d.untestable.map(u=>u.id+' ('+u.reason+')').join(' ')));
   return box;
 }
+function intraday(d){
+  const labels={replicated:'Replicated','not-replicated':'Not replicated'},any=d.results.some(r=>r.verdict==='replicated');
+  const box=$('section',{class:'card'},$('div',{class:'head'},$('div',{},$('div',{class:'eyebrow'},'DAY-TRADING REPLICATION · PRE-REGISTERED'),$('h2',{},'Two published day-trading strategies, '+d.sample.from+' to '+d.sample.to)),
+    $('span',{class:'pill '+(any?'candidate':'reject')},d.results.filter(r=>r.verdict==='replicated').length+' of '+d.results.length+' replicated')));
+  box.append($('p',{},'Rules fixed before any hourly data was fetched, then run once on '+d.sample.days+' days of hourly QQQ bars, nearly all after both papers were published. Positions are flat overnight; returns are net of 1 bp per side on one unit of notional.'));
+  if(!d.current)box.append($('div',{class:'notice'},'The pre-registration file changed after this report was built. Treat it as historical.'));
+  box.append($('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},...['Strategy','Return / yr','Volatility','Sharpe','t-stat (needs 1.96)','At 2x costs / yr','First / second half','Max drawdown','Result'].map((h,i)=>$('th',{class:i?'num':''},h)))),
+    $('tbody',{},d.results.map(r=>$('tr',{},$('td',{},$('b',{},r.name),$('br'),$('small',{style:'color:#8794a5'},r.source)),
+      $('td',{class:'num '+tone(r.annualReturn)},pct(r.annualReturn)),$('td',{class:'num'},pct(r.annualVol)),$('td',{class:'num'},num(r.sharpeAnnualized)),$('td',{class:'num'},num(r.tStat)),
+      $('td',{class:'num '+tone(r.costSensitivity.at(-1).annualReturn)},pct(r.costSensitivity.at(-1).annualReturn)),$('td',{class:'num'},r.gates[2].observed.map(pct).join(' / ')),
+      $('td',{class:'num neg'},pct(r.maxDrawdown)),$('td',{class:'num '+(r.verdict==='replicated'?'pass':'fail')},labels[r.verdict])))))));
+  for(const r of d.results){
+    const c=r.oneContract,f=r.forward,ci=r.annualizedInterval;
+    box.append($('p',{},$('b',{},r.name+'. '),(ci?'95% interval on annual return: '+pct(ci.lower)+' to '+pct(ci.upper)+'. ':'')+
+      (c?'One MNQ contract on a $'+d.account.equity.toLocaleString('en-US')+' account is '+c.leverage.toFixed(1)+'x: '+pct(c.annualReturnOnAccount)+' a year on the account with '+pct(c.annualVolOnAccount)+' volatility, a worst day of '+pct(c.worstDayOnAccount)+' and a worst drawdown of '+pct(c.maxDrawdownOnAccount)+' over this sample. ':'')+
+      (f?'Forward record since '+f.from+': '+f.days+' of '+f.daysRequired+' days collected'+(f.days?', '+pct(f.sumReturn)+' total':'')+'.':'')));
+  }
+  if(d.bandWidths)box.append($('details',{},$('summary',{},'Current noise-band widths'),$('p',{},'Half-width of the band at each check time, from the last 14 full sessions. Upper band = max(today\'s open, prior close) × (1 + width); lower band = min(open, prior close) × (1 − width). Shown for paper observation only.'),
+    $('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},...d.bandWidths.map(b=>$('th',{class:'num'},b.time+' ET')))),$('tbody',{},$('tr',{},...d.bandWidths.map(b=>$('td',{class:'num'},(b.sigma*100).toFixed(2)+'%'))))))));
+  return box;
+}
 async function load(){
   const app=document.getElementById('app');
   try{
@@ -75,6 +96,7 @@ async function load(){
       $('div',{class:'tile'},$('small',{},'Overfitting probability'),$('b',{},r.overfitting?num(r.overfitting.probability):'—'),$('small',{},r.overfitting?r.overfitting.splits+' in/out-of-sample splits':'needs more days')),
       $('div',{class:'tile'},$('small',{},'Verdicts'),$('b',{},(verdicts.candidate??0)+' candidate'),$('small',{},(verdicts.reject??0)+' rejected · '+(verdicts['insufficient-evidence']??0)+' insufficient'))));
     app.append($('p',{},'Built '+new Date(r.generatedAt).toLocaleString()+'. Results below are the signal study: one '+r.gatesConfig.signalStudy.root+' contract per signal at base costs.'));
+    try{const d=await(await fetch('/api/evidence/intraday',{cache:'no-store'})).json();if(d.status==='ok')app.append(intraday(d));}catch{}
     try{const d=await(await fetch('/api/evidence/daily',{cache:'no-store'})).json();if(d.status==='ok')app.append(daily(d));}catch{}
     app.append($('div',{class:'eyebrow',style:'margin-top:32px'},'INTRADAY COURSE STRATEGIES · ONE-MINUTE ARCHIVE'));
     for(const s of r.strategies)app.append(strategy(s,r));

@@ -14,8 +14,16 @@
   "execution": {
     "fill": "A decision made at a bar's close is filled at the next bar's open. Every position is closed at the 16:00 close.",
     "costScenarios": [
-      {"id": "base", "label": "Base: 1 bp per side", "bpsPerSide": 1},
-      {"id": "stress-2x", "label": "Stress: 2 bp per side", "bpsPerSide": 2}
+      {
+        "id": "base",
+        "label": "Base: 1 bp per side",
+        "bpsPerSide": 1
+      },
+      {
+        "id": "stress-2x",
+        "label": "Stress: 2 bp per side",
+        "bpsPerSide": 2
+      }
     ]
   },
   "strategies": [
@@ -42,9 +50,30 @@
     "positiveAtStress": "stress-2x",
     "positiveInBothHalves": true
   },
-  "discoveryGate": {"minTStat": 3.0, "minDeflatedSharpeProbability": 0.95, "trialsAfterThisStudy": 44},
+  "discoveryGate": {
+    "minTStat": 3.0,
+    "minDeflatedSharpeProbability": 0.95,
+    "trialsAfterThisStudy": 44
+  },
   "ifReplicated": "A strategy that passes the replication gate is not approved for live trading. It earns a forward paper trial in this lab on real-time data, sized so that a full stop-out day costs no more than 1% of the account.",
   "ifNotReplicated": "The result is reported as it is. No parameter is changed and no further variant of these two strategies is tested on this sample.",
-  "bootstrap": {"resamples": 5000, "confidence": 0.95, "seed": 20261211, "blockLength": 5},
-  "tradingDaysPerYear": 252
+  "bootstrap": {
+    "resamples": 5000,
+    "confidence": 0.95,
+    "seed": 20261211,
+    "blockLength": 5
+  },
+  "tradingDaysPerYear": 252,
+  "forwardTracking": {
+    "addedAt": "2026-12-10",
+    "addedAfterResults": true,
+    "basis": "Added after the first results were read. It applies only to trading days after the cutoff, none of which existed when it was written, and it changes no rule, cost or gate above.",
+    "cutoff": "2026-12-09",
+    "review": {
+      "minForwardDays": 250,
+      "minTStat": 1.65,
+      "positiveAtStress": "stress-2x",
+      "note": "One-sided 5% for a single strategy on forward data only. A strategy with a true annual Sharpe near 0.5 will usually fail this in one year; that is a limit of the evidence, not of the rule."
+    }
+  }
 }
