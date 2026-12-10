@@ -56,6 +56,21 @@ First result (December 2026, 730 days): neither replicated.
 
 Per the pre-registration, no parameter was changed and no further variant of either strategy will be tested on this sample. A forward record, added after the results, counts only days after 2026-12-09 and is reviewed at 250 forward days.
 
+## 100-strategy search
+
+`npm run research:search` runs 100 day-trading rules in ten families on the same hourly QQQ bars: opening gaps, first-hour moves, prior-day returns and ranges, weekdays, trend filters, first-hour range breakouts and unconditional baselines. The grid, the selection rule and the holdout gate were committed with the code and its synthetic-data tests (commit ae6528a) before any rule ran on real data. Variants of the two replicated strategies were excluded.
+
+Design: the first 60% of days (408) is for selection; the top five by t-statistic are then tested once on the last 40% (272 days), needing t of at least 2.33 (Bonferroni for five) and a profit at doubled costs.
+
+First result (December 2026):
+
+- 3 of 100 rules reached t of 1.645 on the development data, against about 5 expected from luck alone.
+- White's reality check gave the best development result a p-value of 0.38: a search this size on data with no edge produces a winner that good about 38% of the time.
+- Across all 100, development rank and holdout rank had a correlation of 0.03. Past performance in this sample did not predict future performance at all.
+- All five selected rules failed the holdout. Three of them (prior-day reversal at three thresholds) went from +18% to +29% a year in development to -22% to -25% in the holdout.
+
+Per the pre-registration, the grid is not extended or re-run on this sample. Total trials counted across the lab: 113.
+
 ## Corrections after review
 
 An independent review on 2026-12-10 found no formula errors. It did find these defects, all now fixed:
