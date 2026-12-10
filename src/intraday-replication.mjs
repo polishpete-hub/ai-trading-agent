@@ -25,12 +25,14 @@ export function normalizeHourly(payload, symbol) {
   if (!['60m', '1h'].includes(x.meta?.dataGranularity)) throw Error(`${symbol} returned ${x.meta?.dataGranularity} bars, not hourly`);
   const days = new Map();
   for (let i = 0; i < (x.timestamp ?? []).length; i++) {
-    const open = q.open[i], close = q.close[i];
+    const open = q.open[i], close = q.close[i], high = q.high?.[i], low = q.low?.[i];
     if (![open, close].every(v => Number.isFinite(v) && v > 0)) continue;
     const { date, minute } = clock(x.timestamp[i] * 1000);
     if (minute < 570 || minute >= 960) continue;
     if (!days.has(date)) days.set(date, new Map());
-    days.get(date).set(minute, { minute, open, close });
+    const bar = { minute, open, close };
+    if (Number.isFinite(high) && Number.isFinite(low)) Object.assign(bar, { high: Math.max(high, open, close), low: Math.min(low, open, close) });
+    days.get(date).set(minute, bar);
   }
   return [...days].sort((a, b) => a[0].localeCompare(b[0])).map(([date, bars]) => {
     const list = [...bars.values()].sort((a, b) => a.minute - b.minute);

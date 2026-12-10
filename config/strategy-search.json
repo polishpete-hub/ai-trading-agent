@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "registeredAt": "2026-12-10",
+  "purpose": "A 100-strategy day-trading search on hourly QQQ bars, with selection on a development sample and a single test of the selected strategies on an untouched holdout. Committed together with the code and its synthetic-data tests, before any of these 100 strategies was run on real data.",
+  "disclosure": "The hourly file was downloaded earlier for the two-strategy replication, and that study's results over the full sample were read. None of the 100 strategies here had been run. Variants of the two replicated strategies (morning-to-last-half-hour momentum and noise-band breakouts) are excluded, as that study committed.",
+  "data": {"source": "runs/daily-research/QQQ-60m.json", "symbol": "QQQ", "warmupDays": 50, "basis": "Complete regular-session days only, seven hourly bars each. Incomplete days and days in warm-up score zero for every strategy."},
+  "split": {"developmentFraction": 0.6, "basis": "Chronological. The development sample is the first 60% of evaluation days; the holdout is the remaining 40% and is used once."},
+  "execution": {
+    "fill": "Decisions use only information available at a bar's close and fill at the next bar's open; gap strategies decide on the 09:30 open and fill at it. One position per day at most, held to the stated exit bar's close. Flat overnight.",
+    "costScenarios": [{"id": "base", "bpsPerSide": 1}, {"id": "stress-2x", "bpsPerSide": 2}]
+  },
+  "families": [
+    {"id": "a", "name": "First-hour move, continued or faded", "count": 18, "grid": "direction {continue, fade} x threshold {0, 0.5, 1} x 20-day mean |first-hour return| x exit {12:30, 14:30, 16:00}. Enter at the 10:30 open."},
+    {"id": "b", "name": "Opening gap, continued or faded", "count": 24, "grid": "direction {continue, fade} x minimum gap {0, 0.25%, 0.5%, 1%} x exit {10:30, 12:30, 16:00}. Enter at the 09:30 open."},
+    {"id": "c", "name": "Prior day's return, momentum or reversal", "count": 8, "grid": "direction {momentum, reversal} x minimum prior-day return {0, 0.5%, 1%, 2%}. Open to close."},
+    {"id": "d", "name": "Day of the week", "count": 10, "grid": "weekday {Mon..Fri} x {long, short}. Open to close on that weekday only."},
+    {"id": "e", "name": "Large intraday move, faded or followed", "count": 12, "grid": "check at {11:30, 13:30} x threshold {1, 1.5, 2} x 20-day mean |move from open at that time| x {fade, follow}. Enter at the next open, exit at 16:00."},
+    {"id": "f", "name": "Trend filter on the prior close", "count": 8, "grid": "prior close vs its {5, 10, 20, 50}-day average x {long/short, long/flat}. Open to close."},
+    {"id": "g", "name": "Prior day's high or low broken", "count": 6, "grid": "filter {none, prior day narrowest range of 4, of 7} x {breakout, fade}. First hourly close beyond the prior high or low, from 10:30 to 15:30; enter at the next open, exit at 16:00."},
+    {"id": "j", "name": "First-hour range broken", "count": 6, "grid": "filter {none, first-hour range above its 20-day mean, below it} x {breakout, fade}. First hourly close beyond the first-hour high or low, 11:30 to 15:30; enter at the next open, exit at 16:00."},
+    {"id": "k", "name": "Morning move into the afternoon", "count": 4, "grid": "threshold {0, 0.5} x 20-day mean |open-to-12:30 return| x {follow, fade}. Enter at the 13:30 open, exit at 16:00."},
+    {"id": "l", "name": "Unconditional baselines", "count": 4, "grid": "long open to close; short open to close; long 10:30 open to close; long open to 12:30."}
+  ],
+  "selection": {"count": 5, "rule": "The five strategies with the highest development t-statistic, provided it is positive. Ties broken by strategy id."},
+  "holdoutGate": {"minTStat": 2.326, "basis": "One-sided 5% with a Bonferroni correction for five holdout tests (1% each).", "positiveAtStress": "stress-2x"},
+  "searchDiagnostics": [
+    "Count of development t-statistics at or above 1.645, against about 5 expected by chance alone.",
+    "White's reality check: stationary-bootstrap p-value of the best development t-statistic, with all 100 strategies resampled on the same days.",
+    "Rank correlation between development and holdout t-statistics across all 100. Values near zero mean development performance does not predict the future.",
+    "Probability of backtest overfitting over the full evaluation sample.",
+    "Deflated Sharpe probability of each selected strategy over the full sample, with 113 trials counted (13 earlier, 100 here)."
+  ],
+  "ifSelectedPasses": "A strategy that clears the holdout gate is not approved for live trading. It joins the forward paper record, reviewed at 250 forward days.",
+  "ifNothingPasses": "The result is reported as it is. The grid is not extended or re-run on this sample.",
+  "priorTrials": 13,
+  "bootstrap": {"resamples": 2000, "blockLength": 5, "seed": 20261212},
+  "tradingDaysPerYear": 252
+}
