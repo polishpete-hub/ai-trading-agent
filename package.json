@@ -7,7 +7,7 @@
     "#evals/*": "./evals/*"
   },
   "scripts": {
-    "build": "node --check src/cli.mjs && node --check src/engine.mjs && node --check src/strategies.mjs",
+    "build": "node --check src/cli.mjs && node --check src/engine.mjs && node --check src/strategies.mjs && node --check src/stats.mjs && node --check src/evidence.mjs && node --check src/market-archive.mjs",
     "dev": "node src/cli.mjs serve",
     "start": "node src/cli.mjs serve",
     "test": "node --test test/*.test.mjs",
@@ -18,6 +18,8 @@
     "paper:stop": "node src/cli.mjs paper-stop",
     "futures": "node src/futures-worker.mjs",
     "futures:once": "node src/futures-worker.mjs --once",
+    "evidence": "node src/evidence.mjs",
+    "evidence:backfill": "node src/evidence.mjs --backfill",
     "desk": "node src/desk-worker.mjs",
     "desk:once": "node src/desk-worker.mjs --once",
     "futures:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File ./Stop-Futures-Lab.ps1",

@@ -1,5 +1,11 @@
 # Nasdaq Strategy Lab
 
+## Evidence scorecard
+
+`/evidence` answers one question for each strategy: is there an edge, or is it luck? `npm run evidence` replays the lab's archive of one-minute bars through the forward worker's own engine and scores every strategy against gates declared in `config/promotion-gates.json`: sample size, a t-statistic of at least 3, the deflated Sharpe ratio across every strategy tried so far, a bootstrap confidence interval, survival at doubled costs, and the probability of backtest overfitting. Verdicts are candidate, reject or insufficient evidence. None of them approves live trading.
+
+The futures worker now archives every completed bar to `runs/market-archive/`, so the sample grows for as long as it runs. Run `npm run evidence:backfill` once to load the roughly 30 days the provider still serves. The method, thresholds, limits and sources are in [docs/research-standards.md](docs/research-standards.md).
+
 ## Morning Desk
 
 The home page at `http://127.0.0.1:8765/` is now the Morning Desk. Its **Research** tab (`/#research`) embeds saved Nasdaq strategy comparisons, candidate risk/performance, daily outcomes and course links. The original paper dashboard is at `/lab` (also `/index.html`); the full TradingView report remains at `/backtests`.

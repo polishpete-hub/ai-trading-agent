@@ -8,6 +8,7 @@ import {futuresDashboard} from './futures-dashboard.mjs';
 import {loadFuturesConfig} from './futures-worker.mjs';
 import {atomic} from './runtime.mjs';
 import {morningDashboard,updateMorning} from './desk-dashboard.mjs';
+import {evidenceDashboard} from './evidence.mjs';
 export function dashboardData() {
   const {agents,risk}=loadConfig();let state=null;
   const paperConfig=JSON.parse(fs.readFileSync(path.join(ROOT,'config/live-paper.json'),'utf8'));
@@ -54,6 +55,8 @@ const server=http.createServer(async(req,res)=>{
     if(req.url==='/api/morning'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(morningDashboard()));return;}
     if(['/morning.js','/morning.css','/risk-plan.js','/agent-status.js','/session-coverage.js'].includes(req.url)){res.setHeader('Content-Type',req.url.endsWith('.js')?'text/javascript; charset=utf-8':'text/css; charset=utf-8');res.end(fs.readFileSync(path.join(ROOT,'web',req.url.slice(1))));return;}
     if(req.url==='/api/state'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(dashboardData()));return;}
+    if(req.url==='/api/evidence'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(evidenceDashboard()));return;}
+    if(req.url==='/evidence'||req.url==='/evidence.html'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync(path.join(ROOT,'web/evidence.html')));return;}
     if(req.url==='/api/futures'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(futuresDashboard()));return;}
     if(req.url==='/app.js'||req.url==='/style.css'){res.setHeader('Content-Type',req.url.endsWith('.js')?'text/javascript; charset=utf-8':'text/css; charset=utf-8');res.end(fs.readFileSync(path.join(ROOT,'web',req.url.slice(1))));return;}
     if(req.url==='/backtests'||req.url==='/backtests.html'){

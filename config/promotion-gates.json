@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "purpose": "Declared before results. A strategy that clears every gate becomes a candidate for an extended paper trial on real-time data. No gate here approves live trading.",
+  "priorSearchTrials": 31,
+  "priorSearchTrialsBasis": "Candidates recorded in tradingview/*.json: research-plan 5, monthly 7, scalp 2, overnight concepts 3, overnight v5 3, course v6 3, v7 1, v8 1, v9 2, v10 1, v11 1, v12 1, v13 1. Every strategy tried counts, including rejected ones. Raise this number whenever another variant is tested.",
+  "costScenarios": [
+    {"id": "frictionless", "label": "No costs", "slippageTicks": 0, "commissionPerContract": 0},
+    {"id": "base", "label": "Base: 1 tick + $1 per side", "slippageTicks": 1, "commissionPerContract": 1},
+    {"id": "stress-2x", "label": "Stress: 2 ticks + $2 per side", "slippageTicks": 2, "commissionPerContract": 2},
+    {"id": "stress-3x", "label": "Stress: 3 ticks + $3 per side", "slippageTicks": 3, "commissionPerContract": 3}
+  ],
+  "baseScenario": "base",
+  "stressScenario": "stress-2x",
+  "gates": {
+    "minTradingDays": 60,
+    "minClosedTrades": 250,
+    "minTStat": 3.0,
+    "minDeflatedSharpeProbability": 0.95,
+    "maxBacktestOverfittingProbability": 0.2,
+    "maxDrawdownFractionOfEquity": 0.04,
+    "minAffordableSignalShare": 0.5
+  },
+  "signalStudy": {"root": "MNQ", "basis": "One contract per signal, one position at a time, no daily entry cap or loss halt. MNQ and NQ track the same index, so one root is studied to avoid counting the same signal twice."},
+  "bootstrap": {"resamples": 5000, "confidence": 0.95, "seed": 20261210},
+  "tradingDaysPerYear": 252
+}

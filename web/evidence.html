@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nasdaq Lab · Evidence scorecard</title><style>
+:root{color-scheme:dark;font:14px Segoe UI,system-ui,sans-serif;color:#e7edf5;background:#0c1016}*{box-sizing:border-box}body{margin:0}main{max-width:1400px;margin:auto;padding:32px 28px}
+a{color:#8ebfff;text-decoration:none}nav{display:flex;justify-content:space-between;margin-bottom:36px;gap:20px;flex-wrap:wrap}nav span{display:flex;gap:20px;flex-wrap:wrap}
+.eyebrow{font-size:10px;letter-spacing:.14em;color:#75dfb4;margin-bottom:10px}h1{font-size:34px;margin:0 0 8px}h2{font-size:18px;margin:0 0 6px}p{color:#aab6c5;line-height:1.55;max-width:900px}
+.notice{border:1px solid #5a4a1f;background:#1d1809;color:#f0cf7a;padding:12px 16px;border-radius:8px;margin:18px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:24px 0}.tile{background:#121923;border:1px solid #1f2a38;border-radius:10px;padding:16px}
+.tile b{display:block;font-size:24px;margin-top:6px}.tile small{color:#8794a5}
+.card{background:#121923;border:1px solid #1f2a38;border-radius:10px;padding:20px;margin:16px 0}.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.pill{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid;white-space:nowrap}
+.candidate{color:#75dfb4;border-color:#2f6b55}.reject{color:#ff9c9c;border-color:#7a3535}.insufficient-evidence{color:#f0cf7a;border-color:#5a4a1f}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.stats div{border-left:2px solid #1f2a38;padding-left:10px}.stats small{color:#8794a5;display:block}.stats b{font-size:17px}
+.neg{color:#ff9c9c}.pos{color:#75dfb4}table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #1f2a38;vertical-align:top}th{color:#8794a5;font-weight:500;font-size:12px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.pass{color:#75dfb4}.fail{color:#ff9c9c}.unknown{color:#8794a5}details{margin-top:12px}summary{cursor:pointer;color:#8ebfff}
+.wrap{overflow-x:auto}ul{color:#aab6c5;line-height:1.6;padding-left:20px}
+</style></head><body><main><nav><b>NASDAQ LAB / EVIDENCE</b><span><a href="/">Morning Desk</a><a href="/lab">Forward paper lab</a><a href="/backtests">TradingView backtests</a></span></nav>
+<div class="eyebrow">PROMOTION SCORECARD</div><h1>Is there an edge, or is it luck?</h1>
+<p>Every strategy is replayed over the lab's own archive of one-minute bars and scored against gates declared before the results were read. Simulated results only. Nothing on this page approves live trading.</p>
+<div id="app"><p>Loading…</p></div>
+</main><script>
+const $=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs))k==='class'?e.className=v:e.setAttribute(k,v);for(const k of kids.flat())e.append(k instanceof Node?k:document.createTextNode(String(k)));return e;};
+const fin=x=>typeof x==='number'&&Number.isFinite(x);
+const money=x=>!fin(x)?'—':(x<0?'-$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=(x,d=2)=>!fin(x)?'—':x.toFixed(d);const pct=x=>!fin(x)?'—':(x*100).toFixed(1)+'%';
+const tone=x=>!fin(x)||x===0?'':x>0?'pos':'neg';
+const labels={candidate:'Candidate','reject':'Reject','insufficient-evidence':'Insufficient evidence'};
+function observed(g){const v=g.observed;if(Array.isArray(v))return v.map(money).join(' / ');if(!fin(v))return '—';
+  if(['interval','stress'].includes(g.id))return money(v);if(['dsr','pbo'].includes(g.id))return num(v);if(['affordable','drawdown'].includes(g.id))return pct(v);if(g.id==='t-stat')return num(v);return String(v);}
+const stat=(label,value,cls='')=>$('div',{},$('small',{},label),$('b',{class:cls},value));
+function strategy(s,r){
+  const b=s.signalStudy,a=s.account,ci=s.meanDailyPnlInterval,passed=s.gates.filter(g=>g.status==='pass').length;
+  return $('section',{class:'card'},
+    $('div',{class:'head'},$('div',{},$('h2',{},s.name),$('small',{style:'color:#8794a5'},s.id+' · '+s.course)),$('span',{class:'pill '+s.verdict},labels[s.verdict])),
+    $('p',{},s.verdictText+' '+passed+' of '+s.gates.length+' gates passed.'),
+    $('div',{class:'stats'},
+      stat('Closed trades',b.closedTrades),stat('Net P&L, one contract',money(b.netPnl),tone(b.netPnl)),stat('Average trade',money(b.averageTrade),tone(b.averageTrade)),
+      stat('Average R per trade',num(b.averageR),tone(b.averageR)),stat('Win rate',pct(b.winRate)),stat('Daily t-statistic',num(b.tStat),tone(b.tStat)),
+      stat('Sharpe, annualized',num(b.sharpeAnnualized),tone(b.sharpeAnnualized)),stat('Deflated Sharpe probability',num(s.deflatedSharpe.probability)),
+      stat('Mean daily P&L, '+(ci?ci.confidence*100:95)+'% interval',ci?money(ci.lower)+' to '+money(ci.upper):'—'),
+      stat('Paper account took',a.entries+' of '+a.signals+' signals'),stat('Days to reach '+r.gatesConfig.gates.minClosedTrades+' trades',s.projectedDaysToMinTrades??'—')),
+    $('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},$('th',{},'Cost assumption'),$('th',{class:'num'},'Trades'),$('th',{class:'num'},'Net P&L'),$('th',{class:'num'},'Sharpe, annualized'))),
+      $('tbody',{},s.costSensitivity.map(c=>$('tr',{},$('td',{},c.label),$('td',{class:'num'},c.closedTrades),$('td',{class:'num '+tone(c.netPnl)},money(c.netPnl)),$('td',{class:'num'},num(c.sharpeAnnualized))))))),
+    $('details',{},$('summary',{},'Gate checklist'),$('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},$('th',{},'Gate'),$('th',{},'Required'),$('th',{},'Observed'),$('th',{},'Result'))),
+      $('tbody',{},s.gates.map(g=>$('tr',{},$('td',{},g.label),$('td',{},g.required),$('td',{},observed(g)),$('td',{class:g.status},g.status==='unknown'?'not measurable yet':g.status))))))));
+}
+async function load(){
+  const app=document.getElementById('app');
+  try{
+    const r=await(await fetch('/api/evidence',{cache:'no-store'})).json();app.replaceChildren();
+    if(r.status==='missing'||r.status==='no-data'){app.append($('div',{class:'notice'},'No evidence report yet. Run "npm run evidence:backfill" once, then "npm run evidence" whenever you want a fresh report.'));return;}
+    if(!r.current)app.append($('div',{class:'notice'},'This report was built with different code or settings than are installed now. Treat it as historical and run "npm run evidence" again.'));
+    const study=r.sample[r.gatesConfig.signalStudy.root],verdicts=r.strategies.reduce((m,s)=>(m[s.verdict]=(m[s.verdict]??0)+1,m),{});
+    app.append($('div',{class:'tiles'},
+      $('div',{class:'tile'},$('small',{},'Sample'),$('b',{},r.days.length+' trading days'),$('small',{},r.days[0]+' to '+r.days.at(-1))),
+      $('div',{class:'tile'},$('small',{},'Archived minute bars'),$('b',{},study.bars.toLocaleString('en-US')),$('small',{},study.completeCashDays+' of '+study.cashDays+' cash sessions complete')),
+      $('div',{class:'tile'},$('small',{},'Strategies tried so far'),$('b',{},r.trials.total),$('small',{},r.trials.observed+' here + '+r.trials.priorSearch+' earlier candidates')),
+      $('div',{class:'tile'},$('small',{},'Overfitting probability'),$('b',{},r.overfitting?num(r.overfitting.probability):'—'),$('small',{},r.overfitting?r.overfitting.splits+' in/out-of-sample splits':'needs more days')),
+      $('div',{class:'tile'},$('small',{},'Verdicts'),$('b',{},(verdicts.candidate??0)+' candidate'),$('small',{},(verdicts.reject??0)+' rejected · '+(verdicts['insufficient-evidence']??0)+' insufficient'))));
+    app.append($('p',{},'Built '+new Date(r.generatedAt).toLocaleString()+'. Results below are the signal study: one '+r.gatesConfig.signalStudy.root+' contract per signal at base costs.'));
+    for(const s of r.strategies)app.append(strategy(s,r));
+    app.append($('section',{class:'card'},$('h2',{},'How this is measured'),$('ul',{},r.method.map(m=>$('li',{},m))),
+      $('p',{},'Trial count basis: '+r.trials.basis),$('p',{},'Standards and sources: docs/research-standards.md in this project.')));
+  }catch(e){app.replaceChildren($('div',{class:'notice'},'Unable to load the evidence report: '+e.message));}
+}
+load();
+</script></body></html>

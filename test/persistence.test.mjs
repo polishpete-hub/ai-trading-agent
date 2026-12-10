@@ -7,6 +7,7 @@ import {ROOT,loadConfig} from '../src/runtime.mjs';
 import {makeDemo} from '../src/demo.mjs';
 test('watch resumes after partial writes without replaying trades; lock prevents concurrent writer',()=>{
   const latest=path.join(ROOT,'runs/latest.json');const prior=fs.existsSync(latest)?fs.readFileSync(latest):null;
+  fs.mkdirSync(path.join(ROOT,'runs'),{recursive:true});
   const dir=fs.mkdtempSync(path.join(ROOT,'runs/persistence-test-'));
   const feed=path.join(dir,'feed.jsonl'),out=path.join(dir,'output');
   const bars=makeDemo(loadConfig().agents).slice(0,8).map((b,i)=>({...b,symbol:'MNQZ2026',assetClass:'future',pointValue:2,quantityStep:1,tickSize:.25,marginPerUnit:100,
