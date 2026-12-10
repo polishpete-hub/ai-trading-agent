@@ -71,6 +71,19 @@ First result (December 2026):
 
 Per the pre-registration, the grid is not extended or re-run on this sample. Total trials counted across the lab: 113.
 
+## Forward paper trial: noise band
+
+The noise-band rule (Zarattini, Aziz and Barbon) did not replicate, with a t-stat of 0.83. Among everything tested, it was the only rule that stayed positive in both halves of the sample and at double costs. It now runs unchanged on trading days after 2026-12-09. None of those days existed when the rule and its review were written down.
+
+- **Canonical record:** hourly QQQ, computed by the same function the replication uses (`noiseBandDay` in `src/intraday-replication.mjs`). Base and stress-2x costs are both kept.
+- **MNQ ledger:** the same rule on archived MNQ one-minute bars, aggregated to the same hourly layout. It costs $1.50 per side: one tick plus $1 commission and fees. Only sessions with every cash-session minute present are logged. It is for watching in contract dollars and plays no part in the verdict.
+- **Storage:** `records/noise-band-forward.json` is tracked in git because `runs/` is not. Days are appended only, and a session in progress is never logged. A day the provider later revises keeps its logged value, with the difference noted under `revisions`. If the rules or the review change, the record refuses further appends.
+- **Review:** this happens once, on the first 250 forward days. It needs t ≥ 1.65 and a positive mean at stress-2x costs. Later days cannot re-run the test.
+- **What a pass would mean:** "confirmed" earns a closer look at sizing and execution, not live trading. At a true annual Sharpe near 0.5, this review will usually fail after one year even if the edge is real.
+- **Sizing:** one MNQ had a worst day near 9% of a $10,000 account over the replication sample. The lab's 1% daily-loss rule would need roughly $86,000 per contract.
+
+Update the record with `npm run noise-band:record`, which needs network access to Yahoo. Run `npm run evidence:backfill` first if the futures worker has not been running, so the MNQ ledger has its minutes.
+
 ## Corrections after review
 
 An independent review on 2026-12-10 found no formula errors. It did find these defects, all now fixed:

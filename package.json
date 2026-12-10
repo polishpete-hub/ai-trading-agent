@@ -7,7 +7,7 @@
     "#evals/*": "./evals/*"
   },
   "scripts": {
-    "build": "node --check src/cli.mjs && node --check src/engine.mjs && node --check src/strategies.mjs && node --check src/stats.mjs && node --check src/evidence.mjs && node --check src/market-archive.mjs && node --check src/daily-research.mjs && node --check src/intraday-replication.mjs && node --check src/strategy-search.mjs",
+    "build": "node --check src/cli.mjs && node --check src/engine.mjs && node --check src/strategies.mjs && node --check src/stats.mjs && node --check src/evidence.mjs && node --check src/market-archive.mjs && node --check src/daily-research.mjs && node --check src/intraday-replication.mjs && node --check src/strategy-search.mjs && node --check src/noise-band-paper.mjs",
     "dev": "node src/cli.mjs serve",
     "start": "node src/cli.mjs serve",
     "test": "node --test test/*.test.mjs",
@@ -23,6 +23,7 @@
     "research:daily": "node src/daily-research.mjs",
     "research:intraday": "node src/intraday-replication.mjs --refresh",
     "research:search": "node src/strategy-search.mjs",
+    "noise-band:record": "node src/noise-band-paper.mjs",
     "desk": "node src/desk-worker.mjs",
     "desk:once": "node src/desk-worker.mjs --once",
     "futures:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File ./Stop-Futures-Lab.ps1",

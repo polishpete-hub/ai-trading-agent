@@ -13,7 +13,7 @@ export const INTRADAY_FILE = path.join(ROOT, 'runs/evidence/intraday.json');
 export const FULL_DAY = [570, 630, 690, 750, 810, 870, 930];
 export function loadReplications() { return JSON.parse(fs.readFileSync(path.join(ROOT, 'config/intraday-replications.json'), 'utf8')); }
 
-const clock = (() => {
+export const nyClock = (() => {
   const format = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   return ms => { const p = Object.fromEntries(format.formatToParts(new Date(ms)).map(x => [x.type, x.value])); return { date: `${p.year}-${p.month}-${p.day}`, minute: +p.hour * 60 + +p.minute }; };
 })();
@@ -27,7 +27,7 @@ export function normalizeHourly(payload, symbol) {
   for (let i = 0; i < (x.timestamp ?? []).length; i++) {
     const open = q.open[i], close = q.close[i], high = q.high?.[i], low = q.low?.[i];
     if (![open, close].every(v => Number.isFinite(v) && v > 0)) continue;
-    const { date, minute } = clock(x.timestamp[i] * 1000);
+    const { date, minute } = nyClock(x.timestamp[i] * 1000);
     if (minute < 570 || minute >= 960) continue;
     if (!days.has(date)) days.set(date, new Map());
     const bar = { minute, open, close };
@@ -64,22 +64,39 @@ export function lastHalfHourReturns(days, bpsPerSide) {
 }
 
 // Zarattini, Aziz and Barbon: trade breakouts from a band of typical intraday movement.
+// One day of the noise-band rule, shared by the replication and the paper record so
+// the two cannot drift apart. bars: the day's hourly bars so far (FULL_DAY layout);
+// recent: the last `lookback` complete days' |close/open-1| at checks 0..5. A partial
+// day (live) evaluates only the checks whose bar has closed.
+export function noiseBandDay(bars, previousClose, recent, bpsPerSide) {
+  const cost = bpsPerSide / 10000, open = bars[0].open, checks = [];
+  let position = 0, r = 0, traded = false;
+  for (let k = 0; k < 6; k++) {
+    const sigma = recent.reduce((s, moves) => s + moves[k], 0) / recent.length;
+    const upper = Math.max(open, previousClose) * (1 + sigma), lower = Math.min(open, previousClose) * (1 - sigma);
+    if (!bars[k]) { checks.push({ k, minute: FULL_DAY[k + 1], upper, lower, price: null, target: null }); continue; }
+    const price = bars[k].close, target = price > upper ? 1 : price < lower ? -1 : 0;
+    checks.push({ k, minute: FULL_DAY[k + 1], upper, lower, price, target });
+    r -= cost * Math.abs(target - position); position = target;
+    if (position) traded = true;
+    if (position && bars[k + 1]) r += position * (bars[k + 1].close / bars[k + 1].open - 1);
+  }
+  const complete = bars.length === FULL_DAY.length;
+  if (complete) r -= cost * Math.abs(position);
+  return { r, traded, position, complete, checks };
+}
+
+export const noiseBandMoves = bars => bars.slice(0, 6).map(b => Math.abs(b.close / bars[0].open - 1));
+
 export function noiseBandReturns(days, bpsPerSide, lookback = 14) {
-  const cost = bpsPerSide / 10000, out = [], history = [];
+  const out = [], history = [];
   for (let i = 1; i < days.length; i++) {
     const d = days[i];
     if (d.complete && history.length >= lookback) {
-      const open = d.bars[0].open, previous = days[i - 1].bars.at(-1).close, recent = history.slice(-lookback);
-      let position = 0, r = 0, traded = false;
-      for (let k = 0; k < 6; k++) {
-        const sigma = recent.reduce((s, moves) => s + moves[k], 0) / lookback, price = d.bars[k].close;
-        const target = price > Math.max(open, previous) * (1 + sigma) ? 1 : price < Math.min(open, previous) * (1 - sigma) ? -1 : 0;
-        r -= cost * Math.abs(target - position); position = target;
-        if (position) { traded = true; r += position * (d.bars[k + 1].close / d.bars[k + 1].open - 1); }
-      }
-      out.push({ date: d.date, r: r - cost * Math.abs(position), traded });
+      const { r, traded } = noiseBandDay(d.bars, days[i - 1].bars.at(-1).close, history.slice(-lookback), bpsPerSide);
+      out.push({ date: d.date, r, traded });
     } else if (history.length >= lookback) out.push({ date: d.date, r: 0, traded: false });
-    if (d.complete) history.push(d.bars.slice(0, 6).map(b => Math.abs(b.close / d.bars[0].open - 1)));
+    if (d.complete) history.push(noiseBandMoves(d.bars));
   }
   return out;
 }

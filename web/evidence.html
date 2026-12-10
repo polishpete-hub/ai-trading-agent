@@ -99,12 +99,31 @@ function intraday(d){
     $('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},...d.bandWidths.map(b=>$('th',{class:'num'},b.time+' ET')))),$('tbody',{},$('tr',{},...d.bandWidths.map(b=>$('td',{class:'num'},(b.sigma*100).toFixed(2)+'%'))))))));
   return box;
 }
+function paper(d){
+  const v=d.review,cls={collecting:'insufficient-evidence',confirmed:'candidate','not-confirmed':'reject'}[v.status],side=p=>p>0?'Long':p<0?'Short':'Flat';
+  const box=$('section',{class:'card'},$('div',{class:'head'},$('div',{},$('div',{class:'eyebrow'},'FORWARD PAPER TRIAL · NOISE BAND · PAPER ONLY'),$('h2',{},'Noise-band rule on days after '+d.cutoff)),
+    $('span',{class:'pill '+cls},v.status==='collecting'?v.days+' of '+v.daysRequired+' days':v.status==='confirmed'?'Confirmed':'Not confirmed')));
+  box.append($('p',{},'The only rule from the research that stayed positive in both halves and at double costs, but it was not statistically significant (t 0.83). It is now run unchanged on trading days that did not exist when it was fixed. The review happens once, on the first '+v.daysRequired+' forward days: it needs '+v.needs.replace(/, on the first.*/,'')+'. Nothing here places an order.'));
+  if(!d.current)box.append($('div',{class:'notice'},'The noise-band rules changed after this record began. The record no longer measures the rule as written.'));
+  box.append($('div',{class:'stats'},stat('Forward days (QQQ, canonical)',v.days+' of '+v.daysRequired),stat('Days traded',v.tradedDays),stat('Total return, 1 unit',pct(v.sumReturn)),
+    stat('t-stat (needs '+d.review.needs.match(/t ≥ ([\d.]+)/)[1]+')',num(v.tStat)),stat('MNQ paper P&L, 1 contract',money(d.mnqTotalDollars)),stat('MNQ costs per side',money(d.costPerSide))));
+  if(d.live)box.append($('p',{},$('b',{},'Today ('+d.live.date+'), from archived MNQ minutes: '),side(d.live.position)+' after '+d.live.barsClosed+' closed hourly bar'+(d.live.barsClosed===1?'':'s')+'.'),
+    $('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},...['Check (bar close, ET)','Upper band','Lower band','MNQ close','Rule says'].map((h,i)=>$('th',{class:i?'num':''},h)))),
+      $('tbody',{},d.live.checks.map(c=>$('tr',{},$('td',{},c.time),$('td',{class:'num'},c.upper.toFixed(2)),$('td',{class:'num'},c.lower.toFixed(2)),$('td',{class:'num'},c.price===null?'—':c.price.toFixed(2)),$('td',{class:'num'},c.target===null?'pending':side(c.target))))))));
+  else box.append($('p',{},'No MNQ session in progress in the archive right now. Bands appear after the first hourly bar of a session closes, once the futures worker is running.'));
+  const rows=[...d.mnq.map(x=>({...x,logged:true})),...d.mnqUnlogged.map(x=>({...x,logged:false}))].slice(-15).reverse();
+  if(rows.length)box.append($('details',{},$('summary',{},'Recent MNQ paper days'),$('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},...['Date','Traded','Points','Sides','Net $','In record'].map((h,i)=>$('th',{class:i?'num':''},h)))),
+    $('tbody',{},rows.map(x=>$('tr',{},$('td',{},x.date),$('td',{class:'num'},x.traded?'yes':'no'),$('td',{class:'num'},x.points.toFixed(2)),$('td',{class:'num'},x.sides),$('td',{class:'num '+tone(x.dollars)},money(x.dollars)),$('td',{class:'num'},x.logged?'yes':'not yet'))))))));
+  box.append($('p',{},$('small',{style:'color:#8794a5'},'Sizing: on this sample one MNQ had a worst day near 9% of a $10,000 account, so the 1% daily-loss rule would need roughly $86,000 per contract. Record: records/noise-band-forward.json, updated by "npm run noise-band:record".'+(d.revisions.length?' Provider revisions noted: '+d.revisions.length+'.':''))));
+  return box;
+}
 async function load(){
   const app=document.getElementById('app');
   try{
     const r=await(await fetch('/api/evidence',{cache:'no-store'})).json();app.replaceChildren();
     if(r.status==='missing'||r.status==='no-data'){app.append($('div',{class:'notice'},'No evidence report yet. Run "npm run evidence:backfill" once, then "npm run evidence" whenever you want a fresh report.'));return;}
     if(!r.current)app.append($('div',{class:'notice'},'This report was built with different code or settings than are installed now. Treat it as historical and run "npm run evidence" again.'));
+    try{const d=await(await fetch('/api/evidence/paper',{cache:'no-store'})).json();if(d.status==='ok')app.append(paper(d));}catch{}
     const study=r.sample[r.gatesConfig.signalStudy.root],verdicts=r.strategies.reduce((m,s)=>(m[s.verdict]=(m[s.verdict]??0)+1,m),{});
     app.append($('div',{class:'tiles'},
       $('div',{class:'tile'},$('small',{},'Sample'),$('b',{},r.days.length+' trading days'),$('small',{},r.days[0]+' to '+r.days.at(-1))),

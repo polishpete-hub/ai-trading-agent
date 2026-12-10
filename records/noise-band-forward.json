@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "strategy": "i-noise-band",
+ "rulesHash": "35903052a51c49788c93a1c54f21f67014a5457c12e27b35be8b762623d4c63c",
+ "cutoff": "2026-12-09",
+ "review": {
+  "minForwardDays": 250,
+  "minTStat": 1.65,
+  "positiveAtStress": "stress-2x",
+  "note": "One-sided 5% for a single strategy on forward data only. A strategy with a true annual Sharpe near 0.5 will usually fail this in one year; that is a limit of the evidence, not of the rule."
+ },
+ "note": "Append-only forward paper record. Days after the cutoff did not exist when the rule was fixed. Paper only.",
+ "qqq": [],
+ "mnq": [],
+ "revisions": []
+}
