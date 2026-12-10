@@ -46,18 +46,22 @@ export function archiveBars(root, bars, dir = ARCHIVE_DIR) {
 }
 
 // Rebuild engine bars exactly as futures-data.mjs produces them.
-export function loadArchive(root, config, dir = ARCHIVE_DIR) {
+// A damaged file or row is skipped and reported, so one bad write cannot block every report.
+export function loadArchive(root, config, dir = ARCHIVE_DIR, onSkip = skip => console.error(`Skipped archive data: ${JSON.stringify(skip)}`)) {
   assertTradingScope(root, 'future');
   const folder = path.join(dir, root);
   if (!fs.existsSync(folder)) return [];
   const bars = [];
   for (const name of fs.readdirSync(folder).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort()) {
-    for (const [time, open, high, low, close, volume] of readDay(path.join(folder, name))) {
+    let rows;
+    try { rows = readDay(path.join(folder, name)); } catch (error) { onSkip({ file: name, error: error.message }); continue; }
+    for (const [time, open, high, low, close, volume] of rows) {
       const iso = new Date(time).toISOString(), clock = clockParts(iso);
-      bars.push(validateBar({ symbol: root, assetClass: 'future', time: iso, closedAt: new Date(time + MINUTE).toISOString(),
+      try { bars.push(validateBar({ symbol: root, assetClass: 'future', time: iso, closedAt: new Date(time + MINUTE).toISOString(),
         timeframeMinutes: 1, open, high, low, close, volume, ...specs[root],
         quantityStep: 1, shortable: true, marginPerUnit: open * specs[root].pointValue / config.simulationLeverage,
-        marketDay: clock.day, marketMinute: clock.minute, source: 'Yahoo Finance delayed futures', series: 'continuous front contract' }));
+        marketDay: clock.day, marketMinute: clock.minute, source: 'Yahoo Finance delayed futures', series: 'continuous front contract' })); }
+      catch (error) { onSkip({ file: name, time: iso, error: error.message }); }
     }
   }
   return bars;

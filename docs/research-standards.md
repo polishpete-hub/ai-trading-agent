@@ -35,6 +35,30 @@ Verdicts:
 - **Reject**: the sample is large enough and a gate failed, or the 95% interval on mean daily P&L is already entirely below zero.
 - **Insufficient evidence**: too few days or trades to tell skill from luck.
 
+## Long-history study
+
+`npm run research:daily` tests six published Nasdaq-100 effects on daily data from 1985. The rules, costs, holdout and gates were committed in `config/daily-hypotheses.json` (commit 52dabbf) before any daily data was downloaded. Each effect counts as a trial, bringing the total to 42.
+
+Gates: t-statistic of at least 3.0, deflated Sharpe probability of at least 0.95, a bootstrap lower bound above zero, positive at 2 bp per side, positive in each half, and positive after the year of publication over at least 10 years.
+
+First result (December 2026): no effect passed. Buy and hold, long/flat time-series momentum, the 10-month moving average and turn of the month each passed five of six gates and failed only the deflated Sharpe test. The overnight effect failed five. Holding one MNQ on a $10,000 account would at some point have lost essentially the whole account under every effect.
+
+The first attempt silently received quarterly bars, because the provider downsamples `range=max` requests. That run was discarded, not counted as evidence, and the loader now rejects non-daily data.
+
+## Corrections after review
+
+An independent review on 2026-12-10 found no formula errors. It did find these defects, all now fixed:
+
+- Holidays, Sunday evenings and the session in progress were counted as trading days, inflating the sample by about 9%. Sessions now count only once their closing minute is in the archive.
+- The affordability gate counted signals on both roots, so it could not exceed about 0.5. It now compares study-root entries with signal-study trades.
+- The early-reject rule could reject on two losing days without correcting for multiple testing. It now needs at least 20 sessions, 30 trades and a t-statistic at or below -3.0.
+- Overfitting blocks dropped up to seven days and scored idle strategies as a Sharpe of zero. Blocks now use every period and are at least five days long, and idle strategies are left out of a split's ranking.
+- The drawdown gate passed when the account never traded. It is now "unknown" in that case.
+- The minimum track record now re-solves the luck benchmark as the sample grows.
+- One damaged archive file could block every report. It is now skipped and reported.
+
+None of these changes can promote a strategy; the early-reject change makes rejection harder. The record is kept in `config/promotion-gates.json` under `revisions`.
+
 ## Rules of conduct
 
 - **Declare first.** Gates, costs and strategy parameters are fixed before results are read. Changing a threshold after seeing a result invalidates the result.

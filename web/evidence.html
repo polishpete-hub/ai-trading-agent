@@ -42,6 +42,25 @@ function strategy(s,r){
     $('details',{},$('summary',{},'Gate checklist'),$('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},$('th',{},'Gate'),$('th',{},'Required'),$('th',{},'Observed'),$('th',{},'Result'))),
       $('tbody',{},s.gates.map(g=>$('tr',{},$('td',{},g.label),$('td',{},g.required),$('td',{},observed(g)),$('td',{class:g.status},g.status==='unknown'?'not measurable yet':g.status))))))));
 }
+function daily(d){
+  const box=$('section',{class:'card'},$('div',{class:'head'},$('div',{},$('div',{class:'eyebrow'},'LONG-HISTORY STUDY · PRE-REGISTERED'),$('h2',{},'Published Nasdaq-100 effects, '+d.sample.from.slice(0,4)+'–'+d.sample.to.slice(0,4))),
+    $('span',{class:'pill '+(d.results.some(r=>r.verdict==='passes')?'candidate':'insufficient-evidence')},d.results.filter(r=>r.verdict==='passes').length+' of '+d.results.length+' pass')));
+  box.append($('p',{},'Six effects from the academic literature, with rules, costs and gates committed before any data was fetched. '+d.sample.days.toLocaleString('en-US')+' daily closes; returns are in excess of T-bills, net of 1 bp per side. '+d.trials.total+' trials counted in the deflated Sharpe benchmark.'));
+  if(!d.current)box.append($('div',{class:'notice'},'The pre-registration file changed after this report was built. Treat it as historical.'));
+  box.append($('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},...['Effect','Excess return / yr','Volatility','Sharpe','t-stat','Deflated Sharpe prob.','Max drawdown','After publication / yr','Gates'].map((h,i)=>$('th',{class:i?'num':''},h)))),
+    $('tbody',{},d.results.map(r=>$('tr',{},$('td',{},$('b',{},r.name),$('br'),$('small',{style:'color:#8794a5'},r.source)),
+      $('td',{class:'num '+tone(r.full.annualReturn)},pct(r.full.annualReturn)),$('td',{class:'num'},pct(r.full.annualVol)),$('td',{class:'num'},num(r.full.sharpeAnnualized)),
+      $('td',{class:'num'},num(r.full.tStat)),$('td',{class:'num'},num(r.deflatedSharpe.probability)),$('td',{class:'num neg'},pct(r.full.maxDrawdown)),
+      $('td',{class:'num '+tone(r.postPublication.annualReturn)},pct(r.postPublication.annualReturn)),
+      $('td',{class:'num '+(r.verdict==='passes'?'pass':'fail')},r.gates.filter(g=>g.pass).length+' / '+r.gates.length)))))));
+  const worst=d.results.reduce((a,r)=>Math.max(a,r.sizing.maxDrawdownWithOneContract),0),lev=d.results[0].sizing.leverageOfOneContract;
+  box.append($('p',{},'Sizing: one MNQ contract is about $'+Math.round(d.account.contractNotional).toLocaleString('en-US')+' of Nasdaq-100 exposure, '+lev.toFixed(1)+'x leverage on a $'+d.account.equity.toLocaleString('en-US')+' account. Over this history every effect at that size would have drawn the account down by up to '+pct(worst)+'. Keeping account volatility near 20% would take $'+Math.round(Math.min(...d.results.map(r=>r.sizing.equityForTwentyPercentVol))).toLocaleString('en-US')+' to $'+Math.round(Math.max(...d.results.map(r=>r.sizing.equityForTwentyPercentVol))).toLocaleString('en-US')+' per contract.'));
+  box.append($('details',{},$('summary',{},'Gate checklist by effect'),$('div',{class:'wrap'},$('table',{},$('thead',{},$('tr',{},$('th',{},'Effect'),$('th',{},'Gate'),$('th',{},'Required'),$('th',{},'Observed'),$('th',{},'Result'))),
+    $('tbody',{},d.results.flatMap(r=>r.gates.map(g=>$('tr',{},$('td',{},r.id),$('td',{},g.label),$('td',{},g.required),
+      $('td',{},Array.isArray(g.observed)?g.observed.map(pct).join(' / '):g.id==='t-stat'||g.id==='dsr'?num(g.observed):pct(g.observed)),$('td',{class:g.pass?'pass':'fail'},g.pass?'pass':'fail')))))))));
+  if(d.untestable?.length)box.append($('p',{},'Not testable with this data: '+d.untestable.map(u=>u.id+' ('+u.reason+')').join(' ')));
+  return box;
+}
 async function load(){
   const app=document.getElementById('app');
   try{
@@ -56,6 +75,8 @@ async function load(){
       $('div',{class:'tile'},$('small',{},'Overfitting probability'),$('b',{},r.overfitting?num(r.overfitting.probability):'—'),$('small',{},r.overfitting?r.overfitting.splits+' in/out-of-sample splits':'needs more days')),
       $('div',{class:'tile'},$('small',{},'Verdicts'),$('b',{},(verdicts.candidate??0)+' candidate'),$('small',{},(verdicts.reject??0)+' rejected · '+(verdicts['insufficient-evidence']??0)+' insufficient'))));
     app.append($('p',{},'Built '+new Date(r.generatedAt).toLocaleString()+'. Results below are the signal study: one '+r.gatesConfig.signalStudy.root+' contract per signal at base costs.'));
+    try{const d=await(await fetch('/api/evidence/daily',{cache:'no-store'})).json();if(d.status==='ok')app.append(daily(d));}catch{}
+    app.append($('div',{class:'eyebrow',style:'margin-top:32px'},'INTRADAY COURSE STRATEGIES · ONE-MINUTE ARCHIVE'));
     for(const s of r.strategies)app.append(strategy(s,r));
     app.append($('section',{class:'card'},$('h2',{},'How this is measured'),$('ul',{},r.method.map(m=>$('li',{},m))),
       $('p',{},'Trial count basis: '+r.trials.basis),$('p',{},'Standards and sources: docs/research-standards.md in this project.')));

@@ -57,6 +57,9 @@ test('overfitting probability is low for one persistent edge and high when the w
   const skilled=[noise(1,160,.6),...Array.from({length:7},(_,i)=>noise(20+i,160))];
   const real=backtestOverfitting(skilled);assert.equal(real.splits,70);assert.ok(real.probability<.1);
   const lucky=backtestOverfitting(Array.from({length:8},(_,i)=>noise(50+i,160)));assert.ok(lucky.probability>.3);
-  assert.equal(backtestOverfitting([noise(1,10)]),null);assert.equal(backtestOverfitting([noise(1,6),noise(2,6)]),null);
+  assert.equal(backtestOverfitting([noise(1,10)]),null);assert.equal(backtestOverfitting([noise(1,19),noise(2,19)]),null,'blocks need at least five periods');
+  assert.equal(backtestOverfitting([noise(1,43),noise(2,43)]).periodsUsed,43,'no period is dropped');
+  const idle=new Array(160).fill(0),withIdle=backtestOverfitting([...skilled,idle]);
+  assert.ok(withIdle.probability<.1,'a strategy that never trades is left out of the ranking rather than scored as zero');
   assert.equal(backtestOverfitting([noise(1,40),noise(2,30)]),null);
 });

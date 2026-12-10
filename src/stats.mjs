@@ -134,27 +134,31 @@ function combinations(n, k) {
 // equally long array of per-period results per strategy. Returns the share of
 // in-sample/out-of-sample splits where the in-sample winner finishes at or
 // below the out-of-sample median.
-export function backtestOverfitting(series, maxBlocks = 8) {
+export function backtestOverfitting(series, maxBlocks = 8, minBlockSize = 5) {
   const count = series.length, periods = series[0]?.length ?? 0;
   if (count < 2 || series.some(s => s.length !== periods)) return null;
-  let blocks = Math.min(maxBlocks, Math.floor(periods / 2));
+  let blocks = Math.min(maxBlocks, Math.floor(periods / minBlockSize));
   blocks -= blocks % 2;
   if (blocks < 4) return null;
-  const size = Math.floor(periods / blocks), used = size * blocks, offset = periods - used;
-  const score = (s, chosen) => {
-    const xs = [];
-    for (const b of chosen) for (let i = 0; i < size; i++) xs.push(s[offset + b * size + i]);
-    return sharpe(xs) ?? 0;
-  };
+  // Use every period: block sizes differ by at most one.
+  const bounds = Array.from({ length: blocks + 1 }, (_, b) => Math.round(b * periods / blocks));
+  const score = (s, chosen) => sharpe(chosen.flatMap(b => s.slice(bounds[b], bounds[b + 1])));
   const all = [...Array(blocks).keys()], logits = [];
   for (const inSample of combinations(blocks, blocks / 2)) {
     const outSample = all.filter(b => !inSample.includes(b));
-    const inScores = series.map(s => score(s, inSample)), best = inScores.indexOf(Math.max(...inScores));
-    const outScores = series.map(s => score(s, outSample));
-    // Mid-rank handles ties, e.g. strategies that did not trade out of sample.
-    const below = outScores.filter(x => x < outScores[best]).length, equal = outScores.filter(x => x === outScores[best]).length;
-    const omega = (below + (equal + 1) / 2) / (count + 1);
+    // A strategy without a measurable Sharpe in a half (it never traded, say) is left out of that ranking.
+    const inScores = series.map(s => score(s, inSample)), outScores = series.map(s => score(s, outSample));
+    const ranked = inScores.map((x, i) => i).filter(i => inScores[i] !== null);
+    if (!ranked.length) continue;
+    const best = ranked.reduce((a, i) => (inScores[i] > inScores[a] ? i : a));
+    if (outScores[best] === null) continue;
+    const others = outScores.filter(x => x !== null);
+    if (others.length < 2) continue;
+    // Mid-rank handles ties.
+    const below = others.filter(x => x < outScores[best]).length, equal = others.filter(x => x === outScores[best]).length;
+    const omega = (below + (equal + 1) / 2) / (others.length + 1);
     logits.push(Math.log(omega / (1 - omega)));
   }
-  return { probability: logits.filter(l => l <= 0).length / logits.length, splits: logits.length, blocks, periodsUsed: used };
+  if (!logits.length) return null;
+  return { probability: logits.filter(l => l <= 0).length / logits.length, splits: logits.length, blocks, periodsUsed: periods };
 }

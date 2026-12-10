@@ -52,7 +52,7 @@ export async function runFuturesWorker({once=false}={}) {
         const needHistory=!research||research.implementationHash!==implementationHash||Date.now()-Date.parse(research.generatedAt)>86400000;
         const feeds=await collectWorkerFeeds({...config,historicalRange:needHistory?'5d':'1d'});
         // Keep every completed bar: the provider only retains a few days of minute history.
-        try{for(const f of feeds.filter(f=>f.ok))archiveBars(f.root,f.bars);}catch(e){console.error('Market archive write failed: '+e.message);}
+        for(const f of feeds.filter(f=>f.ok)){try{archiveBars(f.root,f.bars);}catch(e){console.error(`Market archive write failed for ${f.root}: ${e.message}`);}}
         if(!feeds.some(f=>f.ok&&f.meta.healthy))throw Error(feeds.map(f=>f.ok?`${f.root}: feed too old`:f.error).join('; '));
         if(needHistory&&feeds.every(f=>f.ok&&f.meta.healthy)) {
           research=researchRun(agents,config,feeds);research.implementationHash=implementationHash;research.learning=learningNotes(research,agents);

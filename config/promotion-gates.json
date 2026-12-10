@@ -18,8 +18,11 @@
     "minDeflatedSharpeProbability": 0.95,
     "maxBacktestOverfittingProbability": 0.2,
     "maxDrawdownFractionOfEquity": 0.04,
-    "minAffordableSignalShare": 0.5
+    "minAffordableSignalShare": 0.5,
+    "earlyRejectMinDays": 20,
+    "earlyRejectMinTrades": 30
   },
+  "revisions": ["2026-12-10: after an independent code review, the early-reject rule changed from \"bootstrap upper bound below zero\" to \"at least 20 sessions, 30 trades and t at or below -minTStat\"; the old rule could reject on two losing days and ignored multiple testing. The affordability gate now compares study-root entries with signal-study trades; it previously counted both roots and could not exceed about 0.5. Neither change can promote a strategy."],
   "signalStudy": {"root": "MNQ", "basis": "One contract per signal, one position at a time, no daily entry cap or loss halt. MNQ and NQ track the same index, so one root is studied to avoid counting the same signal twice."},
   "bootstrap": {"resamples": 5000, "confidence": 0.95, "seed": 20261210},
   "tradingDaysPerYear": 252
