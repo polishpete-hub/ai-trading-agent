@@ -10,7 +10,34 @@
   "note": "One-sided 5% for a single strategy on forward data only. A strategy with a true annual Sharpe near 0.5 will usually fail this in one year; that is a limit of the evidence, not of the rule."
  },
  "note": "Append-only forward paper record. Days after the cutoff did not exist when the rule was fixed. Paper only.",
- "qqq": [],
- "mnq": [],
+ "qqq": [
+  {
+   "date": "2026-12-10",
+   "r": 0.01243878772108107,
+   "rStress": 0.012238787721081069,
+   "traded": true,
+   "complete": true,
+   "loggedAt": "2026-12-12T19:25:56.637Z"
+  },
+  {
+   "date": "2026-12-11",
+   "r": -0.007023782822682811,
+   "rStress": -0.007223782822682811,
+   "traded": true,
+   "complete": true,
+   "loggedAt": "2026-12-12T19:25:56.637Z"
+  }
+ ],
+ "mnq": [
+  {
+   "date": "2026-12-10",
+   "points": 281,
+   "sides": 2,
+   "dollars": 559,
+   "traded": true,
+   "complete": true,
+   "loggedAt": "2026-12-12T19:25:56.637Z"
+  }
+ ],
  "revisions": []
 }
